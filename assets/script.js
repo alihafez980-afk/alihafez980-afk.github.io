@@ -1,0 +1,42 @@
+// روابط التحميل: استبدل القيم بروابط GitHub Releases أو Google Play بعد النشر.
+// اتركها فارغة لتعطيل الزر مع رسالة «قريبًا».
+const DOWNLOAD_URLS = {
+  azkar: "https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.7.3/azkar-3.7.3.apk",
+  // لإضافة تطبيق جديد: ضيف سطر هنا بمفتاحه ورابط تحميله
+};
+const CONTACT_EMAIL = "alihafez980@gmail.com"; // يظهر في صفحة التواصل والفوتر
+
+document.querySelectorAll("[data-download]").forEach((el) => {
+  const url = DOWNLOAD_URLS[el.dataset.download];
+  if (url) {
+    el.href = url;
+  } else {
+    el.setAttribute("aria-disabled", "true");
+    el.title = "رابط التحميل هيتفعّل بعد النشر";
+    if (!el.dataset.keepText) el.textContent = "التحميل قريبًا";
+  }
+});
+
+document.querySelectorAll("[data-contact-email]").forEach((mail) => {
+  if (CONTACT_EMAIL) {
+    mail.innerHTML = '<a href="mailto:' + CONTACT_EMAIL + '" dir="ltr">' + CONTACT_EMAIL + "</a>";
+  }
+});
+
+const menuBtn = document.querySelector(".menu-btn");
+const nav = document.querySelector(".nav nav");
+if (menuBtn && nav) {
+  menuBtn.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+}
+
+const io = new IntersectionObserver(
+  (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("in")),
+  { threshold: 0.12 }
+);
+document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+const year = document.querySelector("[data-year]");
+if (year) year.textContent = new Date().getFullYear();
