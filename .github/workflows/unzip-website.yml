@@ -1,0 +1,31 @@
+name: Unzip website
+
+on:
+  push:
+    paths:
+      - 'ali-apps-website.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip website and publish
+        run: |
+          set -e
+          unzip -o ali-apps-website.zip -d .
+          rm -f ali-apps-website.zip
+          rm -rf .github/workflows/unzip-website.yml
+          if ! grep -q "iptvplayer" assets/js/script.js; then
+            sed -i "s/const APPS_PER_PAGE = 12;/const APPS_PER_PAGE = 12;\nconst HIDDEN_APPS = ['iptvplayer'];/" assets/js/script.js
+            sed -i "s/const filteredApps = APPS.filter(app =>/const filteredApps = APPS.filter(app => !HIDDEN_APPS.includes(app.id) \&\&/" assets/js/script.js
+            sed -i "s/const filtered = APPS.filter(app =>/const filtered = APPS.filter(app => !HIDDEN_APPS.includes(app.id) \&\&/" assets/js/script.js
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish website with seven improvements and PWA" || echo "No changes"
+          git push
