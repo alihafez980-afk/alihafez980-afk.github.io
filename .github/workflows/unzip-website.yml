@@ -1,0 +1,30 @@
+name: Unzip website
+on:
+  push:
+    paths:
+      - "ali-apps-website.zip"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract website to repository root
+        run: |
+          mkdir -p /tmp/site
+          unzip -o ali-apps-website.zip -d /tmp/site
+          if [ -f /tmp/site/index.html ]; then
+            cp -a /tmp/site/. .
+          else
+            inner=$(find /tmp/site -maxdepth 3 -name index.html | head -n 1)
+            test -n "$inner"
+            cp -a "$(dirname "$inner")/." .
+          fi
+          rm -f ali-apps-website.zip .github/workflows/unzip-website.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish updated website with AdSense code"
+          git push
