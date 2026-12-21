@@ -173,3 +173,8 @@ form.site-form .row{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
 .app-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
 .app-hero .phones figure{width:70%;max-width:280px}
 @media (max-width:900px){.app-hero{grid-template-columns:1fr}}
+
+/* منع الفيض الأفقي على الهاتف بعد إضافة البحث والوضع الليلي */
+html,body{overflow-x:hidden}
+@media(max-width:900px){.nav{flex-wrap:wrap;gap:.6rem}.brand{flex:1 1 auto}.nav .site-search{order:3;flex:1 1 100%!important}.nav .site-search input{width:100%!important}}
+@media(max-width:900px){.nav .search-box{order:3;flex:1 1 100%}.nav .search-box input{width:100%}}
