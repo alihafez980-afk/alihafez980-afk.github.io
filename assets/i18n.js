@@ -275,7 +275,38 @@ const EN = {
 "☰ القائمة": "☰ Menu",
 "التحميل قريبًا": "Download coming soon",
 "رابط التحميل هيتفعّل بعد النشر": "The download link will be enabled after publishing",
-"تطبيقات عربية بسيطة تخدم": "Simple Arabic apps that serve"
+"تطبيقات عربية بسيطة تخدم": "Simple Arabic apps that serve",
+"صفحة تطبيق أذكاري | تطبيقات علي حافظ": "Azkari app page | Ali Hafez Apps",
+"صفحة تطبيق IPTV Player | تطبيقات علي حافظ": "IPTV Player app page | Ali Hafez Apps",
+"كل حاجة عن تطبيق أذكاري: المميزات واللقطات وفيديو الشرح والتحميل.": "Everything about Azkari: features, screenshots, intro video, and download.",
+"كل حاجة عن IPTV Player: المميزات واللقطات وفيديو الشرح والتحميل.": "Everything about IPTV Player: features, screenshots, intro video, and download.",
+"تفاصيل التطبيق": "App details",
+"شاهد فيديو الشرح": "Watch the intro video",
+"فيديوهات شرح قصيرة": "Short intro videos",
+"شوف التطبيقين في ثواني قبل ما تحمّل.": "See both apps in seconds before you download.",
+"فيديو شرح أذكاري": "Azkari intro video",
+"فيديو شرح IPTV Player": "IPTV Player intro video",
+"آراء المستخدمين": "User reviews",
+"اكتب رأيك بعد التجربة. الآراء اللي بتكتبها هنا بتتحفظ على جهازك بس، ومش بتتنشر تلقائيًا؛ عشان رأيك يوصل لعلي ويظهر للناس، ابعته بالبريد.": "Share your opinion after trying it. Reviews written here are saved only on your device and are not published automatically; to reach Ali and appear for everyone, send it by email.",
+"اسمك (اختياري)": "Your name (optional)",
+"تقييمك": "Your rating",
+"٥ نجوم": "5 stars",
+"٤ نجوم": "4 stars",
+"٣ نجوم": "3 stars",
+"نجمتين": "2 stars",
+"نجمة واحدة": "1 star",
+"رأيك في التطبيق": "Your review of the app",
+"احفظ رأيي على جهازي": "Save my review on my device",
+"ابعت رأيك لعلي بالبريد": "Email your review to Ali",
+"نشرة الإصدارات الجديدة": "New release updates",
+"عايز تعرف أول ما ينزل إصدار جديد من تطبيقات علي؟ اكتب بريدك واضغط اشترك، وهيتفتح تطبيق البريد عندك برسالة جاهزة تبعتها بنفسك. مفيش إرسال تلقائي ومفيش بيانات بتتجمع هنا.": "Want to know as soon as a new release of Ali's apps is out? Enter your email and tap Subscribe; your mail app will open with a ready message you send yourself. Nothing is sent automatically and no data is collected here.",
+"بريدك الإلكتروني": "Your email",
+"اشترك بالبريد": "Subscribe by email",
+"لقطات من IPTV Player": "Screenshots from IPTV Player",
+"واجهة داكنة مريحة للعين، وأقسام واضحة للقنوات والأفلام والمسلسلات.": "A comfortable dark interface with clear sections for channels, movies, and series.",
+"رجوع لكل التطبيقات": "Back to all apps",
+"حمّل IPTV Player دلوقتي": "Download IPTV Player now",
+"إصدار 1.0.2 متاح للتحميل المباشر.": "Version 1.0.2 is available for direct download.",
 };
 
 const LANG_KEY = "ali-apps-lang";
@@ -308,10 +339,10 @@ function applyLang(lang) {
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach((n) => translateNode(n, lang));
-  document.querySelectorAll("[alt],[aria-label],[title],meta[content]").forEach((el) => {
+  document.querySelectorAll("[alt],[aria-label],[title],[placeholder],meta[content]").forEach((el) => {
     if (!originalAttrs.has(el)) originalAttrs.set(el, {});
     const saved = originalAttrs.get(el);
-    ["alt", "aria-label", "title", "content"].forEach((attr) => {
+    ["alt", "aria-label", "title", "content", "placeholder"].forEach((attr) => {
       if (!el.hasAttribute(attr)) return;
       if (!(attr in saved)) saved[attr] = el.getAttribute(attr);
       const key = norm(saved[attr]);

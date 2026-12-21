@@ -16,6 +16,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07231f">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"تطبيقات علي حافظ","inLanguage":"ar","url":"https://alihafez980-afk.github.io/"}
 </script>
@@ -79,7 +81,7 @@
             <li>مصحف وتلاوة وتفسير وراديو قرآن</li>
             <li>قبلة حية وودجت وتقويم هجري</li>
           </ul>
-          <a class="btn btn-teal" data-download="azkar" href="https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.7.3/azkar-3.7.3.apk">تحميل أذكاري 3.7.3</a>
+          <a class="btn btn-teal" data-download="azkar" href="https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.7.3/azkar-3.7.3.apk">تحميل أذكاري 3.7.3</a> <a class="btn btn-ghost" style="border-color:var(--teal);color:var(--teal)" href="apps/azkar.html">تفاصيل التطبيق</a><p class="stat-line" data-stats="azkar" hidden></p>
         </article>
 
 
@@ -95,7 +97,7 @@
             <li>صورة داخل صورة PiP وترجمة ورقابة أبوية</li>
             <li>مساعد ذكاء اصطناعي بمفتاحك الشخصي من الإعدادات</li>
           </ul>
-          <a class="btn btn-teal" data-download="iptvplayer" href="https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.0.2/iptvplayer-1.0.2.apk">تحميل IPTV Player 1.0.2</a>
+          <a class="btn btn-teal" data-download="iptvplayer" href="https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.0.2/iptvplayer-1.0.2.apk">تحميل IPTV Player 1.0.2</a> <a class="btn btn-ghost" style="border-color:var(--teal);color:var(--teal)" href="apps/iptv-player.html">تفاصيل التطبيق</a><p class="stat-line" data-stats="iptvplayer" hidden></p>
         </article>
         <!-- لإضافة تطبيق جديد: انسخ بطاقة فوق وغيّر الاسم والوصف والأيقونة ورابط التحميل -->
       </div>
@@ -173,7 +175,15 @@
     </div>
   </section>
 
-  <section>
+  <section id="videos" class="alt"><div class="wrap">
+<h2 class="title">فيديوهات شرح قصيرة</h2>
+<p class="sub">شوف التطبيقين في ثواني قبل ما تحمّل.</p>
+<div class="video-grid">
+<figure><video controls preload="metadata" poster="assets/img/01.png" src="assets/video/azkar-promo.mp4"></video><figcaption>فيديو شرح أذكاري</figcaption></figure>
+<figure><video controls preload="metadata" poster="assets/img/iptv-home-2.jpg" src="assets/video/iptv-player-intro.mp4"></video><figcaption>فيديو شرح IPTV Player</figcaption></figure>
+</div></div></section>
+
+<section>
     <div class="wrap">
       <h2 class="title">مقالات ونصائح</h2>
       <p class="sub">كتابات قصيرة وعملية عن التطبيقات والتقنية والحياة اليومية واستخدام الهاتف بذكاء.</p>
@@ -208,6 +218,13 @@
       </div>
     </div>
   </section>
+<section class="alt"><div class="wrap">
+<h2 class="title">نشرة الإصدارات الجديدة</h2>
+<p class="sub">عايز تعرف أول ما ينزل إصدار جديد من تطبيقات علي؟ اكتب بريدك واضغط اشترك، وهيتفتح تطبيق البريد عندك برسالة جاهزة تبعتها بنفسك. مفيش إرسال تلقائي ومفيش بيانات بتتجمع هنا.</p>
+<form class="site-form" data-newsletter>
+<label>بريدك الإلكتروني<input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+<div class="row"><button class="btn btn-gold" type="submit">اشترك بالبريد</button></div>
+</form></div></section>
 </main>
 
 <footer class="site">
@@ -242,5 +259,6 @@
 </footer>
 <script src="assets/script.js"></script>
 <script src="assets/i18n.js"></script>
+<script src="assets/features.js"></script>
 </body>
 </html>
