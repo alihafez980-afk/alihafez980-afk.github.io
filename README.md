@@ -12,7 +12,7 @@
 ## قبل النشر (مهم)
 1. **رابط تحميل أذكاري**: مفعّل في `DOWNLOAD_URLS` في `assets/script.js`
    ويربط بـGitHub Release إصدار 3.7.3: https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.7.3/azkar-3.7.3.apk
-2. **بريد التواصل**: alihafez980@gmail.com في صفحة التواصل وفوتر كل الصفحات.
+2. **بريد التواصل**: alihafez@muse.ai في صفحة التواصل وفوتر كل الصفحات.
 3. **الدومين**: الروابط الأساسية (canonical وsitemap وrobots) مضبوطة على رابط GitHub Pages الحالي؛ حدّثها لو ربطت دومين خاص.
 4. راجع سياسة الخصوصية بعد تفعيل AdSense وحدّثها ببيانات الناشر.
 

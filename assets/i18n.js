@@ -1,5 +1,17 @@
 // English translations for every visible Arabic string on the site.
 const EN = {
+"البث المباشر": "Live TV",
+"الأفلام": "Movies",
+"المسلسلات": "Series",
+"المباريات": "Matches",
+"المزيد وإعدادات المشغل": "More and player settings",
+"فيديو IPTV Player الترويجي": "IPTV Player promo video",
+"شاشة الرئيسية في IPTV Player": "IPTV Player Home screen",
+"شاشة البث المباشر في IPTV Player": "IPTV Player Live TV screen",
+"شاشة الأفلام في IPTV Player": "IPTV Player Movies screen",
+"شاشة المسلسلات في IPTV Player": "IPTV Player Series screen",
+"شاشة المباريات في IPTV Player": "IPTV Player Matches screen",
+"شاشة المزيد وإعدادات المشغل في IPTV Player": "IPTV Player More and player settings screen",
 "+70 مدينة": "70+ cities",
 "1) حمّل التطبيق وثبّته. 2) افتحه وضيف رابط M3U أو بيانات حساب Xtream الخاص بيك. 3) استنى تحميل القائمة، وبعدين تصفّح القنوات والأفلام والمسلسلات من الرئيسية أو البحث. بيانات قائمتك بتفضل على جهازك.": "1) Download and install the app. 2) Open it and add your own M3U link or Xtream account details. 3) Wait for the playlist to load, then browse channels, movies, and series from Home or Search. Your playlist data stays on your device.",
 "21 ديسمبر 2026": "December 21, 2026",

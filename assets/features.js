@@ -128,7 +128,7 @@
       const email = String(new FormData(form).get("email") || "").trim();
       const subject = t("اشتراك في نشرة إصدارات تطبيقات علي حافظ", "Subscribe to Ali Hafez apps release updates");
       const body = t("عايز أعرف أول ما ينزل إصدار جديد. بريدي: ", "Please let me know when a new release is out. My email: ") + email;
-      window.location.href = "mailto:alihafez980@gmail.com?subject=" +
+      window.location.href = "mailto:alihafez@muse.ai?subject=" +
         encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
   });

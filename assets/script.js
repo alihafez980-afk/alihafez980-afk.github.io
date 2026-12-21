@@ -5,7 +5,7 @@ const DOWNLOAD_URLS = {
   iptvplayer: "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.0.2/iptvplayer-1.0.2.apk",
   // لإضافة تطبيق جديد: ضيف سطر هنا بمفتاحه ورابط تحميله
 };
-const CONTACT_EMAIL = "alihafez980@gmail.com"; // يظهر في صفحة التواصل والفوتر
+const CONTACT_EMAIL = "alihafez@muse.ai"; // يظهر في صفحة التواصل والفوتر
 
 document.querySelectorAll("[data-download]").forEach((el) => {
   const url = DOWNLOAD_URLS[el.dataset.download];
