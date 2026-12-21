@@ -1,0 +1,343 @@
+// English translations for every visible Arabic string on the site.
+const EN = {
+"+70 مدينة": "70+ cities",
+"1) حمّل التطبيق وثبّته. 2) افتحه وضيف رابط M3U أو بيانات حساب Xtream الخاص بيك. 3) استنى تحميل القائمة، وبعدين تصفّح القنوات والأفلام والمسلسلات من الرئيسية أو البحث. بيانات قائمتك بتفضل على جهازك.": "1) Download and install the app. 2) Open it and add your own M3U link or Xtream account details. 3) Wait for the playlist to load, then browse channels, movies, and series from Home or Search. Your playlist data stays on your device.",
+"21 ديسمبر 2026": "December 21, 2026",
+"4 لغات": "4 languages",
+"604 صفحات": "604 pages",
+"IPTV Player: مشغّلك لقوائمك الخاصة": "IPTV Player: your player for your own playlists",
+"PiP وترجمة ورقابة أبوية ومساعد ذكاء اصطناعي بمفتاحك.": "PiP, subtitles, parental controls, and an AI assistant using your own key.",
+"آخر تحديث: 21 ديسمبر 2026.": "Last updated: December 21, 2026.",
+"آخر تحديث: 21 ديسمبر 2026. دي سياسة مبدئية للموقع، وهتتحدّث عند الإطلاق العام وربط أي خدمات خارجية.": "Last updated: December 21, 2026. This is an initial policy for the site and will be updated at public launch and when any external services are connected.",
+"أذان يناسب يومك": "An adhan that fits your day",
+"أذكار الصباح والمساء وبعد الصلاة متقسمة ببطاقات وعدّاد كبير، وتقدمك بيتحفظ عشان تكمل من مكان ما وقفت.": "Morning, evening, and after-prayer azkar are organized in cards with a large counter, and your progress is saved so you can continue where you left off.",
+"أذكار بعدّاد، مصحف بقلب الصفحات، وتلاوة وتفسير.": "Azkar with a counter, a page-flipping mushaf, recitation, and tafsir.",
+"أذكار كاملة": "Complete azkar",
+"أذكار وأدعية بصوت بشري وعدّاد تسبيح": "Azkar and duas with a human voice and a tasbih counter",
+"أذكاري": "Azkari",
+"أغلبنا بيبدأ الأذكار بحماس، وبعد كام يوم ينسى. المشكلة غالبًا مش في النية، المشكلة إن العادة مش مربوطة بحاجة ثابتة في اليوم.": "Most of us start azkar with enthusiasm, then forget after a few days. The problem is usually not intention; it is that the habit is not tied to something fixed in the day.",
+"أفلام ومسلسلات": "Movies and series",
+"أقسام رائجة ومضافة حديثًا وسجل ما تم مشاهدته.": "Trending and recently added sections, plus your watch history.",
+"أقسام ما تم مشاهدته والأفلام الرائجة في IPTV Player": "Watched and trending movie sections in IPTV Player",
+"أنا علي حافظ، ببني تطبيقات أندرويد عربية من فئات مختلفة، كل تطبيق لفكرة واضحة وحاجة حقيقية. أول تطبيقاتي «أذكاري» لمواقيت الصلاة والأذكار والمصحف، وتطبيقات جديدة جاية في الطريق.": "I'm Ali Hafez. I build Arabic Android apps across different categories, each one around a clear idea and a real need. My first app is Azkari for prayer times, azkar, and the mushaf, and new apps are on the way.",
+"أول ما ينزل المرتب، حوّل مبلغ التوفير لحساب أو محفظة منفصلة قبل أي صرف. اللي بيتبقى بعد المصاريف نادرًا ما بيكفي، لكن اللي بيتحوّل الأول بيتحفظ.": "As soon as your salary arrives, move your savings to a separate account or wallet before any spending. What is left after expenses is rarely enough, but what you move first stays saved.",
+"أي تطبيق موسوم «نسخة تجريبية» لسه تحت التطوير، وممكن تتغير مميزاته أو يتوقف. ما تعتمدش عليه في بيانات مهمة.": "Any app marked as a beta is still under development; its features may change or it may be discontinued. Do not rely on it for important data.",
+"أي ظرف مفاجئ من غير صندوق طوارئ ممكن يخليك تستلف أو تبيع حاجة مهمة. الصندوق بيحميك وبيخليك تاخد قراراتك بهدوء.": "An unexpected emergency without a fund can force you to borrow or sell something important. The fund protects you and lets you make decisions calmly.",
+"أيقونة تطبيق IPTV Player": "IPTV Player app icon",
+"أيقونة تطبيق أذكاري": "Azkari app icon",
+"إزاي تختار تطبيق مواقيت صلاة يناسبك؟": "How to choose a prayer-times app that suits you",
+"إزاي تختار تطبيق مواقيت صلاة يناسبك؟ | تطبيقات علي حافظ": "How to choose a prayer-times app that suits you | Ali Hafez Apps",
+"إزاي تخلي أذكار الصباح عادة ما تتقطعش؟": "How to make morning azkar a habit that sticks",
+"إزاي تخلي أذكار الصباح عادة ما تتقطعش؟ | تطبيقات علي حافظ": "How to make morning azkar a habit that sticks | Ali Hafez Apps",
+"إزاي تستخدم «أذكاري»؟": "How to use Azkari",
+"إصدار 1.0.2 متاح للتحميل": "Version 1.0.2 available to download",
+"إصدار 3.7.3 متاح للتحميل": "Version 3.7.3 available to download",
+"إصدار 3.7.3 متاح للتحميل المباشر، وقريبًا على Google Play إن شاء الله.": "Version 3.7.3 is available for direct download, and coming soon to Google Play, God willing.",
+"إعدادات عملية لتقليل استهلاك البطارية مع بقاء التنبيهات المهمة شغالة.": "Practical settings to reduce battery use while keeping important notifications working.",
+"إعدادات عملية مع بقاء التنبيهات المهمة.": "Practical settings that keep important notifications on.",
+"ابحث بالصوت أو الكتابة في القرآن والأذكار والأدعية والكتب مرة واحدة.": "Search the Qur'an, azkar, duas, and books at once by voice or typing.",
+"ابدأ بالقليل وكمّل": "Start small and keep going",
+"ابدأ بعشر دقائق موزعة، وزوّد لما تبقى عادة ثابتة.": "Start with ten minutes spread through the day, and add more once it becomes a steady habit.",
+"ابدأ بهدف قريب": "Start with a near goal",
+"ابدأ في دقائق: حدّد مدينتك أو فعّل الموقع التلقائي، اختر طريقة حساب مواقيت الصلاة المناسبة لبلدك، وفعّل الأذان لكل صلاة بالصوت اللي تفضّله. بعد كده هتلاقي أذكار الصباح والمساء بعدّاد واضح، والمصحف والتلاوة والتفسير، والقبلة والودجت على الشاشة الرئيسية.": "Get started in minutes: set your city or enable automatic location, choose the prayer-time calculation method for your country, and enable the adhan for each prayer in your preferred voice. Then you will find morning and evening azkar with a clear counter, the mushaf, recitation and tafsir, and the qibla and widgets on your home screen.",
+"ابدأ من الرئيسية": "Start from Home",
+"ابنِ صندوق طوارئ الأول": "Build an emergency fund first",
+"احفظ قنواتك وأعمالك المفضلة وكمل من مكان ما وقفت.": "Save your favorite channels and titles, and continue where you left off.",
+"اختار لحظة ثابتة: بعد صلاة الفجر، أو وانت بتشرب أول كوباية شاي، أو في الطريق للشغل. لما الذكر يبقى مربوط بلحظة بتحصل كل يوم، النسيان بيقل جدًا.": "Choose a fixed moment: after Fajr prayer, while drinking your first cup of tea, or on the way to work. When dhikr is tied to a moment that happens every day, forgetting drops a lot.",
+"اذكر واقرأ": "Remember and read",
+"اربطها بعادة موجودة": "Tie it to an existing habit",
+"استخدام الموقع والتطبيقات": "Using the site and apps",
+"استغل الأوقات الميتة": "Use the in-between moments",
+"اشترك وتابعنا": "Subscribe and follow us",
+"اعتبر كل صلاة فاصلًا طبيعيًا: قبلها أنجز مهمة، وبعدها ابدأ مهمة جديدة. كده اليوم بيتقسم لأجزاء واضحة بدل ما يعدي كتلة واحدة.": "Treat each prayer as a natural break: finish a task before it, then start a new one after. That divides the day into clear parts instead of one long block.",
+"اعرف مين بيستهلك": "Find what is draining it",
+"افصله عن مصروفك": "Keep it separate from spending money",
+"اقرأ المصحف وعلّم مكانك، واسمع التلاوة، ودوّر على دعاء حسب المناسبة. وجرّب بطاقات التهنئة والخلفيات من قسم المزيد.": "Read the mushaf and mark your place, listen to recitation, and find a dua for the occasion. Try the greeting cards and wallpapers in the More section too.",
+"اقرأ المقالات": "Read the articles",
+"الأدعية": "Duas",
+"الأدعية في أذكاري": "Duas in Azkari",
+"الأذكار": "Azkar",
+"الأذكار في أذكاري": "Azkar in Azkari",
+"الأذكار والعدّاد": "Azkar and the counter",
+"الأقسام الرائجة والمشاهدة": "Trending and watched sections",
+"الإعلانات وملفات تعريف الارتباط": "Ads and cookies",
+"البريد الإلكتروني": "Email",
+"التطبيق الجيد ما يستهلكش البطارية ولا يفتح ببطء، وما يبعتش إشعارات كتير ملهاش لازمة. لو فيه أذكار ومصحف وقبلة في مكان واحد، هتقلل عدد التطبيقات على موبايلك.": "A good app does not drain the battery, open slowly, or send lots of useless notifications. If it has azkar, a mushaf, and qibla in one place, you need fewer apps on your phone.",
+"التطبيقات": "Apps",
+"التواصل": "Contact",
+"التوفير مش محتاج مرتب كبير، محتاج نظام بسيط يمشي كل شهر من غير ما تفكر فيه كتير.": "Saving does not need a big salary; it needs a simple system that runs every month without much thinking.",
+"الدقة قبل الشكل": "Accuracy before looks",
+"الرئيسية": "Home",
+"الرئيسية والبحث": "Home and Search",
+"الرابط اللي فتحته مش متاح أو اتنقل. ارجع للرئيسية وشوف التطبيقات والمقالات.": "The link you opened is unavailable or has moved. Go back home and browse the apps and articles.",
+"الرجوع للرئيسية": "Back to Home",
+"الشاشة الرئيسية في أذكاري": "Azkari home screen",
+"الشاشة الرئيسية والبحث في IPTV Player": "IPTV Player home screen and search",
+"الشاشة والموقع": "Screen and location",
+"الصفحة مش موجودة": "Page not found",
+"الصفحة مش موجودة | تطبيقات علي حافظ": "Page not found | Ali Hafez Apps",
+"الصلاة نقاط ثابتة": "Prayers as fixed points",
+"الطريق، الانتظار، والمشي القصير أوقات مناسبة للتسبيح والاستغفار. العدّاد في التطبيق بيحفظ مكانك لو اتقطعت ورجعت تكمل.": "Commuting, waiting, and short walks are good times for tasbih and istighfar. The in-app counter saves your place if you stop and come back.",
+"القاعدة العملية: طابق إعدادات التطبيق مع مسجد حيّك مرة واحدة، وبعدها اعتمد عليه وانت مطمئن.": "The practical rule: match the app settings to your neighborhood mosque once, then rely on it with confidence.",
+"القبلة": "Qibla",
+"القبلة في أذكاري": "Qibla in Azkari",
+"المبلغ الصغير الثابت بيبني أمانًا كبيرًا مع الوقت.": "A small, steady amount builds real security over time.",
+"المحتوى الديني": "Religious content",
+"المذهب في العصر": "The Asr madhab",
+"المسؤولية": "Responsibility",
+"المصحف": "Mushaf",
+"المصحف في أذكاري": "Mushaf in Azkari",
+"المصحف والأدعية": "Mushaf and duas",
+"المفيد إنك تقدر تظبط صوت وتنبيه كل صلاة لوحده، وتوقف الأذان بسرعة لو كنت في اجتماع أو نايم جنب أهلك. التنبيه قبل الصلاة بدقائق بيساعدك تستعد بدل ما تتفاجئ.": "It helps to set the voice and alert for each prayer separately, and to stop the adhan quickly if you are in a meeting or sleeping near family. An alert a few minutes before prayer helps you prepare instead of being caught off guard.",
+"المقالات": "Articles",
+"المقالات | تطبيقات علي حافظ": "Articles | Ali Hafez Apps",
+"المميزات": "Features",
+"الموقع": "Site",
+"الموقع التلقائي أو اختيار يدوي من أكثر من 70 مدينة.": "Automatic location, or manual choice from more than 70 cities.",
+"الموقع الرسمي لتطبيقات علي حافظ: تطبيقات أندرويد عربية بسيطة ومفيدة من فئات مختلفة، وأولها أذكاري لمواقيت الصلاة والأذكار والمصحف.": "The official site of Ali Hafez apps: simple, useful Arabic Android apps across different categories, starting with Azkari for prayer times, azkar, and the mushaf.",
+"الموقع ده صفحات ثابتة للتعريف بالتطبيقات والمقالات. ما بنطلبش تسجيل حساب ولا بنجمع بيانات شخصية مباشرة من الزوار.": "This site is a set of static pages presenting the apps and articles. We do not ask for account registration and do not collect personal data directly from visitors.",
+"الموقع والتطبيقات متاحين للاستخدام الشخصي. حمّل التطبيقات من الروابط الرسمية في الموقع ده أو متاجر التطبيقات بس، عشان تضمن نسخة سليمة ومحدّثة.": "The site and apps are for personal use. Download the apps only from the official links on this site or from app stores, so you get a safe, up-to-date copy.",
+"النسخ التجريبية": "Beta versions",
+"النوم والراحة جزء من التنظيم مش كسل. راجع يومك بالليل في دقيقتين: إيه خلص، وإيه يتنقل لبكرة، من غير ما تزود على نفسك.": "Sleep and rest are part of staying organized, not laziness. Review your day at night in two minutes: what got done and what moves to tomorrow, without overloading yourself.",
+"امسك الموبايل صح": "Hold the phone correctly",
+"بحث ذكي": "Smart search",
+"بدل ما تحط كل الذكر في وقت واحد، خلي بعد كل صلاة جزءًا صغيرًا ثابتًا. التقسيم بيخلي العادة أخف وبيفكرك بيها خمس مرات في اليوم.": "Instead of putting all dhikr in one sitting, keep a small fixed part after each prayer. Splitting it makes the habit lighter and reminds you five times a day.",
+"بص على تقدمك مرة في الأسبوع من غير جلد ذات. لو يوم فاتك، كمّل اللي بعده؛ الاستمرارية أهم من رقم كبير ليوم واحد.": "Check your progress once a week without beating yourself up. If you miss a day, continue the next; consistency matters more than one big number.",
+"بعد ما تتأكد من الاتجاه مرة، حط علامة صغيرة على السجادة أو الحيطة. كده مش هتحتاج تعيد القياس كل صلاة، ولو سافرت كرر المعايرة في المكان الجديد.": "Once you confirm the direction, put a small mark on the prayer mat or wall. Then you will not need to measure again at every prayer, and if you travel, recalibrate in the new place.",
+"بناء أمان مالي بمبالغ صغيرة ثابتة.": "Building financial security with small, steady amounts.",
+"بنحرص على دقة النصوص والمواقيت، لكنها لا تغني عن التحقق من مسجد منطقتك والجهات الرسمية، خصوصًا في دخول الشهور والمناسبات.": "We take care with the accuracy of texts and prayer times, but they do not replace checking with your local mosque and official authorities, especially for the start of months and occasions.",
+"بنرد على الرسائل حسب الأولوية، وشكرًا لصبرك ودعمك.": "We reply to messages by priority. Thank you for your patience and support.",
+"بنقدم الخدمة كما هي، وبنبذل جهدنا لإصلاح الأخطاء، من غير ضمان خلوها التام منها.": "The service is provided as is. We do our best to fix errors, without guaranteeing it is completely free of them.",
+"بوصلة قبلة حية، وأقرب المساجد، وتقويم هجري ومناسبات إسلامية.": "A live qibla compass, nearby mosques, a Hijri calendar, and Islamic occasions.",
+"بياناتك على جهازك، مع نسخ احتياطي تتحكم فيه أنت.": "Your data stays on your device, with backups you control.",
+"تأكد إن التطبيق بيحدد موقعك صح وبيسمح باختيار طريقة الحساب المناسبة لبلدك ومذهبك في صلاة العصر. جرّب تقارن مواقيته بمسجد قريب منك أسبوعًا قبل ما تعتمد عليه تمامًا.": "Make sure the app locates you correctly and lets you choose the calculation method for your country and your Asr madhab. Compare its times with a nearby mosque for a week before relying on it fully.",
+"تحديد القبلة في البيت والسفر من غير لخبطة": "Finding the qibla at home and while traveling, without confusion",
+"تحديد القبلة في البيت والسفر من غير لخبطة | تطبيقات علي حافظ": "Finding the qibla at home and while traveling | Ali Hafez Apps",
+"تحميل IPTV Player 1.0.2": "Download IPTV Player 1.0.2",
+"تحميل أذكاري 3.7.3": "Download Azkari 3.7.3",
+"تخدم": "serve",
+"تخطَّ إلى المحتوى": "Skip to content",
+"تشغيل روابط M3U وحسابات Xtream الخاصة بيك": "Play your own M3U links and Xtream accounts",
+"تصميم هادئ وواضح، معمول عشان يريح عينك في أي وقت من اليوم.": "A calm, clear design made to rest your eyes at any time of day.",
+"تصنيفات وبحث ودليل برامج EPG لقائمتك الخاصة.": "Categories, search, and an EPG program guide for your own playlist.",
+"تطبيقات أندرويد عربية": "Arabic Android apps",
+"تطبيقات أندرويد عربية بسيطة ومفيدة.": "Simple, useful Arabic Android apps.",
+"تطبيقات أندرويد عربية بسيطة ومفيدة، بتتبني خطوة بخطوة وبتتطوّر بملاحظات المستخدمين.": "Simple, useful Arabic Android apps, built step by step and improved with user feedback.",
+"تطبيقات أندرويد عربية من فئات مختلفة. كل تطبيق معمول لحاجة واحدة واضحة، وبيتطوّر باستمرار بناءً على تجربة الاستخدام الحقيقية.": "Arabic Android apps across different categories. Each app is made for one clear purpose and keeps improving based on real use.",
+"تطبيقات أندرويد عربية من فئات مختلفة، وأولها أذكاري.": "Arabic Android apps across different categories, starting with Azkari.",
+"تطبيقات عربية بسيطة": "Simple Arabic apps",
+"تطبيقات عربية بسيطة، من غير تعقيد": "Simple Arabic apps, without the complexity",
+"تطبيقات علي حافظ": "Ali Hafez Apps",
+"تطبيقات علي حافظ | تطبيقات أندرويد عربية من أي فئة": "Ali Hafez Apps | Arabic Android apps in any category",
+"تطبيقاتنا مصممة تشتغل على جهازك، وبياناتك المحلية بتفضل على موبايلك ما لم توضح صفحة التطبيق غير كده. أي صلاحيات (زي الموقع لحساب مواقيت الصلاة والقبلة) بتتطلب لغرضها الواضح بس، وتقدر تلغيها من إعدادات الجهاز.": "Our apps are designed to run on your device, and your local data stays on your phone unless an app page says otherwise. Any permission (such as location for prayer times and qibla) is requested only for its clear purpose, and you can revoke it in device settings.",
+"تطبيقاتي": "My apps",
+"تقسيم الذكر على الصلوات والأوقات الميتة.": "Splitting dhikr across prayers and in-between moments.",
+"تقسيم الشغل والراحة بين مواقيت الصلاة.": "Splitting work and rest between prayer times.",
+"تقسيم عملي للأذكار والتسبيح على مدار اليوم من غير ما يزاحم شغلك.": "A practical split of azkar and tasbih through the day, without crowding your work.",
+"تواصل": "Contact",
+"تواصل مع علي حافظ بخصوص التطبيقات أو الموقع.": "Contact Ali Hafez about the apps or the site.",
+"تواصل معنا": "Contact us",
+"تواصل معنا | تطبيقات علي حافظ": "Contact us | Ali Hafez Apps",
+"توفّر من مرتبك حتى لو دخلك بسيط": "Save from your salary, even on a modest income",
+"توفّر من مرتبك حتى لو دخلك بسيط | تطبيقات علي حافظ": "Save from your salary, even on a modest income | Ali Hafez Apps",
+"ثبّت علامة في البيت": "Mark it at home",
+"جرّب أسبوع واحد بس بنفس المعاد، وهتلاحظ إن الذكر بقى جزء طبيعي من يومك.": "Try just one week at the same time, and you will notice dhikr becoming a natural part of your day.",
+"جرّب الإعدادات على يومك الحقيقي، مش على الشكل بس.": "Test the settings against your real day, not just the looks.",
+"جولة عملية في مواقيت الصلاة والأذكار والمصحف والأدعية داخل أذكاري.": "A practical tour of prayer times, azkar, the mushaf, and duas inside Azkari.",
+"جولة في الصلاة والأذكار والمصحف والأدعية.": "A tour of prayer, azkar, the mushaf, and duas.",
+"حافظ على بطارية أندرويد من غير ما تعطل تطبيقاتك": "Save Android battery without breaking your apps",
+"حافظ على بطارية أندرويد من غير ما تعطل تطبيقاتك | تطبيقات علي حافظ": "Save Android battery without breaking your apps | Ali Hafez Apps",
+"حدّد مصروفك الشخصي برقم": "Set a number for personal spending",
+"حرّك الموبايل على شكل رقم ثمانية بالإنجليزية كذا مرة بعيد عن الحديد والمغناطيس والسماعات. المعايرة دي بتفرق جدًا في دقة الاتجاه.": "Move the phone in a figure-eight several times, away from metal, magnets, and speakers. This calibration makes a big difference to direction accuracy.",
+"حساب دقيق حسب مدينتك، وأصوات أذان متعددة مع إقامة ودعاء بعد الأذان.": "Accurate calculation for your city, with multiple adhan voices plus iqama and the dua after adhan.",
+"حط سقف واضح لمصاريفك الشخصية، وسجّل كل مصروف أول بأول في أي تطبيق تتبع أو حتى ملاحظة بسيطة. التسجيل نفسه بيخليك تلاحظ التسريبات الصغيرة: قهوة هنا، طلب أكل هناك، اشتراك ناسيه.": "Set a clear cap on personal spending, and record every expense as it happens in any tracker app or even a simple note. Recording itself makes you notice the small leaks: a coffee here, a food order there, a forgotten subscription.",
+"حط لكل فترة هدفًا واحدًا أو اتنين بس، وخلي المهام الطويلة في أطول فترة عندك. لما الهدف يبقى واضح، التأجيل بيقل.": "Give each period just one or two goals, and put long tasks in your longest period. When the goal is clear, procrastination drops.",
+"حمّل «أذكاري» إصدار 3.7.3 مباشرة من الرابط الرسمي تحت.": "Download Azkari version 3.7.3 directly from the official link below.",
+"حمّل «أذكاري» دلوقتي": "Download Azkari now",
+"حوّل التوفير أول الشهر": "Move savings at the start of the month",
+"خصوصية": "Privacy",
+"خصّص تجربتك": "Personalize your experience",
+"خطة ذكر يومية بسيطة في عشر دقائق": "A simple daily dhikr plan in ten minutes",
+"خطة ذكر يومية بسيطة في عشر دقائق | تطبيقات علي حافظ": "A simple daily dhikr plan in ten minutes | Ali Hafez Apps",
+"خطوات بسيطة لاستخدام بوصلة الهاتف ومعايرتها لتحديد اتجاه القبلة.": "Simple steps to use and calibrate your phone compass to find the qibla direction.",
+"خطوات صغيرة تربط الذكر بيومك من غير ما تحس إنه عبء.": "Small steps that tie dhikr to your day without it feeling like a burden.",
+"خطوات عملية بسيطة للالتزام بأذكار الصباح والمساء كل يوم.": "Simple, practical steps to keep up morning and evening azkar every day.",
+"خفض السطوع، وتقليل وقت قفل الشاشة، وإيقاف الموقع الدقيق للتطبيقات اللي مش محتاجاه، خطوات بسيطة وفرقها واضح في آخر اليوم.": "Lowering brightness, shortening screen timeout, and turning off precise location for apps that do not need it are simple steps with a clear difference by the end of the day.",
+"خفيف ومن غير إزعاج": "Light and unobtrusive",
+"خلي الصندوق في حساب أو مكان منفصل، وما تستخدموش إلا لطارئ حقيقي. لو اضطررت تسحب منه، ارجع عوّضه بنفس الخطة.": "Keep the fund in a separate account or place, and use it only for a real emergency. If you have to withdraw from it, refill it with the same plan.",
+"خليه مستوي على قد ما تقدر، ولف جسمك ببطء لحد ما السهم يثبت. لو الاتجاه بيقفز، ابعد عن الأسانسير والعربيات والأجهزة الكهربائية الكبيرة.": "Keep it as level as you can, and turn slowly until the arrow settles. If the direction keeps jumping, move away from elevators, cars, and large electrical appliances.",
+"خلّي التذكير يشتغل مكانك": "Let the reminder work for you",
+"دقة الموقع": "Location accuracy",
+"دليل برامج EPG ومفضلة وسجل مشاهدة": "EPG program guide, favorites, and watch history",
+"دليلك السريع لمميزات تطبيق أذكاري": "Your quick guide to Azkari's features",
+"دليلك السريع لمميزات تطبيق أذكاري | تطبيقات علي حافظ": "Your quick guide to Azkari's features | Ali Hafez Apps",
+"راجع أسبوعيًا": "Review weekly",
+"راجع استهلاك البطارية مرة كل شهر، خصوصًا بعد تثبيت تطبيق جديد.": "Review battery use once a month, especially after installing a new app.",
+"راجع مصاريفك آخر كل أسبوع خمس دقايق بس، وعدّل الأسبوع اللي بعده. المراجعة القصيرة المنتظمة أقوى من خطة مثالية ما بتتنفذش.": "Review your spending for just five minutes at the end of each week, and adjust the next week. A short, regular review beats a perfect plan that never happens.",
+"راحة مقصودة": "Deliberate rest",
+"راديو قرآن": "Qur'an radio",
+"رفيقك اليومي للصلاة والذكر: مواقيت دقيقة، أذان، أذكار الصباح والمساء، ومصحف كامل.": "Your daily companion for prayer and dhikr: accurate times, adhan, morning and evening azkar, and a complete mushaf.",
+"سياسة الخصوصية": "Privacy policy",
+"سياسة الخصوصية | تطبيقات علي حافظ": "Privacy policy | Ali Hafez Apps",
+"سياسة خصوصية موقع تطبيقات علي حافظ وتطبيقاته.": "Privacy policy for the Ali Hafez Apps site and its apps.",
+"شرح مبسط لطرق حساب مواقيت الصلاة واختيار الطريقة الصح لمدينتك.": "A simple explanation of prayer-time calculation methods and choosing the right one for your city.",
+"شروط استخدام موقع تطبيقات علي حافظ وتحميل تطبيقاته.": "Terms for using the Ali Hafez Apps site and downloading its apps.",
+"شروط الاستخدام": "Terms of use",
+"شروط الاستخدام | تطبيقات علي حافظ": "Terms of use | Ali Hafez Apps",
+"شعار علي حافظ": "Ali Hafez logo",
+"شوف التطبيقات": "See the apps",
+"شوف تطبيق أذكاري": "See the Azkari app",
+"شوف تطبيقات علي": "See Ali's apps",
+"صباح ومساء ونوم وسفر وعمل، بعدّاد كبير وصوت بشري لأذكار الصباح والمساء.": "Morning, evening, sleep, travel, and work azkar, with a large counter and a human voice for morning and evening azkar.",
+"صفحة التواصل": "the contact page",
+"صندوق الطوارئ: أول هدف ادخار لأي مرتب": "The emergency fund: the first savings goal for any salary",
+"صندوق الطوارئ: أول هدف ادخار لأي مرتب | تطبيقات علي حافظ": "The emergency fund: the first savings goal for any salary | Ali Hafez Apps",
+"صوت لكل صلاة، وإيقاف سريع بزر الصوت أو قلب الهاتف.": "A voice for each prayer, with quick stop by volume button or flipping the phone.",
+"صورة داخل صورة": "Picture in picture",
+"صورة داخل صورة PiP وترجمة ورقابة أبوية": "Picture-in-picture, subtitles, and parental controls",
+"طرق الحساب والمذهب والموقع… شرح مبسط تختار بيه الصح.": "Calculation methods, madhab, and location: a simple explanation to choose correctly.",
+"طريقة الاستخدام": "How to use it",
+"طريقة الحساب": "Calculation method",
+"طريقة عملية لبناء صندوق طوارئ وتتبع المصاريف بالريال.": "A practical way to build an emergency fund and track spending in riyals.",
+"طريقة عملية لتقسيم الشغل والراحة والمهام بين مواقيت الصلاة.": "A practical way to split work, rest, and tasks between prayer times.",
+"ظبط مدينتك": "Set your city",
+"عاير البوصلة الأول": "Calibrate the compass first",
+"عربي وإنجليزي وأردو وبنغالي": "Arabic, English, Urdu, and Bengali",
+"علي حافظ": "Ali Hafez",
+"علي حافظ. كل الحقوق محفوظة.": "Ali Hafez. All rights reserved.",
+"عند تفعيل Google AdSense، ممكن جوجل وشركاؤها يستخدموا ملفات تعريف ارتباط لعرض إعلانات مناسبة وقياس الأداء، وفق سياسات جوجل. تقدر تتحكم في إعلاناتك المخصصة من إعدادات حساب جوجل.": "When Google AdSense is enabled, Google and its partners may use cookies to show relevant ads and measure performance, under Google's policies. You can control personalized ads in your Google account settings.",
+"عندك ملاحظة على تطبيق، أو اقتراح تحسين، أو لقيت خطأ؟ يسعدنا نسمعك.": "Have a note about an app, an improvement idea, or found a bug? We would love to hear from you.",
+"فتح القائمة": "Open menu",
+"فعّل الأذان": "Enable the adhan",
+"فعّل تنبيه أذكار الصباح والمساء في وقت يناسب نومك وشغلك، مش وقت افتراضي. ولو فاتك يوم، ما تعاقبش نفسك؛ ارجع تاني يوم على طول، فالعادة بتتبني بالرجوع مش بالكمال.": "Set morning and evening azkar reminders at a time that fits your sleep and work, not a default time. If you miss a day, do not punish yourself; come back the next day. Habits are built by returning, not by perfection.",
+"قاعدة عملية لبناء صندوق طوارئ من غير حرمان.": "A practical rule for building an emergency fund without deprivation.",
+"قانوني": "Legal",
+"قبل ما تراسلنا": "Before you write to us",
+"قبلة حية وودجت وتقويم هجري": "Live qibla, widgets, and a Hijri calendar",
+"قبلة ومساجد": "Qibla and mosques",
+"قسّمها على الصلوات": "Split it across the prayers",
+"قلل الشغل في الخلفية": "Reduce background work",
+"قنوات مباشرة": "Live channels",
+"قيّد التطبيقات اللي مش محتاجة تحديث فوري، وسيب تطبيقات الصلاة والرسائل المهمة بس. كده التنبيهات توصل والبطارية ترتاح.": "Restrict apps that do not need instant updates, and leave only prayer and important messaging apps. Notifications still arrive and the battery rests.",
+"كتابات قصيرة وعملية عن التطبيقات والتقنية والحياة اليومية واستخدام الهاتف بذكاء.": "Short, practical writing about apps, technology, daily life, and using your phone smartly.",
+"كتابات قصيرة وعملية، بتزيد مع الوقت.": "Short, practical writing that grows over time.",
+"كل جهة عندها زوايا معتمدة لحساب الفجر والعشاء: أم القرى في السعودية، والهيئة المصرية العامة للمساحة في مصر، وغيرها. اختار طريقة بلدك عشان توافق مساجد منطقتك.": "Each authority has approved angles for Fajr and Isha: Umm al-Qura in Saudi Arabia, the Egyptian General Authority of Survey in Egypt, and others. Choose your country's method to match your local mosques.",
+"كل ما كان موقعك أدق، كانت المواقيت أدق، خصوصًا في المدن الكبيرة أو وقت السفر. تطبيق «أذكاري» بيحدد مدينتك وطريقة الحساب المناسبة لبلدك تلقائيًا، وتقدر تغيّرها يدويًا في أي وقت.": "The more accurate your location, the more accurate the times, especially in big cities or while traveling. Azkari detects your city and the right calculation method for your country automatically, and you can change it manually anytime.",
+"لأي سؤال عن الخصوصية، راسلنا من": "For any privacy question, write to us via",
+"لقطات": "Screenshots",
+"لقطات من أذكاري": "Screenshots from Azkari",
+"لكل العيلة": "For the whole family",
+"لمواقيت الصلاة حول العالم": "for prayer times around the world",
+"لو المشكلة في تطبيق، اكتب اسم التطبيق وإصداره ونوع موبايلك ووصف المشكلة، ولو تقدر صورة شاشة. كده نقدر نساعدك أسرع.": "If the problem is in an app, include the app name and version, your phone model, and a description of the problem, plus a screenshot if you can. That helps us help you faster.",
+"لو الوقت ضيق، قول الأذكار الأساسية الأول وبعدين كمّل الباقي على مهلك. القليل الدائم خير من الكثير المنقطع، والعدّاد الكبير في تطبيق «أذكاري» بيخلي التكرار أسهل من غير ما تعدّ على صوابعك.": "If time is tight, say the essential azkar first, then complete the rest at ease. A little done consistently beats a lot done once, and Azkari's large counter makes repetitions easier without counting on your fingers.",
+"لو شكيت في القراءة، قارنها باتجاه مسجد قريب أو اسأل أهل المكان.": "If you doubt the reading, compare it with a nearby mosque's direction or ask local people.",
+"لو قارنت تطبيقين هتلاقي فرق دقائق أحيانًا. ده مش بالضرورة خطأ؛ غالبًا سببه اختلاف طريقة الحساب أو المذهب أو دقة الموقع.": "Comparing two apps, you may find a difference of a few minutes. That is not necessarily an error; it is usually the calculation method, madhab, or location accuracy.",
+"لو لقيت ميزة مش واضحة، ابعتلنا من صفحة التواصل.": "If a feature is unclear, message us from the contact page.",
+"ليه «أذكاري» مختلف؟": "Why is Azkari different?",
+"ليه صندوق الطوارئ مهم، وإزاي تبنيه بمبالغ صغيرة ثابتة.": "Why an emergency fund matters, and how to build one with small, steady amounts.",
+"ليه مواقيت الصلاة بتختلف من تطبيق للتاني؟": "Why do prayer times differ between apps?",
+"ليه مواقيت الصلاة بتختلف من تطبيق للتاني؟ | تطبيقات علي حافظ": "Why do prayer times differ between apps? | Ali Hafez Apps",
+"ليه هو الأول؟": "Why is it first?",
+"محطات إذاعة قرآن مباشرة، منها إذاعة القرآن من القاهرة والسعودية.": "Live Qur'an radio stations, including Qur'an radio from Cairo and Saudi Arabia.",
+"مساحة إعلانية": "Ad space",
+"مساعد ذكاء اصطناعي بمفتاحك الشخصي من الإعدادات": "An AI assistant using your personal key from Settings",
+"مش لازم تبدأ بمبلغ كبير. حدد هدفًا أوليًا تقدر توصله في شهور قليلة، وحوّل مبلغًا ثابتًا أول ما المرتب ينزل قبل المصاريف.": "You do not need to start big. Set a first goal you can reach in a few months, and move a fixed amount as soon as the salary arrives, before expenses.",
+"مش مجرد مواقيت صلاة؛ تطبيق واحد يجمع عبادتك اليومية بهدوء ومن غير إعلانات مزعجة داخل التطبيق.": "More than prayer times: one app that brings your daily worship together calmly, with no annoying ads inside the app.",
+"مشغّل عربي للقنوات والأفلام والمسلسلات من قوائمك أنت: ضيف رابط M3U أو حساب Xtream الخاص بيك، والتطبيق ينظّم المحتوى في واجهة داكنة مريحة. التطبيق لا يحتوي أي قنوات أو روابط اشتراك مدمجة، ولا يوفّر أي محتوى.": "An Arabic player for channels, movies, and series from your own playlists: add your M3U link or Xtream account, and the app organizes the content in a comfortable dark interface. The app contains no built-in channels or subscription links and provides no content.",
+"مشغّل قنوات وأفلام ومسلسلات لقوائمك الخاصة: ضيف رابط M3U أو حساب Xtream بتاعك وشغّل على طول. التطبيق لا يحتوي أي قنوات أو روابط اشتراك مدمجة.": "A channel, movie, and series player for your own playlists: add your M3U link or Xtream account and start playing. The app contains no built-in channels or subscription links.",
+"مصحف بقلب الصفحات، تلاوة آية بآية، تفسير ميسّر، وخطة حفظ ومراجعة.": "A page-flipping mushaf, verse-by-verse recitation, simplified tafsir, and a memorization and review plan.",
+"مصحف كامل داخل أذكاري": "complete mushaf inside Azkari",
+"مصحف وتلاوة": "Mushaf and recitation",
+"مصحف وتلاوة وتفسير وراديو قرآن": "Mushaf, recitation, tafsir, and Qur'an radio",
+"معايرة بوصلة الهاتف وخطوات قياس ثابتة.": "Calibrating the phone compass and steady measuring steps.",
+"معايير عملية لاختيار تطبيق مواقيت صلاة دقيق وخفيف ومن غير إزعاج.": "Practical criteria for choosing an accurate, light, unobtrusive prayer-times app.",
+"معايير عملية للدقة والأذان وخفة التطبيق.": "Practical criteria for accuracy, adhan, and lightness.",
+"مفضلة ومتابعة": "Favorites and continue watching",
+"مقالات": "Articles",
+"مقالات قصيرة عن التطبيقات والتقنية والحياة اليومية.": "Short articles about apps, technology, and daily life.",
+"مقالات ونصائح": "Articles and tips",
+"من إعدادات البطارية شوف التطبيقات الأعلى استهلاكًا. ساعات تطبيق واحد في الخلفية هو السبب، وتحديثه أو تقييده بيحل المشكلة.": "In battery settings, check the highest-consuming apps. Sometimes one background app is the cause, and updating or restricting it solves the problem.",
+"من الشاشة الرئيسية هتشوف الصلاة الجاية والعد التنازلي واختصارات الأذكار والمصحف. ظبط مدينتك وطريقة الحساب مرة واحدة في الإعدادات.": "From the home screen you see the next prayer, the countdown, and shortcuts to azkar and the mushaf. Set your city and calculation method once in Settings.",
+"مهام صغيرة بين الصلوات": "Small tasks between prayers",
+"مواقيت الصلاة": "Prayer times",
+"مواقيت الصلاة في أذكاري": "Prayer times in Azkari",
+"مواقيت صلاة بطرق حساب متعددة وموقع تلقائي": "Prayer times with multiple calculation methods and automatic location",
+"مواقيت وأذان": "Times and adhan",
+"نظّم يومك حوالين الصلوات الخمس": "Organize your day around the five prayers",
+"نظّم يومك حوالين الصلوات الخمس | تطبيقات علي حافظ": "Organize your day around the five prayers | Ali Hafez Apps",
+"هتظهر هنا إعلانات Google AdSense بعد قبول الموقع": "Google AdSense ads will appear here after the site is approved",
+"هدفك الأول مبلغ يغطي شهر أو اتنين من الأساسيات. بعد ما توصله، فكّر في أهداف أكبر. الصندوق ده هو اللي بيحميك من الديون وقت أي ظرف مفاجئ.": "Your first goal is an amount covering one or two months of essentials. Once you reach it, think about bigger goals. This fund is what protects you from debt in an emergency.",
+"ودجت قابلة للتخصيص، خلفيات وبطاقات تهنئة، ووضع كبار سن.": "Customizable widgets, wallpapers and greeting cards, and a seniors mode.",
+"وضع أطفال، ووضع كبار سن بخط وأزرار أكبر، وأدعية للوالدين والعائلة.": "Kids mode, a seniors mode with larger text and buttons, and duas for parents and family.",
+"وقت العصر بيختلف بين الجمهور والحنفية حسب طول الظل. اختار المذهب اللي بتمشي عليه، وهتلاقي الفرق اختفى.": "Asr time differs between the majority and the Hanafi school based on shadow length. Choose the madhab you follow and the difference disappears.",
+"يوم منظم مش يوم مليان، يوم أهدافه واضحة.": "An organized day is not a packed day; it is a day with clear goals.",
+"يومك فعلًا": "your day",
+"☰ القائمة": "☰ Menu",
+"التحميل قريبًا": "Download coming soon",
+"رابط التحميل هيتفعّل بعد النشر": "The download link will be enabled after publishing",
+"تطبيقات عربية بسيطة تخدم": "Simple Arabic apps that serve"
+};
+
+const LANG_KEY = "ali-apps-lang";
+const originalText = new WeakMap();
+const originalAttrs = new WeakMap();
+const norm = (s) => s.replace(/\s+/g, " ").trim();
+
+function translateNode(node, lang) {
+  if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+  const original = originalText.get(node);
+  const key = norm(original);
+  if (lang === "en" && EN[key]) {
+    const lead = original.match(/^\s*/)[0];
+    const tail = original.match(/\s*$/)[0];
+    node.nodeValue = lead + EN[key] + tail;
+  } else {
+    node.nodeValue = original;
+  }
+}
+
+function applyLang(lang) {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "en" ? "ltr" : "rtl";
+  const walker = document.createTreeWalker(document, NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) =>
+      n.parentElement && !["SCRIPT", "STYLE"].includes(n.parentElement.tagName)
+        ? NodeFilter.FILTER_ACCEPT
+        : NodeFilter.FILTER_REJECT,
+  });
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach((n) => translateNode(n, lang));
+  document.querySelectorAll("[alt],[aria-label],[title],meta[content]").forEach((el) => {
+    if (!originalAttrs.has(el)) originalAttrs.set(el, {});
+    const saved = originalAttrs.get(el);
+    ["alt", "aria-label", "title", "content"].forEach((attr) => {
+      if (!el.hasAttribute(attr)) return;
+      if (!(attr in saved)) saved[attr] = el.getAttribute(attr);
+      const key = norm(saved[attr]);
+      el.setAttribute(attr, lang === "en" && EN[key] ? EN[key] : saved[attr]);
+    });
+  });
+  const btn = document.querySelector(".lang-btn");
+  if (btn) {
+    btn.textContent = lang === "en" ? "العربية" : "English";
+    btn.setAttribute("aria-label", lang === "en" ? "التبديل إلى العربية" : "Switch to English");
+  }
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+}
+
+(function initLang() {
+  const nav = document.querySelector(".nav");
+  if (nav && !nav.querySelector(".lang-btn")) {
+    const btn = document.createElement("button");
+    btn.className = "lang-btn";
+    btn.type = "button";
+    btn.addEventListener("click", () =>
+      applyLang(document.documentElement.lang === "en" ? "ar" : "en")
+    );
+    nav.appendChild(btn);
+  }
+  let saved = "ar";
+  try { saved = localStorage.getItem(LANG_KEY) || "ar"; } catch (e) {}
+  applyLang(saved === "en" ? "en" : "ar");
+})();
