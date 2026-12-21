@@ -1,0 +1,56 @@
+name: Unzip and publish website
+
+on:
+  push:
+    paths:
+      - 'ali-apps-website.zip'
+      - '.github/workflows/unzip-website.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip website into repository root
+        run: |
+          set -e
+          if [ ! -f ali-apps-website.zip ]; then
+            echo "ZIP file is not present yet; nothing to publish."
+            exit 0
+          fi
+          rm -rf .website-extract
+          mkdir .website-extract
+          unzip -o ali-apps-website.zip -d .website-extract
+          SOURCE=".website-extract"
+          if [ ! -f "$SOURCE/index.html" ]; then
+            FOUND=$(find .website-extract -maxdepth 3 -name index.html -print -quit)
+            if [ -z "$FOUND" ]; then
+              echo "index.html was not found in the ZIP."
+              exit 1
+            fi
+            SOURCE=$(dirname "$FOUND")
+          fi
+          rsync -a "$SOURCE"/ ./ --exclude '.git/' --exclude '.github/' --exclude 'ali-apps-website.zip' --exclude '.website-extract/'
+          rm -rf .website-extract ali-apps-website.zip .github/workflows/unzip-website.yml
+          if [ -f script.js ] && ! grep -q "iptvplayer" script.js; then
+            python3 - <<'PY'
+          from pathlib import Path
+          path = Path('script.js')
+          text = path.read_text(encoding='utf-8')
+          if 'HIDDEN_APPS' not in text:
+              text = text.replace('const APPS', "const HIDDEN_APPS = ['iptvplayer'];\nconst APPS", 1)
+              path.write_text(text, encoding='utf-8')
+          PY
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git commit -m "Publish website with new IPTV video, six screenshots and Muse contact email"
+          git push
