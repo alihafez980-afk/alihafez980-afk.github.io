@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://alihafez980-afk.github.io/sitemap.xml
