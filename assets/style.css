@@ -83,6 +83,7 @@ h2.title{font-size:clamp(1.55rem,3vw,2.1rem);margin:0 0 .5rem;line-height:1.4}
 .shots{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
 .shots figure{margin:0}
 .shots img{border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.shots-4{grid-template-columns:repeat(4,1fr);max-width:920px;margin:0 auto}
 .shots figcaption{text-align:center;color:var(--muted);font-size:.85rem;margin-top:.45rem}
 
 /* ad slots */
@@ -122,6 +123,7 @@ footer.site h3{color:var(--gold-2);margin:.2rem 0 .6rem;font-size:1rem}
   .hero-grid{grid-template-columns:1fr;padding-top:2.8rem}
   .grid-3,.feature-grid{grid-template-columns:repeat(2,1fr)}
   .shots{grid-template-columns:repeat(3,1fr)}
+  .shots-4{grid-template-columns:repeat(2,1fr)}
   .foot-grid{grid-template-columns:1fr 1fr}
   .band{grid-template-columns:1fr}
 }
