@@ -127,6 +127,7 @@ const EN = {
 "تحديد القبلة في البيت والسفر من غير لخبطة | تطبيقات علي حافظ": "Finding the qibla at home and while traveling | Ali Hafez Apps",
 "تحميل IPTV Player 1.0.2": "Download IPTV Player 1.0.2",
 "تحميل أذكاري 3.7.3": "Download Azkari 3.7.3",
+"حمّل التطبيق": "Download the app",
 "تخدم": "serve",
 "تخطَّ إلى المحتوى": "Skip to content",
 "تشغيل روابط M3U وحسابات Xtream الخاصة بيك": "Play your own M3U links and Xtream accounts",
