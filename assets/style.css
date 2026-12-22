@@ -205,3 +205,18 @@ img,video,iframe{max-width:100%}
   .app-head{flex-wrap:wrap}
   .stats{gap:1.2rem}
 }
+
+/* share / download info / changelog / faq */
+.share-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:1rem 0}
+.share-btn{border:1px solid var(--teal,#0f766e);color:inherit;background:transparent;border-radius:999px;padding:.35rem .9rem;font:inherit;cursor:pointer;text-decoration:none}
+.share-btn:hover{opacity:.85}
+.dl-info{border:1px solid rgba(128,128,128,.35);border-radius:14px;padding:.8rem 1rem;margin:1rem 0;max-width:34rem}
+.dl-info p{margin:.3rem 0}
+.dl-info ol{margin:.3rem 0 .3rem 1.2rem;padding:0}
+.dl-meta{opacity:.85;font-size:.92em;margin:.4rem 0}
+.changelog{max-width:44rem;line-height:1.9}
+.faq{max-width:44rem}
+.faq details{border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:.7rem 1rem;margin:.6rem 0}
+.faq summary{cursor:pointer;font-weight:700}
+.article-date{opacity:.8;font-size:.95em}
+.social-links a{color:inherit;text-decoration:underline}
