@@ -1,0 +1,48 @@
+name: Publish site update
+on:
+  push:
+    paths:
+      - ali-apps-website.zip
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply uploaded site update
+        run: |
+          set -euo pipefail
+          test -f ali-apps-website.zip
+          rm -rf /tmp/site
+          mkdir -p /tmp/site
+          unzip -q -o ali-apps-website.zip -d /tmp/site
+          SRC=/tmp/site/ali-apps-website
+          test -d "$SRC"
+          find "$SRC" -type f | sort
+          for f in assets/style.css assets/i18n.js sitemap.xml sw.js assets/video/azkar-promo.mp4; do
+            test -s "$SRC/$f"
+          done
+          test "$(find "$SRC" -name '*.html' -type f | wc -l)" -gt 0
+          test "$(find "$SRC/assets/img" -maxdepth 1 -name '*.webp' -type f | wc -l)" -eq 12
+          (cd "$SRC" && find . -name '*.html' -type f -print0) | while IFS= read -r -d '' f; do
+            mkdir -p "$(dirname "$f")"
+            cp "$SRC/$f" "$f"
+          done
+          mkdir -p assets/img assets/video
+          cp "$SRC/assets/style.css" assets/style.css
+          cp "$SRC/assets/i18n.js" assets/i18n.js
+          cp "$SRC/sitemap.xml" sitemap.xml
+          cp "$SRC/sw.js" sw.js
+          cp "$SRC/assets/video/azkar-promo.mp4" assets/video/azkar-promo.mp4
+          cp "$SRC"/assets/img/*.webp assets/img/
+          rm -f assets/img/*.jpg assets/img/*.jpeg
+          rm -f ali-apps-website.zip .github/workflows/publish-update.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          git commit -m "Update site HTML, assets, video and WebP images"
+          git push
