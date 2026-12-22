@@ -29,14 +29,19 @@
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
   window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalReady = new Promise(function (resolve) { window.__oneSignalResolve = resolve; });
   OneSignalDeferred.push(async function (OneSignal) {
-    await OneSignal.init({
-      appId: "aa845f81-779b-4810-a22d-ec0a79efaa5a",
-      serviceWorkerPath: "OneSignalSDKWorker.js",
-      serviceWorkerParam: { scope: "/push/onesignal/" },
-      notifyButton: { enable: false },
-      promptOptions: { slidedown: { prompts: [{ type: "push", autoPrompt: false }] } },
-    });
+    try {
+      await OneSignal.init({
+        appId: "aa845f81-779b-4810-a22d-ec0a79efaa5a",
+        serviceWorkerPath: "push/onesignal/OneSignalSDKWorker.js",
+        serviceWorkerParam: { scope: "/push/onesignal/" },
+        autoResubscribe: true,
+        notifyButton: { enable: false },
+        promptOptions: { slidedown: { prompts: [{ type: "push", autoPrompt: false }] } },
+      });
+      window.__oneSignalResolve(OneSignal);
+    } catch (e) { window.__oneSignalResolve(null); }
   });
 </script>
 </head>
