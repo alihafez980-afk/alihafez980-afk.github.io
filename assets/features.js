@@ -27,6 +27,7 @@
   const INDEX = [
     ["أذكاري: مواقيت الصلاة والأذكار والمصحف", "Azkari: prayer times, azkar and mushaf", "apps/azkar.html", "صلاة أذان أذكار مصحف قبلة prayer adhan qibla"],
     ["IPTV Player: مشغّل قوائمك الخاصة", "IPTV Player: your own playlists", "apps/iptv-player.html", "قنوات أفلام مسلسلات M3U Xtream channels movies"],
+    ["راديو: إذاعات قرآن وأخبار مصرية مباشرة", "Radio: live Quran and Egyptian news stations", "apps/radio.html", "راديو إذاعة قرآن أخبار مصر تسجيل منبه radio quran news"],
     ["تطبيقاتي", "My apps", "index.html#apps", "تحميل download apps"],
     ["المقالات", "Articles", "articles/index.html", "مقالات نصائح articles tips"],
     ["إزاي تختار تطبيق مواقيت صلاة يناسبك؟", "How to choose a prayer-times app", "articles/choose-prayer-app.html", "مواقيت صلاة prayer times"],
@@ -71,10 +72,11 @@
     fetch("https://api.github.com/repos/alihafez980-afk/ali-apps/releases?per_page=100")
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((rels) => {
-        stats = { azkar: 0, iptvplayer: 0 };
+        stats = { azkar: 0, iptvplayer: 0, radio: 0 };
         rels.forEach((rel) => {
           const key = rel.tag_name.startsWith("azkar-") ? "azkar"
-            : rel.tag_name.startsWith("iptvplayer-") ? "iptvplayer" : null;
+            : rel.tag_name.startsWith("iptvplayer-") ? "iptvplayer"
+            : rel.tag_name.startsWith("radio-") ? "radio" : null;
           if (key) (rel.assets || []).forEach((a) => { stats[key] += a.download_count || 0; });
         });
         renderStats();
