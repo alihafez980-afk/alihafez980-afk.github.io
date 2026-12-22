@@ -1,0 +1,38 @@
+name: Extract website
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/extract-website.yml']
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract selected files
+        run: |
+          set -e
+          rm -rf /tmp/site
+          mkdir -p /tmp/site
+          unzip -q ali-apps-website.zip -d /tmp/site
+          SRC=/tmp/site/ali-apps-website
+          test -s "$SRC/articles/two-factor-authentication.html"
+          test -s "$SRC/index.html"
+          test -s "$SRC/articles/index.html"
+          test -s "$SRC/sitemap.xml"
+          test -s "$SRC/sw.js"
+          test -s "$SRC/assets/features.js"
+          cp "$SRC/articles/two-factor-authentication.html" articles/two-factor-authentication.html
+          cp "$SRC/index.html" index.html
+          cp "$SRC/articles/index.html" articles/index.html
+          cp "$SRC/sitemap.xml" sitemap.xml
+          cp "$SRC/sw.js" sw.js
+          cp "$SRC/assets/features.js" assets/features.js
+          if [ -s "$SRC/assets/i18n.js" ]; then cp "$SRC/assets/i18n.js" assets/i18n.js; elif [ -s "$SRC/i18n.js" ]; then cp "$SRC/i18n.js" assets/i18n.js; else echo 'i18n.js not found'; exit 1; fi
+          rm ali-apps-website.zip .github/workflows/extract-website.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A -- index.html articles/index.html articles/two-factor-authentication.html sitemap.xml sw.js assets/features.js assets/i18n.js ali-apps-website.zip .github/workflows/extract-website.yml
+          git commit -m 'Add two-factor authentication article'
+          git push
