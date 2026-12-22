@@ -1,6 +1,10 @@
-// Site features: dark mode, search, download stats, local reviews, newsletter.
-// No fake data: reviews are stored only in the visitor's browser, stats come
-// live from the GitHub Releases API, and the newsletter opens the mail app.
+// Site features: dark mode, search, download stats, local reviews, newsletter,
+// browser update notifications. No fake data: reviews and the notification
+// opt-in are stored only in the visitor's browser, stats come live from the
+// GitHub Releases API, and the newsletter opens the mail app. Notifications
+// are local only: this static site has no push server, so alerts appear when
+// the visitor opens the site (new articles / new GitHub release detected),
+// never while the site is fully closed, and nothing is collected or sent.
 (function () {
   const script = document.querySelector('script[src*="assets/features.js"]');
   const base = script ? script.getAttribute("src").replace("assets/features.js", "") : "";
@@ -40,6 +44,12 @@
     ["أذكار الصباح عادة ما تتقطعش", "Make morning azkar a habit", "articles/morning-azkar.html", "أذكار الصباح morning azkar"],
     ["توفّر من مرتبك", "Save from your salary", "articles/save-from-salary.html", "مرتب توفير salary save"],
     ["ليه مواقيت الصلاة بتختلف؟", "Why prayer times differ", "articles/prayer-times-accuracy.html", "مواقيت حساب prayer calculation"],
+    ["إزاي تثبّت تطبيق APK بأمان؟", "How to install an APK safely", "articles/install-apk-safely.html", "APK تثبيت أمان أذونات install safety permissions"],
+    ["أذكار المساء والنوم", "Evening and sleep azkar", "articles/evening-azkar-sleep.html", "أذكار المساء نوم evening sleep azkar"],
+    ["خطة حفظ قرآن واقعية", "A realistic Qur'an memorization plan", "articles/quran-memorization-plan.html", "حفظ قرآن مراجعة memorization quran"],
+    ["سماع إذاعة القرآن", "Listening to Qur'an radio", "articles/quran-radio-listening.html", "إذاعة قرآن تلاوة راديو quran radio recitation"],
+    ["قوائم M3U وحسابات Xtream", "M3U playlists and Xtream accounts", "articles/iptv-playlist-guide.html", "M3U Xtream IPTV قائمة playlist"],
+    ["حرّر مساحة موبايلك", "Free up your phone storage", "articles/phone-storage-tips.html", "مساحة تخزين تنظيف كاش storage cleanup cache"],
     ["تواصل معنا", "Contact us", "contact.html", "بريد تواصل contact email"],
     ["سياسة الخصوصية", "Privacy policy", "privacy.html", "خصوصية privacy"],
     ["شروط الاستخدام", "Terms of use", "terms.html", "شروط terms"],
@@ -135,6 +145,97 @@
     });
   });
 
+  /* ---------- browser update notifications (local opt-in, honest limits) ---------- */
+  // Bump CONTENT_VERSION whenever new articles/content ship; returning
+  // opted-in visitors then get one local notification about the update.
+  const CONTENT_VERSION = "2026-12-23-articles";
+  const NOTIFY_KEY = "ali-notify-optin";
+  const SEEN_CONTENT_KEY = "ali-notify-seen-content";
+  const SEEN_RELEASE_KEY = "ali-notify-seen-release";
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  };
+  const notifySupported = "Notification" in window;
+  const notifyOn = () => notifySupported && Notification.permission === "granted" && store.get(NOTIFY_KEY) === "1";
+  async function showUpdateNotification(title, body, url) {
+    const opts = { body, icon: base + "assets/img/icon-192.png", badge: base + "assets/img/icon-192.png",
+                   tag: "ali-apps-update", data: { url: new URL(base + url, location.href).href } };
+    try {
+      const reg = "serviceWorker" in navigator ? await navigator.serviceWorker.getRegistration() : null;
+      if (reg && reg.showNotification) { await reg.showNotification(title, opts); return; }
+    } catch (e) {}
+    try { new Notification(title, opts); } catch (e) {}
+  }
+  function checkForUpdates() {
+    if (!notifyOn()) return;
+    const seenContent = store.get(SEEN_CONTENT_KEY);
+    if (seenContent && seenContent !== CONTENT_VERSION) {
+      showUpdateNotification(t("مقالات جديدة على موقع علي حافظ", "New articles on Ali Hafez Apps"),
+        t("نزلت مقالات جديدة عن التطبيقات والأذكار والتقنية. اضغط للقراءة.",
+          "New articles about apps, azkar, and technology are out. Tap to read."),
+        "articles/index.html");
+    }
+    store.set(SEEN_CONTENT_KEY, CONTENT_VERSION);
+    fetch("https://api.github.com/repos/alihafez980-afk/ali-apps/releases/latest")
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((rel) => {
+        const tag = rel && rel.tag_name;
+        if (!tag) return;
+        const seen = store.get(SEEN_RELEASE_KEY);
+        if (seen && seen !== tag) {
+          showUpdateNotification(t("إصدار جديد من تطبيقات علي", "New Ali Hafez app release"),
+            t("نزل إصدار جديد: ", "A new release is out: ") + tag + t(". اضغط للتحميل.", ". Tap to download."),
+            "index.html#apps");
+        }
+        store.set(SEEN_RELEASE_KEY, tag);
+      })
+      .catch(() => {}); // offline / rate-limited: silently retry next visit
+  }
+  function renderNotify() {
+    document.querySelectorAll("[data-notify-btn]").forEach((btn) => {
+      btn.textContent = notifyOn()
+        ? t("الإشعارات مفعّلة ✓ اضغط للإيقاف", "Notifications on ✓ Tap to turn off")
+        : t("فعّل إشعارات التحديثات", "Enable update notifications");
+    });
+  }
+  document.querySelectorAll("[data-notify-btn]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const status = document.querySelector("[data-notify-status]");
+      const say = (ar, en) => { if (status) status.textContent = t(ar, en); };
+      if (!notifySupported) {
+        say("المتصفح ده مش بيدعم الإشعارات. جرّب متصفح حديث أو اشترك بالبريد.",
+            "This browser does not support notifications. Try a modern browser or subscribe by email.");
+        return;
+      }
+      if (notifyOn()) { // local opt-out; browser permission itself stays user-controlled
+        store.set(NOTIFY_KEY, "0");
+        say("اتوقفت إشعارات التحديثات على الجهاز ده. تقدر تفعّلها تاني في أي وقت.",
+            "Update notifications are off on this device. You can turn them back on anytime.");
+        renderNotify();
+        return;
+      }
+      let permission = Notification.permission;
+      if (permission === "default") permission = await Notification.requestPermission().catch(() => "denied");
+      if (permission !== "granted") {
+        say("الإذن مرفوض. لو عايز تفعّلها، اسمح بالإشعارات للموقع من إعدادات المتصفح وبعدين اضغط الزر تاني.",
+            "Permission was denied. To enable it, allow notifications for this site in your browser settings, then tap the button again.");
+        return;
+      }
+      store.set(NOTIFY_KEY, "1");
+      store.set(SEEN_CONTENT_KEY, CONTENT_VERSION);
+      say("تمام، الإشعارات اتفعّلت على الجهاز ده. هتوصلك تنبيهات بالمقالات والإصدارات الجديدة لما تفتح الموقع.",
+          "Done, notifications are on for this device. You will be alerted about new articles and releases when you open the site.");
+      renderNotify();
+      showUpdateNotification(t("إشعارات تطبيقات علي حافظ", "Ali Hafez Apps notifications"),
+        t("اتفعّلت بنجاح. هننبّهك هنا بالمقالات والإصدارات الجديدة.",
+          "Enabled successfully. We will alert you here about new articles and releases."),
+        "index.html");
+      checkForUpdates();
+    });
+  });
+  checkForUpdates();
+
   /* ---------- header controls ---------- */
   const nav = document.querySelector(".nav");
   if (nav) {
@@ -166,6 +267,7 @@
     if (installBtn) installBtn.textContent = t("📲 ثبّت الموقع كتطبيق", "📲 Install app");
     renderStats();
     renderReviews();
+    renderNotify();
   }
   /* ---------- PWA: service worker + install button ---------- */
   let installBtn = null, deferredPrompt = null;
