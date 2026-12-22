@@ -160,13 +160,28 @@
   const notifySupported = "Notification" in window;
   const notifyOn = () => notifySupported && Notification.permission === "granted" && store.get(NOTIFY_KEY) === "1";
   // Mirror the local opt-in into OneSignal so push also arrives closed-site.
-  function oneSignalPush(action) {
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    window.OneSignalDeferred.push(async (OneSignal) => {
-      try { await OneSignal.User.PushSubscription[action](); } catch (e) {}
-    });
+  // Must wait for init: the deferred queue does not await the init callback,
+  // so optIn pushed right after it ran before init finished and failed silently.
+  async function oneSignalPush(action) {
+    try {
+      const OneSignal = await Promise.race([
+        window.OneSignalReady || Promise.resolve(null),
+        new Promise((r) => setTimeout(() => r(null), 15000)),
+      ]);
+      if (!OneSignal) return false;
+      await OneSignal.User.PushSubscription[action]();
+      if (action !== "optIn") return true;
+      for (let i = 0; i < 20 && !OneSignal.User.PushSubscription.optedIn; i++)
+        await new Promise((r) => setTimeout(r, 500));
+      return !!OneSignal.User.PushSubscription.optedIn;
+    } catch (e) { return false; }
   }
-  if (notifyOn()) oneSignalPush("optIn"); // migrate earlier local opt-ins
+  if (notifyOn()) oneSignalPush("optIn").then((ok) => { // migrate earlier local opt-ins
+    const status = document.querySelector("[data-notify-status]");
+    if (status && !ok) status.textContent = t(
+      "إذن المتصفح مفعّل، بس اشتراك الإشعارات والموقع مقفول لسه ما اكتملش. حدّث الصفحة وجرّب تاني.",
+      "Browser permission is on, but the closed-site push subscription has not completed yet. Refresh and try again.");
+  });
   async function showUpdateNotification(title, body, url) {
     const opts = { body, icon: base + "assets/img/icon-192.png", badge: base + "assets/img/icon-192.png",
                    tag: "ali-apps-update", data: { url: new URL(base + url, location.href).href } };
@@ -233,10 +248,16 @@
         return;
       }
       store.set(NOTIFY_KEY, "1");
-      oneSignalPush("optIn");
       store.set(SEEN_CONTENT_KEY, CONTENT_VERSION);
-      say("تمام، الإشعارات اتفعّلت على الجهاز ده. هتوصلك تنبيهات بالمقالات والإصدارات الجديدة حتى والموقع مقفول.",
-          "Done, notifications are on for this device. You will be alerted about new articles and releases even while the site is closed.");
+      say("بنفعّل الإشعارات…", "Enabling notifications…");
+      const subscribed = await oneSignalPush("optIn");
+      if (subscribed) {
+        say("تمام، الإشعارات اتفعّلت على الجهاز ده. هتوصلك تنبيهات بالمقالات والإصدارات الجديدة حتى والموقع مقفول.",
+            "Done, notifications are on for this device. You will be alerted about new articles and releases even while the site is closed.");
+      } else {
+        say("إذن المتصفح اتفعّل، بس اشتراك الإشعارات والموقع مقفول ما اكتملش. حدّث الصفحة وجرّب تاني.",
+            "Browser permission is on, but the closed-site push subscription did not complete. Refresh the page and try again.");
+      }
       renderNotify();
       showUpdateNotification(t("إشعارات تطبيقات علي حافظ", "Ali Hafez Apps notifications"),
         t("اتفعّلت بنجاح. هننبّهك هنا بالمقالات والإصدارات الجديدة.",
