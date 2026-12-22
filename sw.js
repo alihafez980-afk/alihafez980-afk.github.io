@@ -1,6 +1,6 @@
 // Service worker: offline shell for the site's own pages/assets only.
 // Cross-origin requests (AdSense, GitHub API/downloads) are never intercepted.
-const CACHE = "ali-apps-v9";
+const CACHE = "ali-apps-v10";
 const CORE = [
   "./",
   "./index.html",
@@ -8,6 +8,12 @@ const CORE = [
   "./apps/iptv-player.html",
   "./apps/radio.html",
   "./articles/index.html",
+  "./articles/install-apk-safely.html",
+  "./articles/evening-azkar-sleep.html",
+  "./articles/quran-memorization-plan.html",
+  "./articles/quran-radio-listening.html",
+  "./articles/iptv-playlist-guide.html",
+  "./articles/phone-storage-tips.html",
   "./contact.html",
   "./privacy.html",
   "./terms.html",
@@ -61,5 +67,21 @@ self.addEventListener("fetch", (e) => {
           return res;
         })
     )
+  );
+});
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const target = (e.notification.data && e.notification.data.url) || self.registration.scope;
+  e.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      for (const client of list) {
+        if (client.url.startsWith(self.registration.scope) && "focus" in client) {
+          if ("navigate" in client) client.navigate(target).catch(() => {});
+          return client.focus();
+        }
+      }
+      return clients.openWindow(target);
+    })
   );
 });
