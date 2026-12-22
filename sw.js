@@ -1,11 +1,12 @@
 // Service worker: offline shell for the site's own pages/assets only.
 // Cross-origin requests (AdSense, GitHub API/downloads) are never intercepted.
-const CACHE = "ali-apps-v7";
+const CACHE = "ali-apps-v8";
 const CORE = [
   "./",
   "./index.html",
   "./apps/azkar.html",
   "./apps/iptv-player.html",
+  "./apps/radio.html",
   "./articles/index.html",
   "./contact.html",
   "./privacy.html",
