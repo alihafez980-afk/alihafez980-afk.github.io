@@ -24,6 +24,20 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#07231f">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1027429688309597" crossorigin="anonymous"></script>
+<!-- OneSignal web push: separate scope, never replaces the PWA sw.js -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function (OneSignal) {
+    await OneSignal.init({
+      appId: "aa845f81-779b-4810-a22d-ec0a79efaa5a",
+      serviceWorkerPath: "OneSignalSDKWorker.js",
+      serviceWorkerParam: { scope: "/push/onesignal/" },
+      notifyButton: { enable: false },
+      promptOptions: { slidedown: { prompts: [{ type: "push", autoPrompt: false }] } },
+    });
+  });
+</script>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -35,9 +49,11 @@
 <main id="main"><section><div class="wrap prose">
 
 <h1>سياسة الخصوصية</h1>
-<p>آخر تحديث: 21 ديسمبر 2026. دي سياسة مبدئية للموقع، وهتتحدّث عند الإطلاق العام وربط أي خدمات خارجية.</p>
+<p>آخر تحديث: 23 ديسمبر 2026. دي سياسة مبدئية للموقع، وهتتحدّث عند الإطلاق العام وربط أي خدمات خارجية.</p>
 <h2>الموقع</h2>
 <p>الموقع ده صفحات ثابتة للتعريف بالتطبيقات والمقالات. ما بنطلبش تسجيل حساب ولا بنجمع بيانات شخصية مباشرة من الزوار.</p>
+<h2>إشعارات المتصفح</h2>
+<p>لو فعّلت إشعارات التحديثات من الصفحة الرئيسية، بيتنشأ اشتراك إشعارات لمتصفحك عند خدمة OneSignal بمعرّف اشتراك، عشان توصلك التنبيهات حتى والموقع مقفول. ما بنبعتش اسمك أو بريدك مع الاشتراك ده، وتقدر توقفه من نفس الزر أو من إعدادات المتصفح.</p>
 <h2>الإعلانات وملفات تعريف الارتباط</h2>
 <p>عند تفعيل Google AdSense، ممكن جوجل وشركاؤها يستخدموا ملفات تعريف ارتباط لعرض إعلانات مناسبة وقياس الأداء، وفق سياسات جوجل. تقدر تتحكم في إعلاناتك المخصصة من إعدادات حساب جوجل.</p>
 <h2>التطبيقات</h2>

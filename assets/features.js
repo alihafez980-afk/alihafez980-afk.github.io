@@ -2,9 +2,9 @@
 // browser update notifications. No fake data: reviews and the notification
 // opt-in are stored only in the visitor's browser, stats come live from the
 // GitHub Releases API, and the newsletter opens the mail app. Notifications
-// are local only: this static site has no push server, so alerts appear when
-// the visitor opens the site (new articles / new GitHub release detected),
-// never while the site is fully closed, and nothing is collected or sent.
+// are local (new articles / new GitHub release detected on a visit) plus
+// OneSignal web push, which can arrive while the site is closed. OneSignal
+// runs on its own scope (/push/onesignal/), so it never replaces sw.js.
 (function () {
   const script = document.querySelector('script[src*="assets/features.js"]');
   const base = script ? script.getAttribute("src").replace("assets/features.js", "") : "";
@@ -158,6 +158,14 @@
   };
   const notifySupported = "Notification" in window;
   const notifyOn = () => notifySupported && Notification.permission === "granted" && store.get(NOTIFY_KEY) === "1";
+  // Mirror the local opt-in into OneSignal so push also arrives closed-site.
+  function oneSignalPush(action) {
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    window.OneSignalDeferred.push(async (OneSignal) => {
+      try { await OneSignal.User.PushSubscription[action](); } catch (e) {}
+    });
+  }
+  if (notifyOn()) oneSignalPush("optIn"); // migrate earlier local opt-ins
   async function showUpdateNotification(title, body, url) {
     const opts = { body, icon: base + "assets/img/icon-192.png", badge: base + "assets/img/icon-192.png",
                    tag: "ali-apps-update", data: { url: new URL(base + url, location.href).href } };
@@ -210,6 +218,7 @@
       }
       if (notifyOn()) { // local opt-out; browser permission itself stays user-controlled
         store.set(NOTIFY_KEY, "0");
+        oneSignalPush("optOut");
         say("اتوقفت إشعارات التحديثات على الجهاز ده. تقدر تفعّلها تاني في أي وقت.",
             "Update notifications are off on this device. You can turn them back on anytime.");
         renderNotify();
@@ -223,9 +232,10 @@
         return;
       }
       store.set(NOTIFY_KEY, "1");
+      oneSignalPush("optIn");
       store.set(SEEN_CONTENT_KEY, CONTENT_VERSION);
-      say("تمام، الإشعارات اتفعّلت على الجهاز ده. هتوصلك تنبيهات بالمقالات والإصدارات الجديدة لما تفتح الموقع.",
-          "Done, notifications are on for this device. You will be alerted about new articles and releases when you open the site.");
+      say("تمام، الإشعارات اتفعّلت على الجهاز ده. هتوصلك تنبيهات بالمقالات والإصدارات الجديدة حتى والموقع مقفول.",
+          "Done, notifications are on for this device. You will be alerted about new articles and releases even while the site is closed.");
       renderNotify();
       showUpdateNotification(t("إشعارات تطبيقات علي حافظ", "Ali Hafez Apps notifications"),
         t("اتفعّلت بنجاح. هننبّهك هنا بالمقالات والإصدارات الجديدة.",

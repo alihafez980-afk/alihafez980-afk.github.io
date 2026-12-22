@@ -14,7 +14,7 @@ const EN = {
 "موبايلك مليان؟ حرّر مساحة من غير ما تمسح ذكرياتك": "Phone full? Free up space without deleting your memories",
 "نظّف الكاش والتنزيلات والمكرر وارجع بمساحة فاضية.": "Clean cache, downloads, and duplicates to get your space back.",
 "إشعارات المتصفح بالتحديثات": "Browser update notifications",
-"فعّل الإشعارات عشان يوصلك تنبيه لما تنزل مقالات أو إصدارات جديدة. بصراحة وبحدود واضحة: الموقع ثابت من غير خادم إرسال، فالتنبيه بيظهر لما تفتح الموقع أو المتصفح يسمح، ومش بيتبعت وانت قافل الموقع تمامًا. الاشتراك محلي على جهازك بس، ومفيش بيانات بتتجمع أو بتتبعت لحد، وتقدر توقفه من هنا أو من إعدادات المتصفح في أي وقت.": "Enable notifications to be alerted when new articles or releases come out. Honestly, with clear limits: this is a static site with no push server, so alerts appear when you open the site or the browser allows, and nothing is sent while the site is fully closed. The subscription is local to your device only, no data is collected or sent anywhere, and you can turn it off here or in your browser settings anytime.",
+"فعّل الإشعارات عشان يوصلك تنبيه لما تنزل مقالات أو إصدارات جديدة، حتى والموقع مقفول، عن طريق خدمة OneSignal. الاشتراك بيحفظ عند OneSignal معرّف اشتراك لمتصفحك عشان يقدر يبعت التنبيه، ومش بنطلب اسمك أو بريدك هنا. تقدر توقفه من هنا أو من إعدادات المتصفح في أي وقت.": "Enable notifications to be alerted when new articles or releases come out, even while the site is closed, through the OneSignal service. The subscription stores a browser subscription ID with OneSignal so it can send the alert; we do not ask for your name or email here. You can turn it off here or in your browser settings anytime.",
 "فعّل إشعارات التحديثات": "Enable update notifications",
 "البث المباشر": "Live TV",
 "الأفلام": "Movies",

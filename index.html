@@ -27,6 +27,20 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"تطبيقات علي حافظ","inLanguage":"ar","url":"https://alihafez980-afk.github.io/"}
 </script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1027429688309597" crossorigin="anonymous"></script>
+<!-- OneSignal web push: separate scope, never replaces the PWA sw.js -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  OneSignalDeferred.push(async function (OneSignal) {
+    await OneSignal.init({
+      appId: "aa845f81-779b-4810-a22d-ec0a79efaa5a",
+      serviceWorkerPath: "OneSignalSDKWorker.js",
+      serviceWorkerParam: { scope: "/push/onesignal/" },
+      notifyButton: { enable: false },
+      promptOptions: { slidedown: { prompts: [{ type: "push", autoPrompt: false }] } },
+    });
+  });
+</script>
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -249,7 +263,7 @@
 </form>
 <div class="notify-box">
 <h3>إشعارات المتصفح بالتحديثات</h3>
-<p class="sub">فعّل الإشعارات عشان يوصلك تنبيه لما تنزل مقالات أو إصدارات جديدة. بصراحة وبحدود واضحة: الموقع ثابت من غير خادم إرسال، فالتنبيه بيظهر لما تفتح الموقع أو المتصفح يسمح، ومش بيتبعت وانت قافل الموقع تمامًا. الاشتراك محلي على جهازك بس، ومفيش بيانات بتتجمع أو بتتبعت لحد، وتقدر توقفه من هنا أو من إعدادات المتصفح في أي وقت.</p>
+<p class="sub">فعّل الإشعارات عشان يوصلك تنبيه لما تنزل مقالات أو إصدارات جديدة، حتى والموقع مقفول، عن طريق خدمة OneSignal. الاشتراك بيحفظ عند OneSignal معرّف اشتراك لمتصفحك عشان يقدر يبعت التنبيه، ومش بنطلب اسمك أو بريدك هنا. تقدر توقفه من هنا أو من إعدادات المتصفح في أي وقت.</p>
 <div class="row"><button class="btn btn-teal" type="button" data-notify-btn>فعّل إشعارات التحديثات</button></div>
 <p class="sub" data-notify-status role="status"></p>
 </div>
