@@ -1,6 +1,8 @@
 // English translations for every visible Arabic string on the site.
 const EN = {
 "23 ديسمبر 2026": "December 23, 2026",
+"فعّل التحقق بخطوتين واحمي حساباتك في دقائق": "Enable two-factor authentication and protect your accounts in minutes",
+"خطوة أمان واحدة تحمي حسابك حتى لو اتسرقت كلمة السر.": "One security step that protects your account even if your password is stolen.",
 "إزاي تثبّت تطبيق APK بأمان على أندرويد؟": "How to install an APK app safely on Android?",
 "تحقق من المصدر والأذونات قبل ما تثبّت أي ملف.": "Check the source and permissions before installing any file.",
 "أذكار المساء والنوم: روتين هادي يختم يومك": "Evening and sleep azkar: a calm routine to end your day",

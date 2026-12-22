@@ -50,6 +50,7 @@
     ["سماع إذاعة القرآن", "Listening to Qur'an radio", "articles/quran-radio-listening.html", "إذاعة قرآن تلاوة راديو quran radio recitation"],
     ["قوائم M3U وحسابات Xtream", "M3U playlists and Xtream accounts", "articles/iptv-playlist-guide.html", "M3U Xtream IPTV قائمة playlist"],
     ["حرّر مساحة موبايلك", "Free up your phone storage", "articles/phone-storage-tips.html", "مساحة تخزين تنظيف كاش storage cleanup cache"],
+    ["فعّل التحقق بخطوتين", "Enable two-factor authentication", "articles/two-factor-authentication.html", "تحقق بخطوتين أمان حسابات 2FA security accounts"],
     ["تواصل معنا", "Contact us", "contact.html", "بريد تواصل contact email"],
     ["سياسة الخصوصية", "Privacy policy", "privacy.html", "خصوصية privacy"],
     ["شروط الاستخدام", "Terms of use", "terms.html", "شروط terms"],
@@ -148,7 +149,7 @@
   /* ---------- browser update notifications (local opt-in, honest limits) ---------- */
   // Bump CONTENT_VERSION whenever new articles/content ship; returning
   // opted-in visitors then get one local notification about the update.
-  const CONTENT_VERSION = "2026-12-23-articles";
+  const CONTENT_VERSION = "2026-12-23-two-factor";
   const NOTIFY_KEY = "ali-notify-optin";
   const SEEN_CONTENT_KEY = "ali-notify-seen-content";
   const SEEN_RELEASE_KEY = "ali-notify-seen-release";
