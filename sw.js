@@ -1,11 +1,3 @@
-// Monetag service worker (push ads). Wrapped so a Monetag outage
-// can never break the PWA offline shell below.
-self.options = {"domain": "5gvci.com", "zoneId": 12557844}
-self.lary = ""
-try {
-  importScripts('https://5gvci.com/act/files/service-worker.min.js?r=sw')
-} catch (e) { /* Monetag unavailable; PWA continues without it. */ }
-
 // Service worker: offline shell for the site's own pages/assets only.
 // Cross-origin requests (AdSense, GitHub API/downloads) are never intercepted.
 const CACHE = "ali-apps-v20";
