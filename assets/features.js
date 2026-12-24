@@ -149,7 +149,7 @@
   /* ---------- browser update notifications (local opt-in, honest limits) ---------- */
   // Bump CONTENT_VERSION whenever new articles/content ship; returning
   // opted-in visitors then get one local notification about the update.
-  const CONTENT_VERSION = "2026-12-24-monetag";
+  const CONTENT_VERSION = "2026-12-24-monetag2";
   const NOTIFY_KEY = "ali-notify-optin";
   const SEEN_CONTENT_KEY = "ali-notify-seen-content";
   const SEEN_RELEASE_KEY = "ali-notify-seen-release";
