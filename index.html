@@ -21,7 +21,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=25">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#07231f">
 <script type="application/ld+json">
@@ -68,23 +68,28 @@
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <span class="pill">تطبيقات عربية بسيطة، من غير تعقيد</span>
+        <span class="pill">4 تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة</span>
         <h1>تطبيقات عربية بسيطة<br>تخدم <span class="gold">يومك فعلًا</span></h1>
-        <p class="lead">أنا علي حافظ، ببني تطبيقات أندرويد عربية من فئات مختلفة، كل تطبيق لفكرة واضحة وحاجة حقيقية. أول تطبيقاتي «أذكاري» لمواقيت الصلاة والأذكار والمصحف، وتطبيقات جديدة جاية في الطريق.</p>
+        <p class="lead">أنا علي حافظ، ببني تطبيقات أندرويد عربية واضحة وسريعة لكل حاجة يومية: «أذكاري» للعبادة، «صحتي ودوائي» للأدوية والصحة والساعة الذكية، «راديو» للإذاعات المباشرة، و«IPTV Player» لقوائمك الخاصة.</p>
         <div class="cta-row">
-          <a class="btn btn-gold" href="#apps">شوف التطبيقات</a>
-          <a class="btn btn-ghost" href="articles/index.html">اقرأ المقالات</a>
+          <a class="btn btn-gold" href="#apps">تصفّح التطبيقات</a>
+          <a class="btn btn-ghost" href="#videos">شاهد الفيديوهات</a>
         </div>
-        <p class="hero-note">حمّل «أذكاري» إصدار 3.7.3 مباشرة من الرابط الرسمي تحت.</p>
+        <div class="hero-apps">
+          <a class="hero-app-chip" href="apps/azkar.html"><img src="assets/img/azkar-icon.webp" alt="">أذكاري</a>
+          <a class="hero-app-chip" href="apps/afyamate.html"><img src="assets/img/afyamate-icon.webp" alt="">صحتي ودوائي</a>
+          <a class="hero-app-chip" href="apps/radio.html"><img src="assets/img/radio-icon.webp" alt="">راديو</a>
+          <a class="hero-app-chip" href="apps/iptv-player.html"><img src="assets/img/iptv-icon.webp" alt="">IPTV Player</a>
+        </div>
         <div class="stats">
-          <div><b>+70 مدينة</b><span>لمواقيت الصلاة حول العالم</span></div>
-          <div><b>604 صفحات</b><span>مصحف كامل داخل أذكاري</span></div>
-          <div><b>4 لغات</b><span>عربي وإنجليزي وأردو وبنغالي</span></div>
+          <div><b>4 تطبيقات</b><span>جاهزة للتحميل المباشر مجانًا</span></div>
+          <div><b>بدون إعلانات</b><span>تجربة هادئة وخصوصية على جهازك</span></div>
+          <div><b>عربي وإنجليزي</b><span>وضع ليلي ونهاري وتصميم واضح</span></div>
         </div>
       </div>
-      <div class="phones" aria-hidden="true">
-        <figure><img src="assets/img/azkar-tasbih.webp" alt=""></figure>
-        <figure><img src="assets/img/azkar-qibla.webp" alt=""></figure>
+      <div class="phones">
+        <figure><img src="assets/img/afyamate-home.webp" alt="لقطة من تطبيق صحتي ودوائي"></figure>
+        <figure><img src="assets/img/azkar-qibla.webp" alt="لقطة من تطبيق أذكاري"></figure>
       </div>
     </div>
   </div>
@@ -93,16 +98,44 @@
     <div class="wrap">
       <h2 class="title">تطبيقاتي</h2>
       <p class="sub">تطبيقات أندرويد عربية من فئات مختلفة. كل تطبيق معمول لحاجة واحدة واضحة، وبيتطوّر باستمرار بناءً على تجربة الاستخدام الحقيقية.</p>
-      <div class="grid grid-3">
-        <article class="card article-card reveal">
-          <time datetime="2026-12-23">23 ديسمبر 2026</time>
-          <h3><a href="articles/two-factor-authentication.html">فعّل التحقق بخطوتين واحمي حساباتك في دقائق</a></h3>
-          <p>خطوة أمان واحدة تحمي حسابك حتى لو اتسرقت كلمة السر.</p>
+      <div class="filter-bar" role="tablist" aria-label="تصنيف التطبيقات">
+        <button class="filter-chip active" type="button" data-app-filter="all">الكل (4)</button>
+        <button class="filter-chip" type="button" data-app-filter="islamic">إسلامي</button>
+        <button class="filter-chip" type="button" data-app-filter="health">صحة وعافية</button>
+        <button class="filter-chip" type="button" data-app-filter="media">وسائط وبث</button>
+      </div>
+      <div class="grid grid-2" data-apps-grid>
+        <article class="card reveal" data-category="health">
+          <div class="app-head">
+            <img class="app-icon" src="assets/img/afyamate-icon.webp" alt="أيقونة تطبيق صحتي ودوائي">
+            <div>
+              <h3>صحتي ودوائي</h3>
+              <div class="app-badges">
+                <span class="tag">إصدار 1.0.0 متاح للتحميل</span>
+                <span class="tag cat">صحة وعافية</span>
+              </div>
+            </div>
+          </div>
+          <p>مساعدك الصحي اليومي بدون إنترنت: جدولة الأدوية، شرب الماء، مزامنة الساعة الذكية والنوم، ووضع الصيام.</p>
+          <ul class="feat-list">
+            <li>تذكير مرن للأدوية (يومي، أسبوعي، يوم بعد يوم) وتنبيه المخزون والصلاحية</li>
+            <li>مزامنة الساعة الذكية (الخطوات والنوم والنبض) وودجت بوضع ليلي</li>
+            <li>وضع الصيام بعدّاد حي للمغرب والفجر وتقويم هجري وميلادي</li>
+            <li>تقارير PDF وExcel للطبيب، بطاقة طوارئ QR، ونسخ احتياطي لجوجل درايف</li>
+          </ul>
+          <div class="app-actions"><a class="btn btn-teal" data-download="afyamate" data-keep-text="1" href="https://alihafez980-afk.github.io/ali-apps/downloads/afyamate-1.0.0.apk">حمّل التطبيق</a><a class="btn btn-outline-teal" href="apps/afyamate.html">تفاصيل التطبيق</a></div><p class="stat-line" data-stats="afyamate" hidden></p><p class="dl-meta">الحجم 13.7 MB · أندرويد 8.0 أو أحدث · آخر تحديث 25 ديسمبر 2026</p>
         </article>
-        <article class="card reveal">
+
+        <article class="card reveal" data-category="islamic">
           <div class="app-head">
             <img class="app-icon" src="assets/img/azkar-icon.webp" alt="أيقونة تطبيق أذكاري">
-            <div><h3>أذكاري</h3><span class="tag">إصدار 3.7.3 متاح للتحميل</span></div>
+            <div>
+              <h3>أذكاري</h3>
+              <div class="app-badges">
+                <span class="tag">إصدار 3.7.3 متاح للتحميل</span>
+                <span class="tag cat">إسلامي</span>
+              </div>
+            </div>
           </div>
           <p>رفيقك اليومي للصلاة والذكر: مواقيت دقيقة، أذان، أذكار الصباح والمساء، ومصحف كامل.</p>
           <ul class="feat-list">
@@ -114,11 +147,16 @@
           <div class="app-actions"><a class="btn btn-teal" data-download="azkar" data-keep-text="1" href="https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.7.3/azkar-3.7.3.apk">حمّل التطبيق</a><a class="btn btn-outline-teal" href="apps/azkar.html">تفاصيل التطبيق</a></div><p class="stat-line" data-stats="azkar" hidden></p><p class="dl-meta">الحجم 15.4 MB · أندرويد 8.0 أو أحدث · آخر تحديث 21 ديسمبر 2026</p>
         </article>
 
-
-        <article class="card reveal">
+        <article class="card reveal" data-category="media">
           <div class="app-head">
             <img class="app-icon" src="assets/img/iptv-icon.webp" alt="أيقونة تطبيق IPTV Player">
-            <div><h3>IPTV Player</h3><span class="tag">إصدار 1.0.2 متاح للتحميل</span></div>
+            <div>
+              <h3>IPTV Player</h3>
+              <div class="app-badges">
+                <span class="tag">إصدار 1.0.2 متاح للتحميل</span>
+                <span class="tag cat">وسائط وبث</span>
+              </div>
+            </div>
           </div>
           <p>مشغّل قنوات وأفلام ومسلسلات لقوائمك الخاصة: ضيف رابط M3U أو حساب Xtream بتاعك وشغّل على طول. التطبيق لا يحتوي أي قنوات أو روابط اشتراك مدمجة.</p>
           <ul class="feat-list">
@@ -129,10 +167,17 @@
           </ul>
           <div class="app-actions"><a class="btn btn-teal" data-download="iptvplayer" data-keep-text="1" href="https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.0.2/iptvplayer-1.0.2.apk">حمّل التطبيق</a><a class="btn btn-outline-teal" href="apps/iptv-player.html">تفاصيل التطبيق</a></div><p class="stat-line" data-stats="iptvplayer" hidden></p><p class="dl-meta">الحجم 21.9 MB · أندرويد 7.0 أو أحدث · آخر تحديث 21 ديسمبر 2026</p>
         </article>
-        <article class="card reveal">
+
+        <article class="card reveal" data-category="islamic media">
           <div class="app-head">
             <img class="app-icon" src="assets/img/radio-icon.webp" alt="أيقونة تطبيق راديو">
-            <div><h3>راديو</h3><span class="tag">إصدار 1.1.1 متاح للتحميل</span></div>
+            <div>
+              <h3>راديو</h3>
+              <div class="app-badges">
+                <span class="tag">إصدار 1.1.1 متاح للتحميل</span>
+                <span class="tag cat">إسلامي · وسائط</span>
+              </div>
+            </div>
           </div>
           <p>34 محطة مباشرة: إذاعة القرآن من السعودية والقاهرة، رقية وأذكار، قراء، وإذاعات أخبار مصرية.</p>
           <ul class="feat-list">
@@ -143,21 +188,6 @@
           </ul>
           <div class="app-actions"><a class="btn btn-teal" data-download="radio" data-keep-text="1" href="https://github.com/alihafez980-afk/ali-apps/releases/download/radio-1.1.1/radio-1.1.1.apk">حمّل التطبيق</a><a class="btn btn-outline-teal" href="apps/radio.html">تفاصيل التطبيق</a></div><p class="stat-line" data-stats="radio" hidden></p><p class="dl-meta">الحجم 17.6 MB · أندرويد 8.0 أو أحدث · آخر تحديث 22 ديسمبر 2026</p>
         </article>
-        <article class="card reveal">
-          <div class="app-head">
-            <img class="app-icon" src="assets/img/afyamate-icon.webp" alt="أيقونة تطبيق صحتي ودوائي">
-            <div><h3>صحتي ودوائي</h3><span class="tag">إصدار 1.0.0 متاح للتحميل</span></div>
-          </div>
-          <p>مساعدك الصحي اليومي بدون إنترنت: جدولة الأدوية، شرب الماء، مزامنة الساعة الذكية والنوم، ووضع الصيام.</p>
-          <ul class="feat-list">
-            <li>تذكير مرن للأدوية (يومي، أسبوعي، يوم بعد يوم) وتنبيه المخزون والصلاحية</li>
-            <li>مزامنة الساعة الذكية (الخطوات والنوم والنبض) وودجت بوضع ليلي</li>
-            <li>وضع الصيام بعدّاد حي للمغرب والفجر وتقويم هجري وميلادي</li>
-            <li>تقارير PDF وExcel للطبيب، بطاقة طوارئ QR، ونسخ احتياطي لجوجل درايف</li>
-          </ul>
-          <div class="app-actions"><a class="btn btn-teal" data-download="afyamate" data-keep-text="1" href="https://alihafez980-afk.github.io/ali-apps/downloads/afyamate-1.0.0.apk">حمّل التطبيق</a><a class="btn btn-outline-teal" href="apps/afyamate.html">تفاصيل التطبيق</a></div><p class="stat-line" data-stats="afyamate" hidden></p><p class="dl-meta">الحجم 13.7 MB · أندرويد 8.0 أو أحدث · آخر تحديث 25 ديسمبر 2026</p>
-        </article>
-        <!-- لإضافة تطبيق جديد: انسخ بطاقة فوق وغيّر الاسم والوصف والأيقونة ورابط التحميل -->
       </div>
     </div>
   </section>
@@ -266,6 +296,11 @@
       <div class="grid grid-3">
         <article class="card article-card reveal">
           <time datetime="2026-12-23">23 ديسمبر 2026</time>
+          <h3><a href="articles/two-factor-authentication.html">فعّل التحقق بخطوتين واحمي حساباتك في دقائق</a></h3>
+          <p>خطوة أمان واحدة تحمي حسابك حتى لو اتسرقت كلمة السر.</p>
+        </article>
+        <article class="card article-card reveal">
+          <time datetime="2026-12-23">23 ديسمبر 2026</time>
           <h3><a href="articles/install-apk-safely.html">إزاي تثبّت تطبيق APK بأمان على أندرويد؟</a></h3>
           <p>تحقق من المصدر والأذونات قبل ما تثبّت أي ملف.</p>
         </article>
@@ -282,10 +317,10 @@
     <div class="wrap">
       <div class="band">
         <div>
-          <h2>حمّل «أذكاري» دلوقتي</h2>
-          <p>إصدار 3.7.3 متاح للتحميل المباشر، وقريبًا على Google Play إن شاء الله.</p>
+          <h2>جرّب «صحتي ودوائي» و«أذكاري» الآن</h2>
+          <p>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة، جاهزة للتحميل المباشر.</p>
         </div>
-        <div class="app-actions app-actions--dark"><a class="btn btn-teal" data-download="azkar" data-keep-text="1" href="https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.7.3/azkar-3.7.3.apk">حمّل التطبيق</a><a class="btn btn-outline-teal" href="apps/azkar.html">تفاصيل التطبيق</a></div>
+        <div class="app-actions app-actions--dark"><a class="btn btn-gold" data-download="afyamate" data-keep-text="1" href="https://alihafez980-afk.github.io/ali-apps/downloads/afyamate-1.0.0.apk">حمّل صحتي ودوائي</a><a class="btn btn-outline-teal" href="#apps">كل التطبيقات</a></div>
       </div>
     </div>
   </section>
@@ -335,8 +370,8 @@
     </div>
   </div>
 </footer>
-<script src="assets/script.js?v=24"></script>
-<script src="assets/i18n.js"></script>
-<script src="assets/features.js?v=24"></script>
+<script src="assets/script.js?v=25"></script>
+<script src="assets/i18n.js?v=25"></script>
+<script src="assets/features.js?v=25"></script>
 </body>
 </html>

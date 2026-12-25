@@ -332,4 +332,98 @@
   if (langBtn) langBtn.addEventListener("click", () => setTimeout(syncLang, 0));
   applyTheme(savedTheme);
   syncLang();
+
+  /* ---------- app category filters ---------- */
+  const filterBtns = document.querySelectorAll("[data-app-filter]");
+  const appsGrid = document.querySelector("[data-apps-grid]");
+  if (filterBtns.length && appsGrid) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.appFilter;
+        filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        appsGrid.querySelectorAll("[data-category]").forEach((card) => {
+          const cats = (card.dataset.category || "").split(/\s+/);
+          card.hidden = cat !== "all" && !cats.includes(cat);
+        });
+      });
+    });
+  }
+
+  /* ---------- full-screen screenshot lightbox ---------- */
+  const shotGroups = document.querySelectorAll(".shots, .phones");
+  if (shotGroups.length) {
+    const backdrop = document.createElement("div");
+    backdrop.className = "lb-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.innerHTML =
+      '<button class="lb-close" type="button" aria-label="إغلاق">✕</button>' +
+      '<button class="lb-nav lb-prev" type="button" aria-label="السابق">‹</button>' +
+      '<div class="lb-stage"><img alt=""></div>' +
+      '<div class="lb-caption"></div>' +
+      '<button class="lb-nav lb-next" type="button" aria-label="التالي">›</button>';
+    document.body.appendChild(backdrop);
+
+    const lbImg = backdrop.querySelector(".lb-stage img");
+    const lbCap = backdrop.querySelector(".lb-caption");
+    const btnClose = backdrop.querySelector(".lb-close");
+    const btnPrev = backdrop.querySelector(".lb-prev");
+    const btnNext = backdrop.querySelector(".lb-next");
+    let groupImgs = [];
+    let currentIdx = 0;
+
+    function showAt(idx) {
+      if (!groupImgs.length) return;
+      currentIdx = (idx + groupImgs.length) % groupImgs.length;
+      const target = groupImgs[currentIdx];
+      lbImg.src = target.currentSrc || target.src;
+      lbImg.alt = target.alt || "";
+      const fig = target.closest("figure");
+      const cap = fig && fig.querySelector("figcaption");
+      lbCap.textContent = (cap && cap.textContent) || target.alt || "";
+      const multi = groupImgs.length > 1;
+      btnPrev.hidden = !multi;
+      btnNext.hidden = !multi;
+    }
+    function openLb(imgs, idx) {
+      groupImgs = imgs;
+      showAt(idx);
+      backdrop.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeLb() {
+      backdrop.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    shotGroups.forEach((group) => {
+      const imgs = Array.from(group.querySelectorAll("img"));
+      imgs.forEach((img, idx) => {
+        img.addEventListener("click", () => openLb(imgs, idx));
+      });
+    });
+
+    btnClose.addEventListener("click", closeLb);
+    btnPrev.addEventListener("click", (e) => { e.stopPropagation(); showAt(currentIdx - 1); });
+    btnNext.addEventListener("click", (e) => { e.stopPropagation(); showAt(currentIdx + 1); });
+    backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeLb(); });
+    document.addEventListener("keydown", (e) => {
+      if (!backdrop.classList.contains("open")) return;
+      if (e.key === "Escape") closeLb();
+      else if (e.key === "ArrowLeft") showAt(currentIdx + (document.documentElement.dir === "rtl" ? 1 : -1));
+      else if (e.key === "ArrowRight") showAt(currentIdx + (document.documentElement.dir === "rtl" ? -1 : 1));
+    });
+  }
+
+  /* ---------- back-to-top floating button ---------- */
+  const topBtn = document.createElement("button");
+  topBtn.type = "button";
+  topBtn.className = "to-top";
+  topBtn.textContent = "↑";
+  topBtn.setAttribute("aria-label", t("العودة للأعلى", "Back to top"));
+  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.body.appendChild(topBtn);
+  window.addEventListener("scroll", () => {
+    topBtn.classList.toggle("show", window.scrollY > 420);
+  }, { passive: true });
 })();
