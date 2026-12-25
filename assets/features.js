@@ -32,6 +32,7 @@
     ["أذكاري: مواقيت الصلاة والأذكار والمصحف", "Azkari: prayer times, azkar and mushaf", "apps/azkar.html", "صلاة أذان أذكار مصحف قبلة prayer adhan qibla"],
     ["IPTV Player: مشغّل قوائمك الخاصة", "IPTV Player: your own playlists", "apps/iptv-player.html", "قنوات أفلام مسلسلات M3U Xtream channels movies"],
     ["راديو: إذاعات قرآن وأخبار مصرية مباشرة", "Radio: live Quran and Egyptian news stations", "apps/radio.html", "راديو إذاعة قرآن أخبار مصر تسجيل منبه radio quran news"],
+    ["صحتي ودوائي: متابعة الأدوية والصحة والساعة الذكية", "AfyaMate: medications, health & smartwatch tracker", "apps/afyamate.html", "صحتي دوائي صحة أدوية دواء ماء نوم ساعة صيام ضغط سكر PDF afyamate health medication water sleep"],
     ["تطبيقاتي", "My apps", "index.html#apps", "تحميل download apps"],
     ["المقالات", "Articles", "articles/index.html", "مقالات نصائح articles tips"],
     ["إزاي تختار تطبيق مواقيت صلاة يناسبك؟", "How to choose a prayer-times app", "articles/choose-prayer-app.html", "مواقيت صلاة prayer times"],
@@ -83,11 +84,12 @@
     fetch("https://api.github.com/repos/alihafez980-afk/ali-apps/releases?per_page=100")
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((rels) => {
-        stats = { azkar: 0, iptvplayer: 0, radio: 0 };
+        stats = { azkar: 0, iptvplayer: 0, radio: 0, afyamate: 0 };
         rels.forEach((rel) => {
           const key = rel.tag_name.startsWith("azkar-") ? "azkar"
             : rel.tag_name.startsWith("iptvplayer-") ? "iptvplayer"
-            : rel.tag_name.startsWith("radio-") ? "radio" : null;
+            : rel.tag_name.startsWith("radio-") ? "radio"
+            : rel.tag_name.startsWith("afyamate-") ? "afyamate" : null;
           if (key) (rel.assets || []).forEach((a) => { stats[key] += a.download_count || 0; });
         });
         renderStats();
@@ -149,7 +151,7 @@
   /* ---------- browser update notifications (local opt-in, honest limits) ---------- */
   // Bump CONTENT_VERSION whenever new articles/content ship; returning
   // opted-in visitors then get one local notification about the update.
-  const CONTENT_VERSION = "2026-12-24-no-ads3";
+  const CONTENT_VERSION = "2026-12-25-afyamate";
   const NOTIFY_KEY = "ali-notify-optin";
   const SEEN_CONTENT_KEY = "ali-notify-seen-content";
   const SEEN_RELEASE_KEY = "ali-notify-seen-release";
