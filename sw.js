@@ -1,12 +1,13 @@
 // Service worker: offline shell for the site's own pages/assets only.
 // Cross-origin requests (AdSense, GitHub API/downloads) are never intercepted.
-const CACHE = "ali-apps-v23";
+const CACHE = "ali-apps-v24";
 const CORE = [
   "./",
   "./index.html",
   "./apps/azkar.html",
   "./apps/iptv-player.html",
   "./apps/radio.html",
+  "./apps/afyamate.html",
   "./articles/index.html",
   "./articles/install-apk-safely.html",
   "./articles/evening-azkar-sleep.html",
@@ -42,6 +43,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith(".apk") || url.pathname.startsWith("/ali-apps/")) return;
   if (e.request.mode === "navigate") {
     // Pages: network first so updates/AdSense stay fresh, cache as offline fallback.
     e.respondWith(

@@ -10,9 +10,10 @@ const DOWNLOAD_URLS = {
 const CONTACT_EMAIL = "alihafez@muse.ai"; // يظهر في صفحة التواصل والفوتر
 
 document.querySelectorAll("[data-download]").forEach((el) => {
-  const url = DOWNLOAD_URLS[el.dataset.download];
-  if (url) {
+  const url = DOWNLOAD_URLS[el.dataset.download] || (el.getAttribute("href") || "").trim();
+  if (url && /^https?:\/\//.test(url)) {
     el.href = url;
+    el.removeAttribute("aria-disabled");
   } else {
     el.setAttribute("aria-disabled", "true");
     el.title = "رابط التحميل هيتفعّل بعد النشر";
