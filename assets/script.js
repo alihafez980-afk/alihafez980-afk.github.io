@@ -1,7 +1,7 @@
 // روابط التحميل: استبدل القيم بروابط GitHub Releases أو Google Play بعد النشر.
 // اتركها فارغة لتعطيل الزر مع رسالة «قريبًا».
 const DOWNLOAD_URLS = {
-  azkar: "https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.7.3/azkar-3.7.3.apk",
+  azkar: "https://alihafez980-afk.github.io/ali-apps/downloads/azkar-3.8.0.apk",
   iptvplayer: "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.0.2/iptvplayer-1.0.2.apk",
   radio: "https://alihafez980-afk.github.io/ali-apps/downloads/radio-1.2.0.apk",
   afyamate: "https://alihafez980-afk.github.io/ali-apps/downloads/afyamate-1.0.0.apk",
