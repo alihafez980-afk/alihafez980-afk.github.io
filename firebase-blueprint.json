@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "AppReview": {
+      "title": "App Review",
+      "description": "A public user review and 1-5 star rating for one of Ali Hafez's Android apps, keyed by the reviewer's Firebase Auth UID (one review per user per app).",
+      "type": "object",
+      "properties": {
+        "app": {
+          "type": "string",
+          "description": "App slug matching the parent appId path segment.",
+          "enum": ["afyamate", "azkar", "radio", "iptvplayer"],
+          "maxLength": 20
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the reviewer matching the document ID.",
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Public display name chosen by the reviewer (no PII).",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "stars": {
+          "type": "integer",
+          "description": "Star rating from 1 to 5.",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "text": {
+          "type": "string",
+          "description": "Review body text.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the review was first created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the review was last updated."
+        }
+      },
+      "required": [
+        "app",
+        "authorUid",
+        "authorName",
+        "stars",
+        "text",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/apps/{appId}/reviews/{authorUid}": {
+      "schema": "AppReview",
+      "description": "Publicly readable app reviews per app (afyamate, azkar, radio, iptvplayer). Authenticated users can create, update, or delete their own review (one per app); the site owner admin can delete spam reviews."
+    }
+  }
+}

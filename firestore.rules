@@ -1,0 +1,86 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// Collection /apps/{appId}/reviews/{authorUid} (appId in ['afyamate', 'azkar', 'radio', 'iptvplayer']; doc ID = reviewer Firebase Auth UID)
+//   -> fields:
+//      - app: string (required, immutable, matches appId)
+//      - authorUid: string (required, immutable, matches authorUid doc ID and request.auth.uid on create)
+//      - authorName: string (required, 1..60 chars, public display name only, no PII)
+//      - stars: int (required, 1..5)
+//      - text: string (required, 1..500 chars)
+//      - createdAt: timestamp (required, immutable, == request.time on create)
+//      - updatedAt: timestamp (required, == request.time on create/update)
+//
+// Access Matrix:
+// Collection /apps/{appId}/reviews/{authorUid}
+//   -> get/list: public for valid appId (explicitly requested public portfolio reviews; PII-free)
+//   -> create: signed-in owner (authorUid == request.auth.uid) with full schema + timestamp validation
+//   -> update: signed-in owner (authorUid == request.auth.uid) -> mutable fields: authorName, stars, text, updatedAt
+//   -> delete: signed-in owner (authorUid == request.auth.uid) OR single verified admin (alihafez980@gmail.com)
+// All other paths: denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email == 'alihafez980@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isValidAppId(appId) {
+      return appId in ['afyamate', 'azkar', 'radio', 'iptvplayer'];
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidReview(data, appId, authorUid) {
+      return data.keys().hasAll(['app', 'authorUid', 'authorName', 'stars', 'text', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['app', 'authorUid', 'authorName', 'stars', 'text', 'createdAt', 'updatedAt'])
+        && data.app is string
+        && data.app == appId
+        && data.authorUid is string
+        && data.authorUid == authorUid
+        && data.authorName is string
+        && data.authorName.size() >= 1
+        && data.authorName.size() <= 60
+        && data.stars is int
+        && data.stars >= 1
+        && data.stars <= 5
+        && data.text is string
+        && data.text.size() >= 1
+        && data.text.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /apps/{appId}/reviews/{authorUid} {
+      allow get, list: if isValidAppId(appId);
+
+      allow create: if isValidAppId(appId)
+        && isOwner(authorUid)
+        && isValidReview(request.resource.data, appId, authorUid)
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isValidAppId(appId)
+        && isOwner(authorUid)
+        && isValidReview(request.resource.data, appId, authorUid)
+        && areImmutableFieldsUnchanged(['app', 'authorUid', 'createdAt'])
+        && request.resource.data.updatedAt == request.time;
+
+      allow delete: if isValidAppId(appId)
+        && (isOwner(authorUid) || isAdmin());
+    }
+  }
+}
