@@ -70,17 +70,40 @@
       : '<span class="search-none">' + t("مفيش نتائج مطابقة", "No matching results") + "</span>";
   }
 
-  /* ---------- download stats + live latest releases from GitHub Releases API ---------- */
+  /* ---------- dynamic apps registry + GitHub Releases stats & latest releases ---------- */
+  let registryApps = [
+    { id: "afyamate", nameAr: "صحتي ودوائي", nameEn: "AfyaMate", page: "apps/afyamate.html" },
+    { id: "azkar", nameAr: "أذكاري", nameEn: "Azkari", page: "apps/azkar.html" },
+    { id: "radio", nameAr: "راديو", nameEn: "Radio", page: "apps/radio.html" },
+    { id: "iptvplayer", nameAr: "IPTV Player", nameEn: "IPTV Player", page: "apps/iptv-player.html" },
+  ];
   let stats = null;
   let latestByApp = null;
-  const RELEASE_APP_INFO = {
-    afyamate: { ar: "صحتي ودوائي", en: "AfyaMate", page: "apps/afyamate.html" },
-    azkar: { ar: "أذكاري", en: "Azkari", page: "apps/azkar.html" },
-    radio: { ar: "راديو", en: "Radio", page: "apps/radio.html" },
-    iptvplayer: { ar: "IPTV Player", en: "IPTV Player", page: "apps/iptv-player.html" },
-  };
+  let rawReleases = null;
+
+  function recomputeReleaseStats() {
+    if (!rawReleases) return;
+    stats = {};
+    latestByApp = {};
+    registryApps.forEach((a) => { stats[a.id] = 0; });
+    rawReleases.forEach((rel) => {
+      const tag = String(rel.tag_name || "");
+      const match = registryApps.find((a) => tag.startsWith(a.id + "-"));
+      if (match) {
+        (rel.assets || []).forEach((asset) => { stats[match.id] += asset.download_count || 0; });
+        if (!latestByApp[match.id]) latestByApp[match.id] = rel;
+      }
+    });
+    window.__ALI_APP_DOWNLOADS = stats;
+    renderStats();
+    window.dispatchEvent(new CustomEvent("ali-downloads-ready", { detail: stats }));
+  }
+
   function renderStats() {
     const loc = lang() === "en" ? "en-US" : "ar-EG";
+    document.querySelectorAll("[data-apps-count]").forEach((el) => {
+      el.textContent = String(registryApps.length);
+    });
     if (stats) {
       document.querySelectorAll("[data-stats]").forEach((el) => {
         const n = stats[el.dataset.stats];
@@ -101,39 +124,45 @@
     }
     const relWrap = document.querySelector("[data-latest-releases]");
     if (relWrap && latestByApp) {
-      const order = ["afyamate", "azkar", "radio", "iptvplayer"].filter((k) => latestByApp[k]);
-      relWrap.innerHTML = order.map((k) => {
-        const rel = latestByApp[k];
-        const info = RELEASE_APP_INFO[k];
+      const list = registryApps.filter((a) => latestByApp[a.id]).slice(0, 8);
+      relWrap.innerHTML = list.map((info) => {
+        const rel = latestByApp[info.id];
         const dt = rel.published_at ? new Date(rel.published_at).toLocaleDateString(loc, { year: "numeric", month: "short", day: "numeric" }) : "";
         const apk = (rel.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
         const dlUrl = apk ? apk.browser_download_url : (base + info.page);
-        const ver = rel.tag_name.replace(/^[a-z]+-/i, "");
+        const ver = rel.tag_name.replace(/^[a-z0-9-]+?-/i, "");
         return '<article class="card release-card">' +
-          '<div class="review-card-head"><b>' + (lang() === "en" ? info.en : info.ar) + '</b><span class="tag">v' + ver + '</span></div>' +
+          '<div class="review-card-head"><b>' + (lang() === "en" ? info.nameEn : info.nameAr) + '</b><span class="tag">v' + ver + '</span></div>' +
           '<small>' + (dt ? t("نُشر في ", "Released ") + dt : "") + '</small>' +
           '<div class="release-actions"><a class="btn btn-teal" href="' + dlUrl + '">' + t("تحميل APK", "Download APK") + '</a>' +
           '<a class="release-more" href="' + base + info.page + '">' + t("التفاصيل", "Details") + '</a></div></article>';
       }).join("");
     }
   }
-  if (document.querySelector("[data-stats]") || document.querySelector("[data-latest-releases]")) {
+
+  const registryReady = fetch(base + "assets/apps-registry.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => {
+      if (data && Array.isArray(data.apps) && data.apps.length) {
+        registryApps = data.apps;
+        registryApps.forEach((a) => {
+          if (!INDEX.some((e) => e[2] === a.page)) {
+            INDEX.unshift([a.nameAr, a.nameEn, a.page, a.keywords || ""]);
+          }
+        });
+        recomputeReleaseStats();
+        renderStats();
+      }
+      return registryApps;
+    })
+    .catch(() => registryApps);
+
+  if (document.querySelector("[data-stats]") || document.querySelector("[data-latest-releases]") || document.querySelector("[data-apps-directory]")) {
     fetch("https://api.github.com/repos/alihafez980-afk/ali-apps/releases?per_page=100")
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((rels) => {
-        stats = { azkar: 0, iptvplayer: 0, radio: 0, afyamate: 0 };
-        latestByApp = {};
-        rels.forEach((rel) => {
-          const key = rel.tag_name.startsWith("azkar-") ? "azkar"
-            : rel.tag_name.startsWith("iptvplayer-") ? "iptvplayer"
-            : rel.tag_name.startsWith("radio-") ? "radio"
-            : rel.tag_name.startsWith("afyamate-") ? "afyamate" : null;
-          if (key) {
-            (rel.assets || []).forEach((a) => { stats[key] += a.download_count || 0; });
-            if (!latestByApp[key]) latestByApp[key] = rel;
-          }
-        });
-        renderStats();
+        rawReleases = rels;
+        recomputeReleaseStats();
       })
       .catch(() => {}); // offline / rate-limited: stats line simply stays hidden
   }
@@ -336,25 +365,136 @@
   applyTheme(savedTheme);
   syncLang();
 
-  /* ---------- app category filters ---------- */
+  /* ---------- app category filters, live search, live sort, dynamic directory & tabbed showcase ---------- */
   const filterBtns = document.querySelectorAll("[data-app-filter]");
   const appsGrid = document.querySelector("[data-apps-grid]");
+  const appSearchInput = document.querySelector("[data-app-search]");
+  const appSortSelect = document.querySelector("[data-app-sort]");
+  let activeAppCat = "all";
+
+  function applyAppsFilterAndSort() {
+    if (!appsGrid) return;
+    const q = (appSearchInput ? appSearchInput.value : "").trim().toLowerCase();
+    const sortMode = appSortSelect ? appSortSelect.value : "default";
+    const cards = Array.from(appsGrid.querySelectorAll("[data-category]"));
+    cards.forEach((card, idx) => {
+      if (!card.dataset.origIdx) card.dataset.origIdx = String(idx);
+      const cats = (card.dataset.category || "").split(/\s+/);
+      const matchCat = activeAppCat === "all" || cats.includes(activeAppCat);
+      const matchQ = !q || card.textContent.toLowerCase().includes(q);
+      card.hidden = !(matchCat && matchQ);
+    });
+    if (sortMode !== "default") {
+      const downloadsMap = window.__ALI_APP_DOWNLOADS || {};
+      const ratingsMap = window.__ALI_APP_RATINGS || {};
+      cards.sort((a, b) => {
+        const idA = a.dataset.appId || "";
+        const idB = b.dataset.appId || "";
+        if (sortMode === "downloads") return (downloadsMap[idB] || 0) - (downloadsMap[idA] || 0);
+        if (sortMode === "rating") return (ratingsMap[idB] || 0) - (ratingsMap[idA] || 0);
+        return Number(a.dataset.origIdx || 0) - Number(b.dataset.origIdx || 0);
+      });
+      cards.forEach((c) => appsGrid.appendChild(c));
+    } else {
+      cards.sort((a, b) => Number(a.dataset.origIdx || 0) - Number(b.dataset.origIdx || 0));
+      cards.forEach((c) => appsGrid.appendChild(c));
+    }
+  }
+
   if (filterBtns.length && appsGrid) {
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const cat = btn.dataset.appFilter;
+        activeAppCat = btn.dataset.appFilter || "all";
         filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
-        appsGrid.querySelectorAll("[data-category]").forEach((card) => {
-          const cats = (card.dataset.category || "").split(/\s+/);
-          card.hidden = cat !== "all" && !cats.includes(cat);
-        });
+        applyAppsFilterAndSort();
       });
     });
   }
+  if (appSearchInput) appSearchInput.addEventListener("input", applyAppsFilterAndSort);
+  if (appSortSelect) appSortSelect.addEventListener("change", applyAppsFilterAndSort);
+  window.addEventListener("ali-downloads-ready", applyAppsFilterAndSort);
+  window.addEventListener("ali-ratings-ready", applyAppsFilterAndSort);
+
+  // Dynamic Apps Directory renderer (apps/index.html)
+  const dirGrid = document.querySelector("[data-apps-directory]");
+  function renderAppsDirectory() {
+    if (!dirGrid || !registryApps.length) return;
+    const isEn = lang() === "en";
+    dirGrid.innerHTML = registryApps.map((a, idx) => {
+      const name = isEn ? a.nameEn : a.nameAr;
+      const tag = isEn ? a.taglineEn : a.taglineAr;
+      const catLbl = isEn ? a.categoryLabelEn : a.categoryLabelAr;
+      const verLbl = isEn ? ("Version " + a.version + " available") : ("إصدار " + a.version + " متاح للتحميل");
+      const meta = isEn
+        ? ("Size " + a.size + " · Android " + a.minAndroid + "+ · Updated " + a.updatedEn)
+        : ("الحجم " + a.size + " · أندرويد " + a.minAndroid + " أو أحدث · آخر تحديث " + a.updatedAr);
+      return '<article class="card" data-orig-idx="' + idx + '" data-app-id="' + a.id + '" data-category="' + (a.categories || []).join(" ") + '">' +
+        '<div class="app-head">' +
+        '<img class="app-icon" src="' + base + a.icon + '" alt="' + name + '">' +
+        '<div><h3>' + name + '</h3><div class="app-badges">' +
+        '<span class="tag">' + verLbl + '</span>' +
+        '<span class="tag cat">' + catLbl + '</span>' +
+        '<a class="rating-badge" data-rating-badge="' + a.id + '" href="' + base + a.page + '#reviews" hidden></a>' +
+        '</div></div></div>' +
+        '<p>' + tag + '</p>' +
+        '<div class="app-actions"><a class="btn btn-teal" href="' + a.downloadUrl + '">' + t("حمّل التطبيق", "Download app") + '</a>' +
+        '<a class="btn btn-outline-teal" href="' + base + a.page + '">' + t("تفاصيل التطبيق", "App details") + '</a></div>' +
+        '<p class="stat-line" data-stats="' + a.id + '" hidden></p>' +
+        '<p class="dl-meta">' + meta + '</p></article>';
+    }).join("");
+    renderStats();
+    applyAppsFilterAndSort();
+    window.dispatchEvent(new CustomEvent("ali-directory-rendered"));
+  }
+
+  // Unified Tabbed App Showcase (index.html — scales cleanly to 10+ apps)
+  const showcaseRoot = document.querySelector("[data-showcase]");
+  let activeShowcaseId = null;
+  function renderShowcase() {
+    if (!showcaseRoot || !registryApps.length) return;
+    const isEn = lang() === "en";
+    if (!activeShowcaseId || !registryApps.some((a) => a.id === activeShowcaseId)) {
+      activeShowcaseId = registryApps[0].id;
+    }
+    const appObj = registryApps.find((a) => a.id === activeShowcaseId) || registryApps[0];
+    const name = isEn ? appObj.nameEn : appObj.nameAr;
+    const tag = isEn ? appObj.taglineEn : appObj.taglineAr;
+    const tabsHtml = registryApps.map((a) => {
+      const aName = isEn ? a.nameEn : a.nameAr;
+      const active = a.id === appObj.id;
+      return '<button type="button" class="showcase-tab' + (active ? " active" : "") + '" role="tab" aria-selected="' + active + '" data-showcase-tab="' + a.id + '">' +
+        '<img src="' + base + a.icon + '" alt="">' + aName + '</button>';
+    }).join("");
+    const shotsHtml = (appObj.shots || []).map((s) =>
+      '<figure><img src="' + base + s.src + '" alt="' + (isEn ? s.capEn : s.capAr) + '" loading="lazy"><figcaption>' + (isEn ? s.capEn : s.capAr) + '</figcaption></figure>'
+    ).join("");
+    const videoHtml = appObj.video
+      ? '<div class="showcase-video-row"><figure><video controls preload="metadata" poster="' + base + (appObj.videoPoster || "") + '" src="' + base + appObj.video + '"></video><figcaption>' +
+        (isEn ? (name + " promo video") : ("فيديو " + name + " الترويجي")) + '</figcaption></figure></div>'
+      : "";
+    showcaseRoot.innerHTML =
+      '<div class="showcase-tabs" role="tablist">' + tabsHtml + '</div>' +
+      '<div class="showcase-panel">' +
+      '<p class="sub" style="margin-bottom:1.2rem">' + tag + '</p>' +
+      '<div class="shots shots-4">' + shotsHtml + '</div>' +
+      videoHtml +
+      '<div class="app-actions app-actions--center" style="margin-top:1.4rem">' +
+      '<a class="btn btn-teal" href="' + appObj.downloadUrl + '">' + t("حمّل التطبيق", "Download app") + '</a>' +
+      '<a class="btn btn-outline-teal" href="' + base + appObj.page + '">' + t("تفاصيل التطبيق", "App details") + '</a>' +
+      '</div></div>';
+
+    showcaseRoot.querySelectorAll("[data-showcase-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeShowcaseId = btn.dataset.showcaseTab;
+        renderShowcase();
+      });
+    });
+    if (window.__aliBindLightbox) window.__aliBindLightbox(showcaseRoot);
+  }
 
   /* ---------- full-screen screenshot lightbox ---------- */
-  const shotGroups = document.querySelectorAll(".shots, .phones");
-  if (shotGroups.length) {
+  const hasLightboxTargets = Boolean(document.querySelector(".shots, .phones, [data-showcase]"));
+  if (hasLightboxTargets) {
     const backdrop = document.createElement("div");
     backdrop.className = "lb-backdrop";
     backdrop.setAttribute("role", "dialog");
@@ -399,12 +539,19 @@
       document.body.style.overflow = "";
     }
 
-    shotGroups.forEach((group) => {
-      const imgs = Array.from(group.querySelectorAll("img"));
-      imgs.forEach((img, idx) => {
-        img.addEventListener("click", () => openLb(imgs, idx));
+    function bindLightbox(root) {
+      const scope = root || document;
+      scope.querySelectorAll(".shots, .phones").forEach((group) => {
+        const imgs = Array.from(group.querySelectorAll("img"));
+        imgs.forEach((img, idx) => {
+          if (img.dataset.lbBound) return;
+          img.dataset.lbBound = "1";
+          img.addEventListener("click", () => openLb(imgs, idx));
+        });
       });
-    });
+    }
+    window.__aliBindLightbox = bindLightbox;
+    bindLightbox(document);
 
     btnClose.addEventListener("click", closeLb);
     btnPrev.addEventListener("click", (e) => { e.stopPropagation(); showAt(currentIdx - 1); });
@@ -429,6 +576,15 @@
       else if (e.key === "ArrowRight") showAt(currentIdx + (document.documentElement.dir === "rtl" ? -1 : 1));
     });
   }
+
+  registryReady.then(() => {
+    renderAppsDirectory();
+    renderShowcase();
+  });
+  new MutationObserver(() => {
+    renderAppsDirectory();
+    renderShowcase();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   /* ---------- offline QR quick-download card & sticky bar on app pages ---------- */
   const appHero = document.querySelector(".app-hero");

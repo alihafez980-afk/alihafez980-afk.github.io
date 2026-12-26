@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // Assumed Data Model:
-// 1. Collection /apps/{appId}/reviews/{authorUid} (appId in ['afyamate', 'azkar', 'radio', 'iptvplayer']; doc ID = reviewer Firebase Auth UID)
+// 1. Collection /apps/{appId}/reviews/{authorUid} (appId: lowercase slug ^[a-z][a-z0-9-]{1,29}$ != 'general'; doc ID = reviewer Firebase Auth UID)
 //   -> fields:
 //      - app: string (required, immutable, matches appId)
 //      - authorUid: string (required, immutable, matches authorUid doc ID and request.auth.uid on create)
@@ -17,7 +17,7 @@ rules_version = '2';
 //   -> fields:
 //      - authorUid: string (required, immutable, == request.auth.uid on create, 1..128 chars)
 //      - name: string (required, immutable, 1..60 chars)
-//      - app: string (required, immutable, in ['general', 'afyamate', 'azkar', 'radio', 'iptvplayer'])
+//      - app: string (required, immutable, lowercase slug ^[a-z][a-z0-9-]{1,29}$ including 'general')
 //      - category: string (required, immutable, in ['bug', 'suggestion', 'question'])
 //      - message: string (required, immutable, 5..1000 chars)
 //      - status: string (required, 'new' on create; admin-only mutable in ['new', 'read'])
@@ -25,7 +25,7 @@ rules_version = '2';
 //
 // Access Matrix:
 // Collection /apps/{appId}/reviews/{authorUid}
-//   -> get/list: public for valid appId (explicitly requested public portfolio reviews; PII-free)
+//   -> get/list: public for valid appId slug (explicitly requested public portfolio reviews; PII-free)
 //   -> create: signed-in owner (authorUid == request.auth.uid) without adminReply/adminReplyAt, full schema + server timestamp check
 //   -> update:
 //        (a) signed-in owner (authorUid == request.auth.uid) -> mutable fields ONLY: authorName, stars, text, updatedAt
@@ -55,8 +55,15 @@ service cloud.firestore {
         && request.auth.token.email_verified == true;
     }
 
+    function isValidSlug(slug) {
+      return slug is string
+        && slug.size() >= 2
+        && slug.size() <= 30
+        && slug.matches('^[a-z][a-z0-9-]{1,29}$');
+    }
+
     function isValidAppId(appId) {
-      return appId in ['afyamate', 'azkar', 'radio', 'iptvplayer'];
+      return isValidSlug(appId) && appId != 'general';
     }
 
     function areImmutableFieldsUnchanged(fields) {
@@ -118,8 +125,7 @@ service cloud.firestore {
         && data.name is string
         && data.name.size() >= 1
         && data.name.size() <= 60
-        && data.app is string
-        && data.app in ['general', 'afyamate', 'azkar', 'radio', 'iptvplayer']
+        && isValidSlug(data.app)
         && data.category is string
         && data.category in ['bug', 'suggestion', 'question']
         && data.message is string

@@ -26,9 +26,26 @@ import {
   updateDoc,
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-const VALID_APPS = ["afyamate", "azkar", "radio", "iptvplayer"];
-const VALID_APPS_SET = new Set(VALID_APPS);
 const ADMIN_EMAIL = "alihafez980@gmail.com";
+const SLUG_RE = /^[a-z][a-z0-9-]{1,29}$/;
+const DEFAULT_APPS = [
+  { id: "afyamate", nameAr: "صحتي ودوائي", nameEn: "AfyaMate", page: "apps/afyamate.html" },
+  { id: "azkar", nameAr: "أذكاري", nameEn: "Azkari", page: "apps/azkar.html" },
+  { id: "radio", nameAr: "راديو", nameEn: "Radio", page: "apps/radio.html" },
+  { id: "iptvplayer", nameAr: "IPTV Player", nameEn: "IPTV Player", page: "apps/iptv-player.html" },
+];
+
+async function loadAppsCatalog() {
+  try {
+    const regUrl = new URL("./apps-registry.json", import.meta.url);
+    const res = await fetch(regUrl.href);
+    if (res.ok) {
+      const data = await res.json();
+      if (data && Array.isArray(data.apps) && data.apps.length) return data.apps;
+    }
+  } catch (e) {}
+  return DEFAULT_APPS;
+}
 
 const OperationType = Object.freeze({
   CREATE: "create",
@@ -193,19 +210,25 @@ function enhanceFormWidgets(form) {
 }
 
 async function initCloudReviews() {
+  const catalog = await loadAppsCatalog();
+  const VALID_APPS = catalog.map((a) => a.id).filter((id) => SLUG_RE.test(id) && id !== "general");
+  const VALID_APPS_SET = new Set(VALID_APPS);
+  const isAllowedApp = (id) => Boolean(id && SLUG_RE.test(id) && id !== "general");
+
   const lists = Array.from(document.querySelectorAll("[data-review-list]")).filter((el) =>
-    VALID_APPS_SET.has(el.dataset.reviewList)
+    isAllowedApp(el.dataset.reviewList)
   );
   const forms = Array.from(document.querySelectorAll("[data-review-form]")).filter((el) =>
-    VALID_APPS_SET.has(el.dataset.reviewForm)
+    isAllowedApp(el.dataset.reviewForm)
   );
   const ratingBadges = Array.from(document.querySelectorAll("[data-rating-badge]")).filter((el) =>
-    VALID_APPS_SET.has(el.dataset.ratingBadge)
+    isAllowedApp(el.dataset.ratingBadge)
   );
+  const hasAppsDirectory = Boolean(document.querySelector("[data-apps-directory]"));
   const heroRatingEl = document.querySelector("[data-hero-rating]");
   const recentReviewsEl = document.querySelector("[data-recent-reviews]");
 
-  if (!lists.length && !forms.length && !ratingBadges.length && !heroRatingEl && !recentReviewsEl) return;
+  if (!lists.length && !forms.length && !ratingBadges.length && !hasAppsDirectory && !heroRatingEl && !recentReviewsEl) return;
 
   // Clean up any legacy browser-only reviews stored before Firestore v30
   try {
@@ -224,12 +247,12 @@ async function initCloudReviews() {
   const db = getFirestore(app, config.firestoreDatabaseId);
   const auth = getAuth(app);
 
-  const APP_META = {
-    afyamate: { ar: "صحتي ودوائي", en: "AfyaMate", href: "apps/afyamate.html#reviews" },
-    azkar: { ar: "أذكاري", en: "Azkari", href: "apps/azkar.html#reviews" },
-    radio: { ar: "راديو", en: "Radio", href: "apps/radio.html#reviews" },
-    iptvplayer: { ar: "IPTV Player", en: "IPTV Player", href: "apps/iptv-player.html#reviews" },
-  };
+  const inSubdir = /\/(apps|articles)\//i.test(window.location.pathname);
+  const prefix = inSubdir ? "../" : "";
+  const APP_META = {};
+  catalog.forEach((a) => {
+    APP_META[a.id] = { ar: a.nameAr, en: a.nameEn, href: prefix + a.page + "#reviews" };
+  });
 
   // Homepage live rating badges + overall hero rating stat + recent reviews feed
   const homeStatsByApp = new Map();
@@ -239,15 +262,22 @@ async function initCloudReviews() {
   function renderHomepageRatings() {
     let totalCount = 0;
     let totalStars = 0;
-    ratingBadges.forEach((el) => {
+    homeStatsByApp.forEach((st) => {
+      if (st && st.count) {
+        totalCount += st.count;
+        totalStars += st.sum;
+      }
+    });
+    const liveBadges = Array.from(document.querySelectorAll("[data-rating-badge]")).filter((el) =>
+      isAllowedApp(el.dataset.ratingBadge)
+    );
+    liveBadges.forEach((el) => {
       const appId = el.dataset.ratingBadge;
       const st = homeStatsByApp.get(appId);
       if (!st || !st.count) {
         el.hidden = true;
         return;
       }
-      totalCount += st.count;
-      totalStars += st.sum;
       const avg = Math.round((st.sum / st.count) * 10) / 10;
       const loc = lang() === "en" ? "en-US" : "ar-EG";
       el.hidden = false;
@@ -353,7 +383,9 @@ async function initCloudReviews() {
     }
   }
 
-  if (ratingBadges.length || heroRatingEl || recentReviewsEl) {
+  window.addEventListener("ali-directory-rendered", renderHomepageRatings);
+
+  if (ratingBadges.length || hasAppsDirectory || heroRatingEl || recentReviewsEl) {
     Promise.all(
       VALID_APPS.map(async (appId) => {
         try {
@@ -378,6 +410,12 @@ async function initCloudReviews() {
         }
       })
     ).then((allGroups) => {
+      const ratingsObj = {};
+      homeStatsByApp.forEach((v, k) => {
+        ratingsObj[k] = v.count ? v.sum / v.count : 0;
+      });
+      window.__ALI_APP_RATINGS = ratingsObj;
+      window.dispatchEvent(new CustomEvent("ali-ratings-ready", { detail: ratingsObj }));
       homeRecentReviews = allGroups
         .flat()
         .sort((a, b) => toMillis(b.updatedAt || b.createdAt) - toMillis(a.updatedAt || a.createdAt));

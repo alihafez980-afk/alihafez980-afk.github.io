@@ -23,7 +23,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
 const ADMIN_EMAIL = "alihafez980@gmail.com";
-const VALID_APPS = new Set(["general", "afyamate", "azkar", "radio", "iptvplayer"]);
+const SLUG_RE = /^[a-z][a-z0-9-]{1,29}$/;
 const VALID_CATS = new Set(["bug", "suggestion", "question"]);
 
 const APP_LABELS = {
@@ -112,6 +112,28 @@ async function initContactCloud() {
   const form = document.querySelector("[data-contact-form]");
   const inboxWrap = document.querySelector("[data-admin-inbox]");
   if (!form && !inboxWrap) return;
+
+  // Load dynamic apps list from apps-registry.json so any new app appears automatically
+  try {
+    const regUrl = new URL("./apps-registry.json", import.meta.url);
+    const regRes = await fetch(regUrl.href);
+    if (regRes.ok) {
+      const reg = await regRes.json();
+      if (reg && Array.isArray(reg.apps)) {
+        const appSelect = form ? form.querySelector('select[name="app"]') : null;
+        reg.apps.forEach((a) => {
+          if (!a || !SLUG_RE.test(a.id)) return;
+          APP_LABELS[a.id] = [a.nameAr || a.id, a.nameEn || a.nameAr || a.id];
+          if (appSelect && !appSelect.querySelector('option[value="' + a.id + '"]')) {
+            const opt = document.createElement("option");
+            opt.value = a.id;
+            opt.textContent = lang() === "en" ? APP_LABELS[a.id][1] : APP_LABELS[a.id][0];
+            appSelect.appendChild(opt);
+          }
+        });
+      }
+    }
+  } catch (e) {}
 
   let config;
   try {
@@ -437,7 +459,7 @@ async function initContactCloud() {
         await addDoc(collection(db, "contact_messages"), {
           authorUid: user.uid,
           name: senderName,
-          app: VALID_APPS.has(appVal) ? appVal : "general",
+          app: SLUG_RE.test(appVal) ? appVal : "general",
           category: VALID_CATS.has(catVal) ? catVal : "question",
           message,
           status: "new",

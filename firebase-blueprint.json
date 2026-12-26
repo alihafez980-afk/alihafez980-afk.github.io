@@ -2,14 +2,15 @@
   "entities": {
     "AppReview": {
       "title": "App Review",
-      "description": "A public user review and 1-5 star rating for one of Ali Hafez's Android apps, keyed by the reviewer's Firebase Auth UID (one review per user per app), with an optional admin-only developer reply.",
+      "description": "A public user review and 1-5 star rating for any of Ali Hafez's Android apps, keyed by the reviewer's Firebase Auth UID (one review per user per app), with an optional admin-only developer reply.",
       "type": "object",
       "properties": {
         "app": {
           "type": "string",
-          "description": "App slug matching the parent appId path segment.",
-          "enum": ["afyamate", "azkar", "radio", "iptvplayer"],
-          "maxLength": 20
+          "description": "App slug matching the parent appId path segment (lowercase alphanumeric/hyphen slug, 2..30 chars, not 'general').",
+          "pattern": "^[a-z][a-z0-9-]{1,29}$",
+          "minLength": 2,
+          "maxLength": 30
         },
         "authorUid": {
           "type": "string",
@@ -84,9 +85,10 @@
         },
         "app": {
           "type": "string",
-          "description": "Related app slug or general inquiry.",
-          "enum": ["general", "afyamate", "azkar", "radio", "iptvplayer"],
-          "maxLength": 20
+          "description": "Related app slug or 'general' for site-wide inquiries.",
+          "pattern": "^[a-z][a-z0-9-]{1,29}$",
+          "minLength": 2,
+          "maxLength": 30
         },
         "category": {
           "type": "string",
@@ -126,11 +128,11 @@
   "firestore": {
     "/apps/{appId}/reviews/{authorUid}": {
       "schema": "AppReview",
-      "description": "Publicly readable app reviews per app (afyamate, azkar, radio, iptvplayer). Authenticated users can create, update, or delete their own review (one per app); the single verified site admin can reply to or delete reviews."
+      "description": "Publicly readable app reviews per registered app slug. Authenticated users can create, update, or delete their own review (one per app); the single verified site admin can reply to or delete reviews."
     },
     "/contact_messages/{messageId}": {
       "schema": "ContactMessage",
-      "description": "Private contact/bug-report inbox. Signed-in visitors can create messages; only the single verified site admin can read, mark read/unread, or delete messages."
+      "description": "Private contact/bug-report inbox. Signed-in visitors can create messages for 'general' or any app slug; only the single verified site admin can read, mark read/unread, or delete messages."
     }
   }
 }
