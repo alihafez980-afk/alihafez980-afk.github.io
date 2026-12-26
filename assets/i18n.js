@@ -776,6 +776,9 @@ const EN = {
 "مساعدك الصحي اليومي بدون إنترنت: أدوية، ماء، ساعة ذكية ونوم، وضع الصيام، وتقارير PDF وExcel للطبيب.": "Your offline daily health companion: medications, hydration, smartwatch & sleep, fasting mode, and PDF/Excel doctor reports.",
 "مقالات قصيرة وعملية عن التطبيقات، العبادة والأذكار، الصحة والأدوية، التقنية، وإدارة المصاريف.": "Short, practical articles about apps, worship & azkar, health & medications, tech, and personal finance.",
 "نعم، جميع تطبيقاتنا (مثل صحتي ودوائي، أذكاري، راديو، IPTV Player، وغيرها) مجانية بالكامل وبدون أي إعلانات مزعجة داخل التطبيقات.": "Yes, all our apps (including AfyaMate, Azkari, Radio, IPTV Player, and future releases) are completely free with zero intrusive in-app ads.",
+"إصدار 1.3.0 متاح للتحميل": "Version 1.3.0 available",
+"إصدار 1.3.0 متاح للتحميل المباشر.": "Version 1.3.0 is available for direct download.",
+"— عرض اسم القارئ أو البرنامج تلقائيًا (ICY)، شريط المحطات المستمع إليها مؤخرًا، تطوير «تسجيلاتي» (سرعة التشغيل حتى 2x، تقديم/ترجيع 15 ثانية، إعادة التسمية، والحفظ في مجلد Music/Radio)، تعديل المحطات المخصصة، مؤقت نوم مخصص، زر التحقق اليدوي من التحديثات، تزامن شريط الحالة مع الوضع النهاري والليلي، وإصلاح 8 أخطاء شملت الودجت والتسجيل والصوت.": "— Live ICY stream info (reciter/show name), Recently Played row, upgraded My Recordings (up to 2x playback speed, ±15s skip, rename, save to Music/Radio), edit custom stations, custom sleep timer, manual update check, light/dark system bars, and 8 bug fixes across widget, recording, and audio.",
 };
 
 const LANG_KEY = "ali-apps-lang";

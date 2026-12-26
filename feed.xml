@@ -5,8 +5,15 @@
   <link>https://alihafez980-afk.github.io/</link>
   <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Sat, 26 Dec 2026 14:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 18:20:00 GMT</lastBuildDate>
   <atom:link href="https://alihafez980-afk.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>تطبيق راديو (Radio) v1.3.0</title>
+    <link>https://alihafez980-afk.github.io/apps/radio.html</link>
+    <guid>https://alihafez980-afk.github.io/apps/radio.html#v1.3.0</guid>
+    <pubDate>Sat, 26 Dec 2026 18:20:00 GMT</pubDate>
+    <description>تحديث كبير لتطبيق راديو: عرض بيانات البث المباشر (ICY)، شريط المحطات الأخيرة، تطوير تسجيلاتي (سرعة التشغيل، إعادة التسمية، حفظ في الموسيقى)، تعديل المحطات المخصصة، ومؤقت نوم مخصص مع إصلاح 8 أخطاء.</description>
+  </item>
   <item>
     <title>دليلك لمتابعة الأدوية والساعة الذكية والصيام في «صحتي ودوائي»</title>
     <link>https://alihafez980-afk.github.io/articles/afyamate-health-guide.html</link>
@@ -27,13 +34,6 @@
     <guid>https://alihafez980-afk.github.io/apps/azkar.html#v3.8.1</guid>
     <pubDate>Sat, 26 Dec 2026 13:17:00 GMT</pubDate>
     <description>مواقيت صلاة وأذان وأذكار ومصحف بوضع ليلي وتنبيه التحديثات التلقائي.</description>
-  </item>
-  <item>
-    <title>تطبيق راديو (Radio) v1.2.1</title>
-    <link>https://alihafez980-afk.github.io/apps/radio.html</link>
-    <guid>https://alihafez980-afk.github.io/apps/radio.html#v1.2.1</guid>
-    <pubDate>Sat, 26 Dec 2026 13:17:00 GMT</pubDate>
-    <description>36+ إذاعة قرآن وأخبار مصرية مباشرة مع ودجت وتسجيل البث وتنبيه التحديثات التلقائي.</description>
   </item>
   <item>
     <title>تطبيق IPTV Player v1.1.1</title>
