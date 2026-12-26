@@ -384,9 +384,5 @@ form.site-form select.sr-select{display:none !important;width:0 !important;paddi
 .showcase-video-row figure{margin:0;text-align:center}
 .showcase-video-row video{width:100%;max-width:300px;aspect-ratio:9/16;object-fit:cover;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000}
 .showcase-video-row figcaption{color:var(--muted);margin-top:.55rem;font-weight:700;font-size:.9rem}
-
-
-
-
-
-
+.changelog-toggle{display:inline-flex;align-items:center;gap:.4rem;margin:.4rem 0 1.4rem;padding:.48rem 1.05rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--teal);font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .16s ease}
+.changelog-toggle:hover{border-color:var(--teal);background:var(--teal);color:#fff}

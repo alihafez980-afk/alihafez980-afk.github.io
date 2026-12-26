@@ -730,6 +730,39 @@
     });
   }
 
+  /* ---------- collapsible changelog: show latest 2 versions, hide older behind toggle ---------- */
+  document.querySelectorAll("ul.changelog").forEach((list) => {
+    const items = Array.from(list.children).filter((el) => el.tagName === "LI");
+    const VISIBLE_LIMIT = 2;
+    if (items.length <= VISIBLE_LIMIT) return;
+    const older = items.slice(VISIBLE_LIMIT);
+    let expanded = false;
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "changelog-toggle";
+
+    const syncChangelog = () => {
+      older.forEach((li) => { li.hidden = !expanded; });
+      btn.setAttribute("aria-expanded", String(expanded));
+      btn.textContent = expanded
+        ? t("إخفاء الإصدارات الأقدم ▲", "Hide older versions ▲")
+        : t("عرض الإصدارات الأقدم (" + older.length + ") ▼", "Show older versions (" + older.length + ") ▼");
+    };
+
+    btn.addEventListener("click", () => {
+      expanded = !expanded;
+      syncChangelog();
+    });
+    list.insertAdjacentElement("afterend", btn);
+    syncChangelog();
+
+    new MutationObserver(syncChangelog).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+  });
+
   /* ---------- back-to-top floating button ---------- */
   const topBtn = document.createElement("button");
   topBtn.type = "button";
