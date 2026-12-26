@@ -565,6 +565,14 @@ const EN = {
 "قبل زيارة الطبيب تقدر تصدّر تقرير كامل بالقياسات (ضغط الدم، السكر، الوزن، النبض) والتزام الأدوية كملف PDF أو Excel، وتجهّز بطاقة طوارئ بكود QR فيها فصيلة الدم والحساسية، مع حفظ نسخة احتياطية آمنة على Google Drive بحسابك.": "Before a doctor visit, export a complete PDF or Excel report of vitals (blood pressure, blood sugar, weight, heart rate) and medication adherence, prepare an Emergency QR card with blood type and allergies, and back everything up safely to your Google Drive.",
 "التطبيق يشتغل بالكامل بدون إنترنت، وكل بياناتك الصحية محفوظة على جهازك فقط.": "The app works completely offline, and all your health data stays privately on your device.",
 "صفحة تطبيق صحتي ودوائي والتحميل": "AfyaMate App Page & Download",
+"إصدار 1.0.1 متاح للتحميل": "Version 1.0.1 available to download",
+"إصدار 1.0.1 موقع رسمياً ومتاح للتحميل المباشر.": "Version 1.0.1 is officially signed and available for direct download.",
+"إصدار 3.8.1 متاح للتحميل": "Version 3.8.1 available to download",
+"إصدار 3.8.1 متاح للتحميل المباشر.": "Version 3.8.1 is available for direct download.",
+"إصدار 1.2.1 متاح للتحميل": "Version 1.2.1 available to download",
+"إصدار 1.2.1 متاح للتحميل المباشر.": "Version 1.2.1 is available for direct download.",
+"إصدار 1.1.1 متاح للتحميل المباشر.": "Version 1.1.1 is available for direct download.",
+"— إضافة تنبيه التحديثات التلقائي داخل التطبيق لإعلامك فور توفر إصدار أحدث بزر تحميل مباشر.": "— Added automatic in-app update notifications with a direct download button whenever a newer release is published.",
 };
 
 const LANG_KEY = "ali-apps-lang";
