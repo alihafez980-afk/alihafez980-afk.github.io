@@ -1,6 +1,7 @@
 // Live shared user reviews powered by Firebase Firestore & Google Sign-In.
-// Reads are public for all visitors; writing, editing, or deleting a review
-// uses Google Sign-In (one review per Google account per app).
+// Features: public live reviews + average rating badges (app pages & homepage),
+// interactive 5-star picker + live character counter, deferred/explicit Google Sign-In,
+// 2-tap inline delete, reviewer edit, and official Developer Reply (admin-only).
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
   getAuth,
@@ -12,8 +13,10 @@ import {
 import {
   collection,
   deleteDoc,
+  deleteField,
   doc,
   getDoc,
+  getDocs,
   getFirestore,
   limit,
   onSnapshot,
@@ -23,7 +26,8 @@ import {
   updateDoc,
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
 
-const VALID_APPS = new Set(["afyamate", "azkar", "radio", "iptvplayer"]);
+const VALID_APPS = ["afyamate", "azkar", "radio", "iptvplayer"];
+const VALID_APPS_SET = new Set(VALID_APPS);
 const ADMIN_EMAIL = "alihafez980@gmail.com";
 
 const OperationType = Object.freeze({
@@ -34,6 +38,14 @@ const OperationType = Object.freeze({
   GET: "get",
   WRITE: "write",
 });
+
+const STAR_LABELS = {
+  1: ["ضعيف (نجمة واحدة)", "Poor (1 star)"],
+  2: ["مقبول (نجمتين)", "Fair (2 stars)"],
+  3: ["جيد (٣ نجوم)", "Good (3 stars)"],
+  4: ["جيد جدًا (٤ نجوم)", "Very good (4 stars)"],
+  5: ["ممتاز! (٥ نجوم)", "Excellent! (5 stars)"],
+};
 
 const lang = () => (document.documentElement.lang === "en" ? "en" : "ar");
 const t = (ar, en) => (lang() === "en" ? en : ar);
@@ -103,14 +115,96 @@ function getStandaloneUrl() {
   return u;
 }
 
+function enhanceFormWidgets(form) {
+  // 1) Interactive 5-star picker synced with <select name="stars">
+  const select = form.querySelector('select[name="stars"]');
+  if (select && !form.querySelector(".star-picker")) {
+    const picker = document.createElement("div");
+    picker.className = "star-picker";
+    picker.setAttribute("role", "radiogroup");
+    picker.setAttribute("aria-label", t("تقييمك بالنجوم", "Your star rating"));
+
+    const starsWrap = document.createElement("div");
+    starsWrap.className = "star-picker-btns";
+    const labelSpan = document.createElement("span");
+    labelSpan.className = "star-picker-label";
+
+    const buttons = [];
+    for (let v = 1; v <= 5; v++) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "star-pick-btn";
+      btn.dataset.starVal = String(v);
+      btn.setAttribute("role", "radio");
+      btn.textContent = "★";
+      btn.addEventListener("click", () => {
+        select.value = String(v);
+        syncPicker();
+      });
+      btn.addEventListener("mouseenter", () => paintPicker(v));
+      starsWrap.appendChild(btn);
+      buttons.push(btn);
+    }
+    starsWrap.addEventListener("mouseleave", () => syncPicker());
+
+    function paintPicker(activeVal) {
+      buttons.forEach((b) => {
+        const val = Number(b.dataset.starVal);
+        b.classList.toggle("active", val <= activeVal);
+        b.setAttribute("aria-checked", val === Number(select.value) ? "true" : "false");
+        b.setAttribute("aria-label", val + "/5");
+      });
+      const pair = STAR_LABELS[activeVal] || STAR_LABELS[5];
+      labelSpan.textContent = t(pair[0], pair[1]);
+    }
+
+    function syncPicker() {
+      const cur = Math.min(5, Math.max(1, parseInt(select.value, 10) || 5));
+      paintPicker(cur);
+    }
+
+    picker.appendChild(starsWrap);
+    picker.appendChild(labelSpan);
+    select.classList.add("sr-select");
+    select.insertAdjacentElement("afterend", picker);
+    select.addEventListener("change", syncPicker);
+    form.addEventListener("reset", () => setTimeout(syncPicker, 0));
+    form.__syncStarPicker = syncPicker;
+    syncPicker();
+  }
+
+  // 2) Live character counter (0 / 500) under <textarea name="text">
+  const textarea = form.querySelector('textarea[name="text"]');
+  if (textarea && !form.querySelector(".char-counter")) {
+    const max = parseInt(textarea.getAttribute("maxlength"), 10) || 500;
+    const counter = document.createElement("div");
+    counter.className = "char-counter";
+    const syncCounter = () => {
+      const len = textarea.value.length;
+      counter.textContent = len + " / " + max;
+      counter.classList.toggle("near-limit", len >= max - 50);
+    };
+    textarea.insertAdjacentElement("afterend", counter);
+    textarea.addEventListener("input", syncCounter);
+    form.addEventListener("reset", () => setTimeout(syncCounter, 0));
+    form.__syncCharCounter = syncCounter;
+    syncCounter();
+  }
+}
+
 async function initCloudReviews() {
   const lists = Array.from(document.querySelectorAll("[data-review-list]")).filter((el) =>
-    VALID_APPS.has(el.dataset.reviewList)
+    VALID_APPS_SET.has(el.dataset.reviewList)
   );
   const forms = Array.from(document.querySelectorAll("[data-review-form]")).filter((el) =>
-    VALID_APPS.has(el.dataset.reviewForm)
+    VALID_APPS_SET.has(el.dataset.reviewForm)
   );
-  if (!lists.length && !forms.length) return;
+  const ratingBadges = Array.from(document.querySelectorAll("[data-rating-badge]")).filter((el) =>
+    VALID_APPS_SET.has(el.dataset.ratingBadge)
+  );
+  const heroRatingEl = document.querySelector("[data-hero-rating]");
+
+  if (!lists.length && !forms.length && !ratingBadges.length && !heroRatingEl) return;
 
   // Clean up any legacy browser-only reviews stored before Firestore v30
   try {
@@ -128,11 +222,90 @@ async function initCloudReviews() {
   const app = initializeApp(config);
   const db = getFirestore(app, config.firestoreDatabaseId);
   const auth = getAuth(app);
+
+  // Homepage live rating badges + overall hero rating stat
+  const homeStatsByApp = new Map();
+  function renderHomepageRatings() {
+    let totalCount = 0;
+    let totalStars = 0;
+    ratingBadges.forEach((el) => {
+      const appId = el.dataset.ratingBadge;
+      const st = homeStatsByApp.get(appId);
+      if (!st || !st.count) {
+        el.hidden = true;
+        return;
+      }
+      totalCount += st.count;
+      totalStars += st.sum;
+      const avg = Math.round((st.sum / st.count) * 10) / 10;
+      const loc = lang() === "en" ? "en-US" : "ar-EG";
+      el.hidden = false;
+      el.innerHTML =
+        '<span class="rating-star" aria-hidden="true">★</span> ' +
+        esc(avg.toLocaleString(loc)) +
+        " · " +
+        esc(st.count.toLocaleString(loc)) +
+        " " +
+        esc(st.count === 1 ? t("تقييم", "review") : t("تقييمات", "reviews"));
+    });
+
+    if (heroRatingEl) {
+      if (totalCount > 0) {
+        const avgAll = Math.round((totalStars / totalCount) * 10) / 10;
+        const loc = lang() === "en" ? "en-US" : "ar-EG";
+        heroRatingEl.innerHTML =
+          "<b>★ " +
+          esc(avgAll.toLocaleString(loc)) +
+          " / 5</b><span>" +
+          esc(
+            t(
+              "تقييم حقيقي من " + totalCount.toLocaleString(loc) + " مراجعة",
+              "Live rating from " + totalCount.toLocaleString(loc) + " reviews"
+            )
+          ) +
+          "</span>";
+        heroRatingEl.hidden = false;
+      } else {
+        heroRatingEl.hidden = true;
+      }
+    }
+  }
+
+  if (ratingBadges.length || heroRatingEl) {
+    Promise.all(
+      VALID_APPS.map(async (appId) => {
+        try {
+          const snap = await getDocs(query(collection(db, "apps", appId, "reviews"), limit(100)));
+          let count = 0;
+          let sum = 0;
+          snap.forEach((d) => {
+            const s = Number(d.data().stars || 0);
+            if (s >= 1 && s <= 5) {
+              count += 1;
+              sum += s;
+            }
+          });
+          homeStatsByApp.set(appId, { count, sum });
+        } catch (err) {
+          handleFirestoreError(auth, err, OperationType.LIST, "apps/" + appId + "/reviews");
+        }
+      })
+    ).then(renderHomepageRatings);
+  }
+
+  if (!lists.length && !forms.length) {
+    const langObs = new MutationObserver(renderHomepageRatings);
+    langObs.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    window.addEventListener("beforeunload", () => langObs.disconnect());
+    return;
+  }
+
   const provider = new GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
 
   let currentUser = null;
   const reviewsByApp = new Map();
+  const openReplyBoxFor = new Set();
   const unsubscribers = [];
 
   const isAdminUser = (u) =>
@@ -250,6 +423,7 @@ async function initCloudReviews() {
         submitBtn.textContent = t("انشر رأيي بحساب Google", "Publish with Google");
       }
     }
+    if (form.__syncStarPicker) form.__syncStarPicker();
   }
 
   function renderSummary(list, items) {
@@ -268,6 +442,7 @@ async function initCloudReviews() {
     const avg = items.reduce((acc, r) => acc + Number(r.stars || 0), 0) / items.length;
     const rounded = Math.round(avg * 10) / 10;
     const fullStars = Math.round(avg);
+    const loc = lang() === "en" ? "en-US" : "ar-EG";
     summary.hidden = false;
     summary.innerHTML =
       '<span class="review-summary-stars" aria-hidden="true">' +
@@ -275,21 +450,18 @@ async function initCloudReviews() {
       "☆".repeat(5 - fullStars) +
       "</span>" +
       "<strong>" +
-      esc(rounded.toLocaleString(lang() === "en" ? "en-US" : "ar-EG")) +
+      esc(rounded.toLocaleString(loc)) +
       " / 5</strong>" +
       '<span class="review-summary-count">(' +
-      esc(items.length.toLocaleString(lang() === "en" ? "en-US" : "ar-EG")) +
+      esc(items.length.toLocaleString(loc)) +
       " " +
-      esc(
-        items.length === 1
-          ? t("تقييم", "review")
-          : t("تقييمات منشورة", "published reviews")
-      ) +
+      esc(items.length === 1 ? t("تقييم", "review") : t("تقييمات منشورة", "published reviews")) +
       ")</span>";
   }
 
   function renderAppReviews(appId) {
     const items = reviewsByApp.get(appId) || [];
+    const adminSignedIn = isAdminUser(currentUser);
     lists
       .filter((el) => el.dataset.reviewList === appId)
       .forEach((list) => {
@@ -310,10 +482,11 @@ async function initCloudReviews() {
           .map((r) => {
             const stars = Math.min(5, Math.max(1, parseInt(r.stars, 10) || 5));
             const isMine = Boolean(currentUser && r.authorUid === currentUser.uid);
-            const canDelete = Boolean(
-              currentUser && (isMine || isAdminUser(currentUser))
-            );
+            const canDelete = Boolean(currentUser && (isMine || adminSignedIn));
             const dateStr = formatDate(r.updatedAt || r.createdAt);
+            const replyDateStr = formatDate(r.adminReplyAt);
+            const replyKey = appId + ":" + r.authorUid;
+            const showReplyForm = adminSignedIn && openReplyBoxFor.has(replyKey);
             return (
               '<article class="card review-card' +
               (isMine ? " review-card--mine" : "") +
@@ -325,8 +498,17 @@ async function initCloudReviews() {
               "★".repeat(stars) +
               "☆".repeat(5 - stars) +
               "</div>" +
-              (isMine || canDelete
+              (isMine || canDelete || adminSignedIn
                 ? '<div class="review-card-actions">' +
+                  (adminSignedIn
+                    ? '<button type="button" class="review-reply-btn" data-toggle-reply="' +
+                      esc(appId) +
+                      '" data-reply-uid="' +
+                      esc(r.authorUid) +
+                      '">' +
+                      esc(r.adminReply ? t("تعديل الرد", "Edit reply") : t("رد", "Reply")) +
+                      "</button>"
+                    : "") +
                   (isMine
                     ? '<button type="button" class="review-edit-btn" data-edit-review="' +
                       esc(appId) +
@@ -353,11 +535,103 @@ async function initCloudReviews() {
               esc(r.authorName || t("مستخدم", "User")) +
               (dateStr ? " · " + esc(dateStr) : "") +
               "</small>" +
+              (r.adminReply
+                ? '<div class="dev-reply">' +
+                  '<div class="dev-reply-badge">✓ ' +
+                  esc(t("رد المطور — علي حافظ", "Developer reply — Ali Hafez")) +
+                  (replyDateStr ? ' <span class="dev-reply-date">· ' + esc(replyDateStr) + "</span>" : "") +
+                  "</div>" +
+                  "<p>" +
+                  esc(r.adminReply) +
+                  "</p>" +
+                  "</div>"
+                : "") +
+              (showReplyForm
+                ? '<form class="dev-reply-form" data-reply-form="' +
+                  esc(appId) +
+                  '" data-reply-uid="' +
+                  esc(r.authorUid) +
+                  '">' +
+                  '<textarea name="reply" rows="2" maxlength="500" required placeholder="' +
+                  esc(t("اكتب رد المطور هنا…", "Write developer reply here…")) +
+                  '">' +
+                  esc(r.adminReply || "") +
+                  "</textarea>" +
+                  '<div class="dev-reply-actions">' +
+                  '<button type="submit" class="review-signin-btn">' +
+                  esc(t("حفظ الرد", "Save reply")) +
+                  "</button>" +
+                  (r.adminReply
+                    ? '<button type="button" class="review-del-btn" data-remove-reply="' +
+                      esc(appId) +
+                      '" data-reply-uid="' +
+                      esc(r.authorUid) +
+                      '">' +
+                      esc(t("حذف الرد", "Remove reply")) +
+                      "</button>"
+                    : "") +
+                  "</div>" +
+                  "</form>"
+                : "") +
               "</article>"
             );
           })
           .join("");
 
+        // Toggle developer reply form (admin only)
+        list.querySelectorAll("[data-toggle-reply]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const key = btn.dataset.toggleReply + ":" + btn.dataset.replyUid;
+            if (openReplyBoxFor.has(key)) openReplyBoxFor.delete(key);
+            else openReplyBoxFor.add(key);
+            renderAppReviews(appId);
+          });
+        });
+
+        // Submit developer reply (admin only)
+        list.querySelectorAll("[data-reply-form]").forEach((rForm) => {
+          rForm.addEventListener("submit", async (ev) => {
+            ev.preventDefault();
+            const targetApp = rForm.dataset.replyForm;
+            const targetUid = rForm.dataset.replyUid;
+            const replyText = String(new FormData(rForm).get("reply") || "").trim().slice(0, 500);
+            if (!VALID_APPS_SET.has(targetApp) || !targetUid || !replyText) return;
+            const btn = rForm.querySelector('button[type="submit"]');
+            if (btn) btn.disabled = true;
+            try {
+              await updateDoc(doc(db, "apps", targetApp, "reviews", targetUid), {
+                adminReply: replyText,
+                adminReplyAt: serverTimestamp(),
+              });
+              openReplyBoxFor.delete(targetApp + ":" + targetUid);
+            } catch (err) {
+              handleFirestoreError(auth, err, OperationType.UPDATE, "apps/" + targetApp + "/reviews/" + targetUid);
+              if (btn) btn.disabled = false;
+            }
+          });
+        });
+
+        // Remove developer reply (admin only)
+        list.querySelectorAll("[data-remove-reply]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            const targetApp = btn.dataset.removeReply;
+            const targetUid = btn.dataset.replyUid;
+            if (!VALID_APPS_SET.has(targetApp) || !targetUid) return;
+            btn.disabled = true;
+            try {
+              await updateDoc(doc(db, "apps", targetApp, "reviews", targetUid), {
+                adminReply: deleteField(),
+                adminReplyAt: deleteField(),
+              });
+              openReplyBoxFor.delete(targetApp + ":" + targetUid);
+            } catch (err) {
+              handleFirestoreError(auth, err, OperationType.UPDATE, "apps/" + targetApp + "/reviews/" + targetUid);
+              btn.disabled = false;
+            }
+          });
+        });
+
+        // Reviewer edit button
         list.querySelectorAll("[data-edit-review]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const targetApp = btn.dataset.editReview;
@@ -371,22 +645,24 @@ async function initCloudReviews() {
             const textArea = form.querySelector('textarea[name="text"]');
             if (nameInput) nameInput.value = myReview.authorName || "";
             if (starsSelect) starsSelect.value = String(myReview.stars || 5);
+            if (form.__syncStarPicker) form.__syncStarPicker();
             if (textArea) {
               textArea.value = myReview.text || "";
+              if (form.__syncCharCounter) form.__syncCharCounter();
               textArea.focus();
             }
             form.scrollIntoView({ behavior: "smooth", block: "center" });
           });
         });
 
+        // 2-tap inline delete confirmation
         list.querySelectorAll("[data-delete-review]").forEach((btn) => {
           let confirmTimer = null;
           btn.addEventListener("click", async () => {
             const targetApp = btn.dataset.deleteReview;
             const targetUid = btn.dataset.deleteUid;
-            if (!VALID_APPS.has(targetApp) || !targetUid) return;
+            if (!VALID_APPS_SET.has(targetApp) || !targetUid) return;
 
-            // Two-tap inline confirmation (never blocked in mobile in-app browsers)
             if (btn.dataset.confirming !== "1") {
               btn.dataset.confirming = "1";
               btn.classList.add("review-del-btn--confirm");
@@ -408,10 +684,7 @@ async function initCloudReviews() {
             try {
               await deleteDoc(doc(db, "apps", targetApp, "reviews", targetUid));
               if (note) {
-                note.textContent = t(
-                  "تم حذف التعليق بنجاح من الموقع.",
-                  "The review has been deleted."
-                );
+                note.textContent = t("تم حذف التعليق بنجاح من الموقع.", "The review has been deleted.");
               }
             } catch (err) {
               handleFirestoreError(auth, err, OperationType.DELETE, docPath);
@@ -435,7 +708,6 @@ async function initCloudReviews() {
       .forEach((f) => renderAuthBar(f));
   }
 
-  // Subscribe to live public reviews for each app on the page
   const activeAppIds = Array.from(
     new Set([
       ...lists.map((el) => el.dataset.reviewList),
@@ -489,11 +761,12 @@ async function initCloudReviews() {
   });
 
   forms.forEach((form) => {
+    enhanceFormWidgets(form);
     renderAuthBar(form);
     form.addEventListener("submit", async (ev) => {
       ev.preventDefault();
       const appId = form.dataset.reviewForm;
-      if (!VALID_APPS.has(appId)) return;
+      if (!VALID_APPS_SET.has(appId)) return;
 
       const note = form.querySelector("[data-review-note]");
       const submitBtn = form.querySelector('button[type="submit"]');
@@ -580,9 +853,9 @@ async function initCloudReviews() {
     });
   });
 
-  // Re-render translated strings whenever the page language toggles (AR <-> EN)
   const langObserver = new MutationObserver(() => {
     activeAppIds.forEach((appId) => renderAppReviews(appId));
+    renderHomepageRatings();
   });
   langObserver.observe(document.documentElement, {
     attributes: true,

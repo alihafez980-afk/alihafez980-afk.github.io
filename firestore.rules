@@ -9,13 +9,17 @@ rules_version = '2';
 //      - stars: int (required, 1..5)
 //      - text: string (required, 1..500 chars)
 //      - createdAt: timestamp (required, immutable, == request.time on create)
-//      - updatedAt: timestamp (required, == request.time on create/update)
+//      - updatedAt: timestamp (required, == request.time on create/owner update)
+//      - adminReply: string (optional, 1..500 chars, admin-only mutable field)
+//      - adminReplyAt: timestamp (optional, == request.time on admin reply write, admin-only mutable field)
 //
 // Access Matrix:
 // Collection /apps/{appId}/reviews/{authorUid}
 //   -> get/list: public for valid appId (explicitly requested public portfolio reviews; PII-free)
-//   -> create: signed-in owner (authorUid == request.auth.uid) with full schema + timestamp validation
-//   -> update: signed-in owner (authorUid == request.auth.uid) -> mutable fields: authorName, stars, text, updatedAt
+//   -> create: signed-in owner (authorUid == request.auth.uid) without adminReply/adminReplyAt, full schema + server timestamp check
+//   -> update:
+//        (a) signed-in owner (authorUid == request.auth.uid) -> mutable fields ONLY: authorName, stars, text, updatedAt
+//        (b) single verified admin (alihafez980@gmail.com) -> mutable fields ONLY: adminReply, adminReplyAt (set/update or remove both)
 //   -> delete: signed-in owner (authorUid == request.auth.uid) OR single verified admin (alihafez980@gmail.com)
 // All other paths: denied by default.
 
@@ -43,9 +47,19 @@ service cloud.firestore {
       return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
     }
 
+    function isValidOptionalAdminReply(data) {
+      return (!('adminReply' in data) && !('adminReplyAt' in data))
+        || (('adminReply' in data)
+            && ('adminReplyAt' in data)
+            && data.adminReply is string
+            && data.adminReply.size() >= 1
+            && data.adminReply.size() <= 500
+            && data.adminReplyAt is timestamp);
+    }
+
     function isValidReview(data, appId, authorUid) {
       return data.keys().hasAll(['app', 'authorUid', 'authorName', 'stars', 'text', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['app', 'authorUid', 'authorName', 'stars', 'text', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['app', 'authorUid', 'authorName', 'stars', 'text', 'createdAt', 'updatedAt', 'adminReply', 'adminReplyAt'])
         && data.app is string
         && data.app == appId
         && data.authorUid is string
@@ -60,7 +74,23 @@ service cloud.firestore {
         && data.text.size() >= 1
         && data.text.size() <= 500
         && data.createdAt is timestamp
-        && data.updatedAt is timestamp;
+        && data.updatedAt is timestamp
+        && isValidOptionalAdminReply(data);
+    }
+
+    function isValidOwnerReviewUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['authorName', 'stars', 'text', 'updatedAt'])
+        && areImmutableFieldsUnchanged(['app', 'authorUid', 'createdAt', 'adminReply', 'adminReplyAt'])
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    function isValidAdminReplyUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['adminReply', 'adminReplyAt'])
+        && areImmutableFieldsUnchanged(['app', 'authorUid', 'authorName', 'stars', 'text', 'createdAt', 'updatedAt'])
+        && ((!('adminReply' in request.resource.data) && !('adminReplyAt' in request.resource.data))
+            || (('adminReply' in request.resource.data)
+                && ('adminReplyAt' in request.resource.data)
+                && request.resource.data.adminReplyAt == request.time));
     }
 
     match /apps/{appId}/reviews/{authorUid} {
@@ -69,15 +99,16 @@ service cloud.firestore {
       allow create: if isValidAppId(appId)
         && isOwner(authorUid)
         && isValidReview(request.resource.data, appId, authorUid)
+        && !('adminReply' in request.resource.data)
+        && !('adminReplyAt' in request.resource.data)
         && request.resource.data.authorUid == request.auth.uid
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time;
 
       allow update: if isValidAppId(appId)
-        && isOwner(authorUid)
         && isValidReview(request.resource.data, appId, authorUid)
-        && areImmutableFieldsUnchanged(['app', 'authorUid', 'createdAt'])
-        && request.resource.data.updatedAt == request.time;
+        && ((isOwner(authorUid) && isValidOwnerReviewUpdate())
+            || (isAdmin() && isValidAdminReplyUpdate()));
 
       allow delete: if isValidAppId(appId)
         && (isOwner(authorUid) || isAdmin());

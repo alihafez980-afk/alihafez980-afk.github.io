@@ -72,14 +72,24 @@
   /* ---------- download stats from GitHub Releases API ---------- */
   let stats = null;
   function renderStats() {
+    if (!stats) return;
+    const loc = lang() === "en" ? "en-US" : "ar-EG";
     document.querySelectorAll("[data-stats]").forEach((el) => {
-      if (!stats) return;
       const n = stats[el.dataset.stats];
       if (n == null) return;
-      el.textContent = "⬇ " + n.toLocaleString(lang() === "en" ? "en-US" : "ar-EG") +
+      el.textContent = "⬇ " + n.toLocaleString(loc) +
         t(" عملية تحميل من GitHub", " downloads from GitHub");
       el.hidden = false;
     });
+    const heroDl = document.querySelector("[data-hero-downloads]");
+    if (heroDl) {
+      const total = Object.values(stats).reduce((a, b) => a + (b || 0), 0);
+      if (total > 0) {
+        heroDl.innerHTML = "<b>" + total.toLocaleString(loc) + "+</b><span>" +
+          t("عملية تحميل مباشرة من GitHub", "Direct downloads from GitHub") + "</span>";
+        heroDl.hidden = false;
+      }
+    }
   }
   if (document.querySelector("[data-stats]")) {
     fetch("https://api.github.com/repos/alihafez980-afk/ali-apps/releases?per_page=100")
@@ -469,6 +479,62 @@
       });
     });
     if (artSearch) artSearch.addEventListener("input", applyArticleFilter);
+  }
+
+  /* ---------- article reading progress, estimated read time & related articles ---------- */
+  const prose = document.querySelector("main .prose");
+  const isArticlePage = Boolean(prose && /\/articles\/(?!index\.html$)[^/]+\.html$/i.test(location.pathname));
+  if (isArticlePage) {
+    const bar = document.createElement("div");
+    bar.className = "read-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    const updateProgress = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      bar.style.width = pct.toFixed(1) + "%";
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+    updateProgress();
+
+    const words = (prose.textContent || "").trim().split(/\s+/).filter(Boolean).length;
+    const mins = Math.max(1, Math.round(words / 180));
+    const h1 = prose.querySelector("h1");
+    const readPill = document.createElement("div");
+    readPill.className = "read-time-pill";
+    if (h1) h1.insertAdjacentElement("afterend", readPill);
+
+    const currentFile = location.pathname.split("/").pop();
+    const articleEntries = INDEX.filter((e) => e[2].startsWith("articles/") && e[2] !== "articles/index.html" && !e[2].endsWith("/" + currentFile));
+    const seed = currentFile.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+    const picked = [];
+    for (let i = 0; i < Math.min(3, articleEntries.length); i++) {
+      picked.push(articleEntries[(seed + i * 3) % articleEntries.length]);
+    }
+    const relatedWrap = document.createElement("aside");
+    relatedWrap.className = "related-articles";
+    prose.appendChild(relatedWrap);
+
+    const syncArticleTools = () => {
+      readPill.textContent = lang() === "en"
+        ? "⏱ " + mins + " min read"
+        : "⏱ وقت القراءة: " + (mins === 1 ? "دقيقة واحدة" : mins === 2 ? "دقيقتان" : mins + " دقائق");
+      relatedWrap.innerHTML =
+        "<h3>" + t("مقالات أخرى قد تهمّك", "More articles you may like") + "</h3>" +
+        '<div class="related-grid">' +
+        picked.map((e) =>
+          '<a class="card related-card" href="' + base + e[2] + '">' +
+          "<b>" + (lang() === "en" ? e[1] : e[0]) + "</b>" +
+          "<span>" + t("اقرأ المقال ←", "Read article →") + "</span></a>"
+        ).join("") +
+        "</div>";
+    };
+    syncArticleTools();
+    new MutationObserver(syncArticleTools).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
   }
 
   /* ---------- back-to-top floating button ---------- */

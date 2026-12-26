@@ -2,7 +2,7 @@
   "entities": {
     "AppReview": {
       "title": "App Review",
-      "description": "A public user review and 1-5 star rating for one of Ali Hafez's Android apps, keyed by the reviewer's Firebase Auth UID (one review per user per app).",
+      "description": "A public user review and 1-5 star rating for one of Ali Hafez's Android apps, keyed by the reviewer's Firebase Auth UID (one review per user per app), with an optional admin-only developer reply.",
       "type": "object",
       "properties": {
         "app": {
@@ -43,6 +43,17 @@
           "type": "string",
           "format": "date-time",
           "description": "Server timestamp when the review was last updated."
+        },
+        "adminReply": {
+          "type": "string",
+          "description": "Optional official reply written exclusively by the verified site admin (Ali Hafez).",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "adminReplyAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp when the admin reply was written or updated."
         }
       },
       "required": [
@@ -59,7 +70,7 @@
   "firestore": {
     "/apps/{appId}/reviews/{authorUid}": {
       "schema": "AppReview",
-      "description": "Publicly readable app reviews per app (afyamate, azkar, radio, iptvplayer). Authenticated users can create, update, or delete their own review (one per app); the site owner admin can delete spam reviews."
+      "description": "Publicly readable app reviews per app (afyamate, azkar, radio, iptvplayer). Authenticated users can create, update, or delete their own review (one per app); the single verified site admin can reply to or delete reviews."
     }
   }
 }
