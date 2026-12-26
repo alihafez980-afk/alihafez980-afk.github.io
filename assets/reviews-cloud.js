@@ -580,17 +580,17 @@ async function initCloudReviews() {
     });
   });
 
-  // Re-render translated strings when language toggle is clicked
-  const langBtn = document.querySelector("[data-lang-toggle]");
-  if (langBtn) {
-    langBtn.addEventListener("click", () => {
-      setTimeout(() => {
-        activeAppIds.forEach((appId) => renderAppReviews(appId));
-      }, 0);
-    });
-  }
+  // Re-render translated strings whenever the page language toggles (AR <-> EN)
+  const langObserver = new MutationObserver(() => {
+    activeAppIds.forEach((appId) => renderAppReviews(appId));
+  });
+  langObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
 
   window.addEventListener("beforeunload", () => {
+    langObserver.disconnect();
     unsubscribers.forEach((fn) => fn());
   });
 }
