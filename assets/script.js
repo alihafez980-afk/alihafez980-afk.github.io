@@ -3,7 +3,7 @@
 const DOWNLOAD_URLS = {
   azkar: "https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.7.3/azkar-3.7.3.apk",
   iptvplayer: "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.0.2/iptvplayer-1.0.2.apk",
-  radio: "https://github.com/alihafez980-afk/ali-apps/releases/download/radio-1.1.1/radio-1.1.1.apk",
+  radio: "https://alihafez980-afk.github.io/ali-apps/downloads/radio-1.2.0.apk",
   afyamate: "https://alihafez980-afk.github.io/ali-apps/downloads/afyamate-1.0.0.apk",
   // لإضافة تطبيق جديد: ضيف سطر هنا بمفتاحه ورابط تحميله
 };
