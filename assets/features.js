@@ -98,48 +98,7 @@
       .catch(() => {}); // offline / rate-limited: stats line simply stays hidden
   }
 
-  /* ---------- local reviews (fallback only when cloud reviews module is absent) ---------- */
-  const hasCloudReviews = Boolean(document.querySelector('script[src*="reviews-cloud.js"]'));
-  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  function loadReviews(app) {
-    try { return JSON.parse(localStorage.getItem("ali-reviews-" + app) || "[]"); } catch (e) { return []; }
-  }
-  function renderReviews() {
-    if (hasCloudReviews) return;
-    document.querySelectorAll("[data-review-list]").forEach((list) => {
-      const items = loadReviews(list.dataset.reviewList);
-      list.innerHTML = items.length
-        ? items.map((r) =>
-            '<article class="card review-card"><div class="stars" aria-label="' + r.stars + '/5">' +
-            "★".repeat(r.stars) + "☆".repeat(5 - r.stars) + "</div><p>" + esc(r.text) +
-            '</p><small>' + esc(r.name || t("زائر", "Visitor")) + " · " + esc(r.date) + "</small></article>"
-          ).join("")
-        : '<p class="sub">' + t("لسه مفيش آراء محفوظة على جهازك. كن أول واحد يجرّب ويكتب رأيه.",
-                                "No reviews saved on your device yet. Be the first to try it and share your opinion.") + "</p>";
-    });
-  }
-  if (!hasCloudReviews) {
-    document.querySelectorAll("[data-review-form]").forEach((form) => {
-      form.addEventListener("submit", (ev) => {
-        ev.preventDefault();
-        const app = form.dataset.reviewForm;
-        const data = new FormData(form);
-        const items = loadReviews(app);
-        items.unshift({
-          stars: Math.min(5, Math.max(1, parseInt(data.get("stars"), 10) || 5)),
-          name: String(data.get("name") || "").trim().slice(0, 60),
-          text: String(data.get("text") || "").trim().slice(0, 500),
-          date: new Date().toISOString().slice(0, 10),
-        });
-        try { localStorage.setItem("ali-reviews-" + app, JSON.stringify(items.slice(0, 50))); } catch (e) {}
-        form.reset();
-        renderReviews();
-        const note = form.querySelector("[data-review-note]");
-        if (note) note.textContent = t("اتحفظ رأيك على جهازك. عشان يوصل لعلي فعلًا، ابعته بالبريد من الرابط اللي تحت.",
-                                       "Your review is saved on your device. To actually reach Ali, send it by email using the link below.");
-      });
-    });
-  }
+  /* ---------- reviews are handled live via assets/reviews-cloud.js (Firestore) ---------- */
 
   /* ---------- newsletter (honest: opens the mail app, nothing auto-sent) ---------- */
   document.querySelectorAll("[data-newsletter]").forEach((form) => {
@@ -305,7 +264,6 @@
     applyTheme(document.documentElement.dataset.theme || savedTheme);
     if (installBtn) installBtn.textContent = t("📲 ثبّت الموقع كتطبيق", "📲 Install app");
     renderStats();
-    renderReviews();
     renderNotify();
   }
   /* ---------- PWA: service worker + install button ---------- */

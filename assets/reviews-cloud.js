@@ -1,6 +1,6 @@
 // Live shared user reviews powered by Firebase Firestore & Google Sign-In.
 // Reads are public for all visitors; writing, editing, or deleting a review
-// uses deferred Google Sign-In (one review per Google account per app).
+// uses Google Sign-In (one review per Google account per app).
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
   getAuth,
@@ -112,7 +112,10 @@ async function initCloudReviews() {
   );
   if (!lists.length && !forms.length) return;
 
-  window.__ALI_CLOUD_REVIEWS_ACTIVE = true;
+  // Clean up any legacy browser-only reviews stored before Firestore v30
+  try {
+    VALID_APPS.forEach((id) => localStorage.removeItem("ali-reviews-" + id));
+  } catch (e) {}
 
   let config;
   try {
@@ -135,6 +138,37 @@ async function initCloudReviews() {
   const isAdminUser = (u) =>
     Boolean(u && u.email === ADMIN_EMAIL && u.emailVerified === true);
 
+  function showOpenInBrowserFallback(noteEl) {
+    if (!noteEl) return;
+    const standalone = getStandaloneUrl().toString();
+    noteEl.innerHTML =
+      esc(
+        t(
+          "المتصفح حجب نافذة تسجيل الدخول أو الصفحة مفتوحة داخل تطبيق داخلي. ",
+          "Sign-in popup was blocked or opened inside an embedded view. "
+        )
+      ) +
+      '<a href="' +
+      esc(standalone) +
+      '" target="_blank" rel="noopener noreferrer">' +
+      esc(t("افتح في المتصفح لتسجيل الدخول", "Open in Browser to Sign In")) +
+      "</a>";
+  }
+
+  async function signInWithGoogle(noteEl) {
+    if (window.location.hostname === "127.0.0.1") {
+      window.location.replace(getStandaloneUrl().toString());
+      return null;
+    }
+    if (window.self !== window.top && noteEl) {
+      showOpenInBrowserFallback(noteEl);
+    }
+    if (noteEl) noteEl.textContent = t("جارٍ تسجيل الدخول بحساب Google…", "Signing in with Google…");
+    const cred = await signInWithPopup(auth, provider);
+    currentUser = cred.user;
+    return cred.user;
+  }
+
   function renderAuthBar(form) {
     let bar = form.querySelector("[data-review-auth]");
     if (!bar) {
@@ -144,6 +178,7 @@ async function initCloudReviews() {
       form.prepend(bar);
     }
     const appId = form.dataset.reviewForm;
+    const note = form.querySelector("[data-review-note]");
     const submitBtn = form.querySelector('button[type="submit"]');
     const items = reviewsByApp.get(appId) || [];
     const myReview = currentUser ? items.find((r) => r.authorUid === currentUser.uid) : null;
@@ -177,11 +212,40 @@ async function initCloudReviews() {
         '<span class="review-auth-hint">' +
         esc(
           t(
-            "عند الضغط على النشر سيُطلب تسجيل الدخول بحساب Google مرة واحدة لحماية الموقع من التعليقات الوهمية.",
-            "Publishing asks for a quick Google Sign-In to keep reviews genuine and spam-free."
+            "سجّل دخولك بحساب Google لنشر رأيك أو تعديله أو حذفه.",
+            "Sign in with Google to publish, edit, or delete your review."
           )
         ) +
-        "</span>";
+        '</span><button type="button" class="review-signin-btn" data-review-signin>' +
+        esc(t("تسجيل الدخول بحساب Google", "Sign in with Google")) +
+        "</button>";
+      const signInBtn = bar.querySelector("[data-review-signin]");
+      if (signInBtn) {
+        signInBtn.addEventListener("click", async () => {
+          signInBtn.disabled = true;
+          try {
+            await signInWithGoogle(note);
+            if (note) note.textContent = t("تم تسجيل الدخول بنجاح.", "Signed in successfully.");
+          } catch (err) {
+            const code = err && err.code ? String(err.code) : "";
+            if (
+              code === "auth/popup-blocked" ||
+              code === "auth/popup-closed-by-user" ||
+              code === "auth/cancelled-popup-request" ||
+              code === "auth/unauthorized-domain"
+            ) {
+              showOpenInBrowserFallback(note);
+            } else if (note) {
+              note.textContent = t(
+                "تعذّر تسجيل الدخول الآن. حاول مرة أخرى.",
+                "Could not sign in right now. Please try again."
+              );
+            }
+          } finally {
+            signInBtn.disabled = false;
+          }
+        });
+      }
       if (submitBtn) {
         submitBtn.textContent = t("انشر رأيي بحساب Google", "Publish with Google");
       }
@@ -245,10 +309,10 @@ async function initCloudReviews() {
         list.innerHTML = items
           .map((r) => {
             const stars = Math.min(5, Math.max(1, parseInt(r.stars, 10) || 5));
-            const canDelete =
-              currentUser &&
-              (r.authorUid === currentUser.uid || isAdminUser(currentUser));
-            const isMine = currentUser && r.authorUid === currentUser.uid;
+            const isMine = Boolean(currentUser && r.authorUid === currentUser.uid);
+            const canDelete = Boolean(
+              currentUser && (isMine || isAdminUser(currentUser))
+            );
             const dateStr = formatDate(r.updatedAt || r.createdAt);
             return (
               '<article class="card review-card' +
@@ -261,14 +325,25 @@ async function initCloudReviews() {
               "★".repeat(stars) +
               "☆".repeat(5 - stars) +
               "</div>" +
-              (canDelete
-                ? '<button type="button" class="review-del-btn" data-delete-review="' +
-                  esc(appId) +
-                  '" data-delete-uid="' +
-                  esc(r.authorUid) +
-                  '">' +
-                  esc(t("حذف", "Delete")) +
-                  "</button>"
+              (isMine || canDelete
+                ? '<div class="review-card-actions">' +
+                  (isMine
+                    ? '<button type="button" class="review-edit-btn" data-edit-review="' +
+                      esc(appId) +
+                      '">' +
+                      esc(t("تعديل", "Edit")) +
+                      "</button>"
+                    : "") +
+                  (canDelete
+                    ? '<button type="button" class="review-del-btn" data-delete-review="' +
+                      esc(appId) +
+                      '" data-delete-uid="' +
+                      esc(r.authorUid) +
+                      '">' +
+                      esc(t("حذف", "Delete")) +
+                      "</button>"
+                    : "") +
+                  "</div>"
                 : "") +
               "</div>" +
               "<p>" +
@@ -283,24 +358,67 @@ async function initCloudReviews() {
           })
           .join("");
 
+        list.querySelectorAll("[data-edit-review]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetApp = btn.dataset.editReview;
+            const form = document.querySelector('[data-review-form="' + targetApp + '"]');
+            const myReview = currentUser
+              ? (reviewsByApp.get(targetApp) || []).find((r) => r.authorUid === currentUser.uid)
+              : null;
+            if (!form || !myReview) return;
+            const nameInput = form.querySelector('input[name="name"]');
+            const starsSelect = form.querySelector('select[name="stars"]');
+            const textArea = form.querySelector('textarea[name="text"]');
+            if (nameInput) nameInput.value = myReview.authorName || "";
+            if (starsSelect) starsSelect.value = String(myReview.stars || 5);
+            if (textArea) {
+              textArea.value = myReview.text || "";
+              textArea.focus();
+            }
+            form.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        });
+
         list.querySelectorAll("[data-delete-review]").forEach((btn) => {
+          let confirmTimer = null;
           btn.addEventListener("click", async () => {
             const targetApp = btn.dataset.deleteReview;
             const targetUid = btn.dataset.deleteUid;
             if (!VALID_APPS.has(targetApp) || !targetUid) return;
-            const ok = window.confirm(
-              t("متأكد إنك عايز تحذف الرأي ده؟", "Are you sure you want to delete this review?")
-            );
-            if (!ok) return;
+
+            // Two-tap inline confirmation (never blocked in mobile in-app browsers)
+            if (btn.dataset.confirming !== "1") {
+              btn.dataset.confirming = "1";
+              btn.classList.add("review-del-btn--confirm");
+              btn.textContent = t("تأكيد الحذف؟", "Confirm delete?");
+              confirmTimer = setTimeout(() => {
+                btn.dataset.confirming = "0";
+                btn.classList.remove("review-del-btn--confirm");
+                btn.textContent = t("حذف", "Delete");
+              }, 4500);
+              return;
+            }
+
+            if (confirmTimer) clearTimeout(confirmTimer);
             const docPath = "apps/" + targetApp + "/reviews/" + targetUid;
+            const form = document.querySelector('[data-review-form="' + targetApp + '"]');
+            const note = form ? form.querySelector("[data-review-note]") : null;
             btn.disabled = true;
+            btn.textContent = t("جارٍ الحذف…", "Deleting…");
             try {
               await deleteDoc(doc(db, "apps", targetApp, "reviews", targetUid));
+              if (note) {
+                note.textContent = t(
+                  "تم حذف التعليق بنجاح من الموقع.",
+                  "The review has been deleted."
+                );
+              }
             } catch (err) {
               handleFirestoreError(auth, err, OperationType.DELETE, docPath);
               btn.disabled = false;
-              const form = document.querySelector('[data-review-form="' + targetApp + '"]');
-              const note = form ? form.querySelector("[data-review-note]") : null;
+              btn.dataset.confirming = "0";
+              btn.classList.remove("review-del-btn--confirm");
+              btn.textContent = t("حذف", "Delete");
               if (note) {
                 note.textContent = t(
                   "تعذّر حذف الرأي. تأكد من اتصالك بالإنترنت وحاول تاني.",
@@ -315,22 +433,6 @@ async function initCloudReviews() {
     forms
       .filter((f) => f.dataset.reviewForm === appId)
       .forEach((f) => renderAuthBar(f));
-  }
-
-  function showOpenInBrowserFallback(noteEl) {
-    const standalone = getStandaloneUrl().toString();
-    noteEl.innerHTML =
-      esc(
-        t(
-          "المتصفح حجب نافذة تسجيل الدخول أو الصفحة مفتوحة داخل عرض مدمج. ",
-          "Sign-in popup was blocked or opened inside an embedded view. "
-        )
-      ) +
-      '<a href="' +
-      esc(standalone) +
-      '" target="_blank" rel="noopener noreferrer">' +
-      esc(t("افتح في المتصفح لتسجيل الدخول", "Open in Browser to Sign In")) +
-      "</a>";
   }
 
   // Subscribe to live public reviews for each app on the page
@@ -403,23 +505,13 @@ async function initCloudReviews() {
         return;
       }
 
-      if (window.location.hostname === "127.0.0.1") {
-        window.location.replace(getStandaloneUrl().toString());
-        return;
-      }
-
       if (submitBtn) submitBtn.disabled = true;
 
       try {
         let user = auth.currentUser;
         if (!user) {
-          if (window.self !== window.top && note) {
-            showOpenInBrowserFallback(note);
-          }
-          if (note) note.textContent = t("جارٍ تسجيل الدخول بحساب Google…", "Signing in with Google…");
-          const cred = await signInWithPopup(auth, provider);
-          user = cred.user;
-          currentUser = user;
+          user = await signInWithGoogle(note);
+          if (!user) return;
         }
 
         const rawName = String(data.get("name") || "").trim();
@@ -428,7 +520,6 @@ async function initCloudReviews() {
           .slice(0, 60);
 
         const reviewRef = doc(db, "apps", appId, "reviews", user.uid);
-        const docPath = "apps/" + appId + "/reviews/" + user.uid;
 
         if (note) note.textContent = t("جارٍ حفظ ونشر رأيك…", "Publishing your review…");
 
@@ -473,7 +564,7 @@ async function initCloudReviews() {
           code === "auth/cancelled-popup-request" ||
           code === "auth/unauthorized-domain"
         ) {
-          if (note) showOpenInBrowserFallback(note);
+          showOpenInBrowserFallback(note);
         } else {
           handleFirestoreError(auth, err, OperationType.WRITE, "apps/" + appId + "/reviews");
           if (note) {

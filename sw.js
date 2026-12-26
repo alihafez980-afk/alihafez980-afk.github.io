@@ -1,6 +1,6 @@
 // Service worker: offline shell for the site's own pages/assets only.
 // Cross-origin requests (AdSense, GitHub API/downloads) are never intercepted.
-const CACHE = "ali-apps-v30";
+const CACHE = "ali-apps-v31";
 const CORE = [
   "./",
   "./index.html",
@@ -47,20 +47,22 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
   if (url.pathname.endsWith(".apk") || url.pathname.startsWith("/ali-apps/")) return;
-  if (e.request.mode === "navigate") {
-    // Pages: network first so updates/AdSense stay fresh, cache as offline fallback.
+  if (e.request.mode === "navigate" || /\.(js|css|json)$/i.test(url.pathname)) {
+    // Pages and code/config: network first so updates take effect immediately, cache as offline fallback.
     e.respondWith(
       fetch(e.request)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(e.request, copy));
+          }
           return res;
         })
-        .catch(() => caches.match(e.request).then((r) => r || caches.match("./index.html")))
+        .catch(() => caches.match(e.request).then((r) => r || (e.request.mode === "navigate" ? caches.match("./index.html") : undefined)))
     );
     return;
   }
-  // Static assets: cache first, then network (and store a copy).
+  // Media/images: cache first, then network (and store a copy).
   e.respondWith(
     caches.match(e.request).then(
       (hit) =>
