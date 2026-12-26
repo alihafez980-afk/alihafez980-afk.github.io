@@ -779,6 +779,10 @@ const EN = {
 "إصدار 1.3.0 متاح للتحميل": "Version 1.3.0 available",
 "إصدار 1.3.0 متاح للتحميل المباشر.": "Version 1.3.0 is available for direct download.",
 "— عرض اسم القارئ أو البرنامج تلقائيًا (ICY)، شريط المحطات المستمع إليها مؤخرًا، تطوير «تسجيلاتي» (سرعة التشغيل حتى 2x، تقديم/ترجيع 15 ثانية، إعادة التسمية، والحفظ في مجلد Music/Radio)، تعديل المحطات المخصصة، مؤقت نوم مخصص، زر التحقق اليدوي من التحديثات، تزامن شريط الحالة مع الوضع النهاري والليلي، وإصلاح 8 أخطاء شملت الودجت والتسجيل والصوت.": "— Live ICY stream info (reciter/show name), Recently Played row, upgraded My Recordings (up to 2x playback speed, ±15s skip, rename, save to Music/Radio), edit custom stations, custom sleep timer, manual update check, light/dark system bars, and 8 bug fixes across widget, recording, and audio.",
+"إصدار 1.4.0 متاح للتحميل": "Version 1.4.0 available",
+"إصدار 1.4.0 متاح للتحميل المباشر.": "Version 1.4.0 is available for direct download.",
+"الحجم 12.4 MB · أندرويد 8.0 أو أحدث · آخر تحديث 26 ديسمبر 2026": "Size 12.4 MB · Android 8.0+ · Updated Dec 26, 2026",
+"— واجهة جديدة كليًا: مشغّل سفلي مصغّر مع شاشة تشغيل كاملة، شريط تنقل سفلي من 3 تبويبات، بطاقات محطات ملونة بنقطة مباشر LIVE وقائمة خيارات أنيقة، شاشة إعدادات مستقلة، حالات فارغة مصممة، اهتزاز لمسي، وودجت بأيقونات Vector حادة.": "— Complete UI redesign: floating Mini-Player with Full Now-Playing Sheet, 3-tab bottom navigation, color-coded station cards with pulsing LIVE badge & overflow menu, dedicated Settings tab, illustrated empty states, haptic feedback, and crisp vector home widget.",
 };
 
 const LANG_KEY = "ali-apps-lang";
