@@ -21,7 +21,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=36">
+<link rel="stylesheet" href="assets/style.css?v=37">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#07231f">
 <script type="application/ld+json">
@@ -47,6 +47,10 @@
     } catch (e) { window.__oneSignalResolve(null); }
   });
 </script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"هل جميع تطبيقات علي حافظ مجانية وبدون إعلانات؟","acceptedAnswer":{"@type":"Answer","text":"نعم، جميع تطبيقاتنا (صحتي ودوائي، أذكاري، راديو، وIPTV Player) مجانية بالكامل وبدون أي إعلانات مزعجة داخل التطبيقات."}},{"@type":"Question","name":"هل تثبيت ملفات APK من الموقع آمن؟","acceptedAnswer":{"@type":"Answer","text":"نعم، جميع ملفات APK موقّعة رقميًا ومرفوعة مباشرةً على مستودع GitHub Releases الرسمي الخاص بالمطور علي حافظ."}},{"@type":"Question","name":"كيف أعرف عند توفر تحديث جديد لتطبيق؟","acceptedAnswer":{"@type":"Answer","text":"التطبيقات الأربعة تفحص التحديثات تلقائيًا وتنبهك داخل التطبيق فور توفر إصدار أحدث، ويمكنك أيضًا تفعيل إشعارات المتصفح من الصفحة الرئيسية."}},{"@type":"Question","name":"هل يتم جمع بياناتي الشخصية داخل التطبيقات؟","acceptedAnswer":{"@type":"Answer","text":"لا، بياناتك وأدويتك وأذكارك وقوائمك محفوظة على جهازك فقط. تسجيل الدخول بحساب Google يُستخدم اختياريًا فقط لنشر رأيك أو إرسال رسالة عبر الموقع."}}]}
+</script>
+<link rel="alternate" type="application/rss+xml" title="تطبيقات ومقالات علي حافظ" href="feed.xml">
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -57,8 +61,8 @@
     <nav>
       <a href="#apps">تطبيقاتي</a>
       <a href="#features">المميزات</a>
-      <a href="#shots">لقطات</a>
       <a href="articles/index.html">مقالات</a>
+      <a href="about.html">عن المطور</a>
       <a href="contact.html">تواصل</a>
     </nav>
   </div>
@@ -285,7 +289,21 @@
     </div>
   </section>
 
-  <section id="videos" class="alt"><div class="wrap">
+  <section id="radio" class="alt">
+    <div class="wrap">
+      <h2 class="title">راديو: إذاعاتك المباشرة في مكان واحد</h2>
+      <p class="sub">أكثر من 36 محطة مباشرة لإذاعات القرآن الكريم والرقية والأخبار المصرية مع تسجيل البث، منبه صباحي، وودجت للشاشة الرئيسية بوضع ليلي ونهاري.</p>
+      <div class="shots shots-4">
+        <figure><img src="assets/img/radio-home.webp" alt="الشاشة الرئيسية للمحطات في تطبيق راديو" loading="lazy"><figcaption>المحطات</figcaption></figure>
+        <figure><img src="assets/img/radio-egypt.webp" alt="إذاعات أخبار مصر في تطبيق راديو" loading="lazy"><figcaption>أخبار مصر</figcaption></figure>
+        <figure><img src="assets/img/radio-recordings.webp" alt="تسجيلات البث المحفوظة في تطبيق راديو" loading="lazy"><figcaption>تسجيلاتي</figcaption></figure>
+        <figure><img src="assets/img/radio-settings.webp" alt="الإعدادات والمنبه الصباحي في تطبيق راديو" loading="lazy"><figcaption>الإعدادات والمنبه</figcaption></figure>
+      </div>
+      <div class="app-actions app-actions--center" style="margin-top:1.4rem"><a class="btn btn-teal" data-download="radio" data-keep-text="1" href="https://github.com/alihafez980-afk/ali-apps/releases/download/radio-1.2.1/radio-1.2.1.apk">حمّل التطبيق</a><a class="btn btn-outline-teal" href="apps/radio.html">تفاصيل التطبيق</a></div>
+    </div>
+  </section>
+
+  <section id="videos"><div class="wrap">
 <h2 class="title">فيديوهات شرح قصيرة</h2>
 <p class="sub">شوف التطبيقات في ثواني قبل ما تحمّل.</p>
 <div class="video-grid">
@@ -295,15 +313,31 @@
 <figure><video controls preload="metadata" poster="assets/img/afyamate-home.webp" src="assets/video/afyamate-promo.mp4"></video><figcaption>فيديو صحتي ودوائي الترويجي</figcaption></figure>
 </div></div></section>
 
-<section>
+  <section id="recent-reviews" class="alt">
+    <div class="wrap">
+      <h2 class="title">أحدث آراء المستخدمين</h2>
+      <p class="sub">تقييمات حقيقية ومباشرة من زوار الموقع على التطبيقات الأربعة.</p>
+      <div data-recent-reviews></div>
+    </div>
+  </section>
+
+  <section id="latest-releases">
+    <div class="wrap">
+      <h2 class="title">آخر الإصدارات المنشورة</h2>
+      <p class="sub">تحديثات حيّة ومباشرة من GitHub Releases بأحدث نسخ التطبيقات الأربعة.</p>
+      <div class="releases-grid" data-latest-releases></div>
+    </div>
+  </section>
+
+<section class="alt">
     <div class="wrap">
       <h2 class="title">مقالات ونصائح</h2>
       <p class="sub">كتابات قصيرة وعملية عن التطبيقات والتقنية والحياة اليومية واستخدام الهاتف بذكاء.</p>
       <div class="grid grid-3">
         <article class="card article-card reveal">
-          <time datetime="2026-12-23">23 ديسمبر 2026</time>
-          <h3><a href="articles/two-factor-authentication.html">فعّل التحقق بخطوتين واحمي حساباتك في دقائق</a></h3>
-          <p>خطوة أمان واحدة تحمي حسابك حتى لو اتسرقت كلمة السر.</p>
+          <time datetime="2026-12-26">26 ديسمبر 2026</time>
+          <h3><a href="articles/afyamate-health-guide.html">دليلك لمتابعة الأدوية والساعة الذكية والصيام في «صحتي ودوائي»</a></h3>
+          <p>إزاي تنظّم جرعات الأدوية وشرب الماء ومزامنة الساعة الذكية وتقارير الطبيب PDF بدون إنترنت.</p>
         </article>
         <article class="card article-card reveal">
           <time datetime="2026-12-23">23 ديسمبر 2026</time>
@@ -315,6 +349,19 @@
           <h3><a href="articles/evening-azkar-sleep.html">أذكار المساء والنوم: روتين هادي يختم يومك</a></h3>
           <p>روتين قصير قبل النوم يهدّي بالك ويختم يومك بالذكر.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 class="title">أسئلة شائعة</h2>
+      <p class="sub">إجابات سريعة على أكثر الأسئلة تكرارًا حول التحميل والأمان والتحديثات.</p>
+      <div class="faq">
+        <details><summary>هل جميع تطبيقات علي حافظ مجانية وبدون إعلانات؟</summary><p>نعم، جميع تطبيقاتنا (صحتي ودوائي، أذكاري، راديو، وIPTV Player) مجانية بالكامل وبدون أي إعلانات مزعجة داخل التطبيقات.</p></details>
+        <details><summary>هل تثبيت ملفات APK من الموقع آمن؟</summary><p>نعم، جميع ملفات APK موقّعة رقميًا ومرفوعة مباشرةً على مستودع GitHub Releases الرسمي الخاص بالمطور علي حافظ.</p></details>
+        <details><summary>كيف أعرف عند توفر تحديث جديد لتطبيق؟</summary><p>التطبيقات الأربعة تفحص التحديثات تلقائيًا وتنبهك داخل التطبيق فور توفر إصدار أحدث، ويمكنك أيضًا تفعيل إشعارات المتصفح من الصفحة الرئيسية.</p></details>
+        <details><summary>هل يتم جمع بياناتي الشخصية داخل التطبيقات؟</summary><p>لا، بياناتك وأدويتك وأذكارك وقوائمك محفوظة على جهازك فقط. تسجيل الدخول بحساب Google يُستخدم اختياريًا فقط لنشر رأيك أو إرسال رسالة عبر الموقع.</p></details>
       </div>
     </div>
   </section>
@@ -359,6 +406,7 @@
         <ul>
           <li><a href="#apps">تطبيقاتي</a></li>
           <li><a href="articles/index.html">المقالات</a></li>
+          <li><a href="about.html">عن المطور</a></li>
           <li><a href="contact.html">تواصل معنا</a></li>
         </ul>
       </div>
@@ -367,6 +415,7 @@
         <ul>
           <li><a href="privacy.html">سياسة الخصوصية</a></li>
           <li><a href="terms.html">شروط الاستخدام</a></li>
+          <li><a href="feed.xml">تغذية RSS</a></li>
         </ul>
       </div>
     </div>
@@ -376,9 +425,9 @@
     </div>
   </div>
 </footer>
-<script src="assets/script.js?v=36"></script>
-<script src="assets/i18n.js?v=36"></script>
-<script src="assets/features.js?v=36"></script>
-<script type="module" src="assets/reviews-cloud.js?v=36"></script>
+<script src="assets/script.js?v=37"></script>
+<script src="assets/i18n.js?v=37"></script>
+<script src="assets/features.js?v=37"></script>
+<script type="module" src="assets/reviews-cloud.js?v=37"></script>
 </body>
 </html>

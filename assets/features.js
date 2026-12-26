@@ -53,6 +53,7 @@
     ["قوائم M3U وحسابات Xtream", "M3U playlists and Xtream accounts", "articles/iptv-playlist-guide.html", "M3U Xtream IPTV قائمة playlist"],
     ["حرّر مساحة موبايلك", "Free up your phone storage", "articles/phone-storage-tips.html", "مساحة تخزين تنظيف كاش storage cleanup cache"],
     ["فعّل التحقق بخطوتين", "Enable two-factor authentication", "articles/two-factor-authentication.html", "تحقق بخطوتين أمان حسابات 2FA security accounts"],
+    ["عن المطور علي حافظ", "About developer Ali Hafez", "about.html", "علي حافظ مطور عن الموقع about developer"],
     ["تواصل معنا", "Contact us", "contact.html", "بريد تواصل contact email"],
     ["سياسة الخصوصية", "Privacy policy", "privacy.html", "خصوصية privacy"],
     ["شروط الاستخدام", "Terms of use", "terms.html", "شروط terms"],
@@ -69,39 +70,68 @@
       : '<span class="search-none">' + t("مفيش نتائج مطابقة", "No matching results") + "</span>";
   }
 
-  /* ---------- download stats from GitHub Releases API ---------- */
+  /* ---------- download stats + live latest releases from GitHub Releases API ---------- */
   let stats = null;
+  let latestByApp = null;
+  const RELEASE_APP_INFO = {
+    afyamate: { ar: "صحتي ودوائي", en: "AfyaMate", page: "apps/afyamate.html" },
+    azkar: { ar: "أذكاري", en: "Azkari", page: "apps/azkar.html" },
+    radio: { ar: "راديو", en: "Radio", page: "apps/radio.html" },
+    iptvplayer: { ar: "IPTV Player", en: "IPTV Player", page: "apps/iptv-player.html" },
+  };
   function renderStats() {
-    if (!stats) return;
     const loc = lang() === "en" ? "en-US" : "ar-EG";
-    document.querySelectorAll("[data-stats]").forEach((el) => {
-      const n = stats[el.dataset.stats];
-      if (n == null) return;
-      el.textContent = "⬇ " + n.toLocaleString(loc) +
-        t(" عملية تحميل من GitHub", " downloads from GitHub");
-      el.hidden = false;
-    });
-    const heroDl = document.querySelector("[data-hero-downloads]");
-    if (heroDl) {
-      const total = Object.values(stats).reduce((a, b) => a + (b || 0), 0);
-      if (total > 0) {
-        heroDl.innerHTML = "<b>" + total.toLocaleString(loc) + "+</b><span>" +
-          t("عملية تحميل مباشرة من GitHub", "Direct downloads from GitHub") + "</span>";
-        heroDl.hidden = false;
+    if (stats) {
+      document.querySelectorAll("[data-stats]").forEach((el) => {
+        const n = stats[el.dataset.stats];
+        if (n == null) return;
+        el.textContent = "⬇ " + n.toLocaleString(loc) +
+          t(" عملية تحميل من GitHub", " downloads from GitHub");
+        el.hidden = false;
+      });
+      const heroDl = document.querySelector("[data-hero-downloads]");
+      if (heroDl) {
+        const total = Object.values(stats).reduce((a, b) => a + (b || 0), 0);
+        if (total > 0) {
+          heroDl.innerHTML = "<b>" + total.toLocaleString(loc) + "+</b><span>" +
+            t("عملية تحميل مباشرة من GitHub", "Direct downloads from GitHub") + "</span>";
+          heroDl.hidden = false;
+        }
       }
     }
+    const relWrap = document.querySelector("[data-latest-releases]");
+    if (relWrap && latestByApp) {
+      const order = ["afyamate", "azkar", "radio", "iptvplayer"].filter((k) => latestByApp[k]);
+      relWrap.innerHTML = order.map((k) => {
+        const rel = latestByApp[k];
+        const info = RELEASE_APP_INFO[k];
+        const dt = rel.published_at ? new Date(rel.published_at).toLocaleDateString(loc, { year: "numeric", month: "short", day: "numeric" }) : "";
+        const apk = (rel.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
+        const dlUrl = apk ? apk.browser_download_url : (base + info.page);
+        const ver = rel.tag_name.replace(/^[a-z]+-/i, "");
+        return '<article class="card release-card">' +
+          '<div class="review-card-head"><b>' + (lang() === "en" ? info.en : info.ar) + '</b><span class="tag">v' + ver + '</span></div>' +
+          '<small>' + (dt ? t("نُشر في ", "Released ") + dt : "") + '</small>' +
+          '<div class="release-actions"><a class="btn btn-teal" href="' + dlUrl + '">' + t("تحميل APK", "Download APK") + '</a>' +
+          '<a class="release-more" href="' + base + info.page + '">' + t("التفاصيل", "Details") + '</a></div></article>';
+      }).join("");
+    }
   }
-  if (document.querySelector("[data-stats]")) {
+  if (document.querySelector("[data-stats]") || document.querySelector("[data-latest-releases]")) {
     fetch("https://api.github.com/repos/alihafez980-afk/ali-apps/releases?per_page=100")
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((rels) => {
         stats = { azkar: 0, iptvplayer: 0, radio: 0, afyamate: 0 };
+        latestByApp = {};
         rels.forEach((rel) => {
           const key = rel.tag_name.startsWith("azkar-") ? "azkar"
             : rel.tag_name.startsWith("iptvplayer-") ? "iptvplayer"
             : rel.tag_name.startsWith("radio-") ? "radio"
             : rel.tag_name.startsWith("afyamate-") ? "afyamate" : null;
-          if (key) (rel.assets || []).forEach((a) => { stats[key] += a.download_count || 0; });
+          if (key) {
+            (rel.assets || []).forEach((a) => { stats[key] += a.download_count || 0; });
+            if (!latestByApp[key]) latestByApp[key] = rel;
+          }
         });
         renderStats();
       })

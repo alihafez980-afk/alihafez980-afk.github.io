@@ -203,8 +203,9 @@ async function initCloudReviews() {
     VALID_APPS_SET.has(el.dataset.ratingBadge)
   );
   const heroRatingEl = document.querySelector("[data-hero-rating]");
+  const recentReviewsEl = document.querySelector("[data-recent-reviews]");
 
-  if (!lists.length && !forms.length && !ratingBadges.length && !heroRatingEl) return;
+  if (!lists.length && !forms.length && !ratingBadges.length && !heroRatingEl && !recentReviewsEl) return;
 
   // Clean up any legacy browser-only reviews stored before Firestore v30
   try {
@@ -223,8 +224,18 @@ async function initCloudReviews() {
   const db = getFirestore(app, config.firestoreDatabaseId);
   const auth = getAuth(app);
 
-  // Homepage live rating badges + overall hero rating stat
+  const APP_META = {
+    afyamate: { ar: "صحتي ودوائي", en: "AfyaMate", href: "apps/afyamate.html#reviews" },
+    azkar: { ar: "أذكاري", en: "Azkari", href: "apps/azkar.html#reviews" },
+    radio: { ar: "راديو", en: "Radio", href: "apps/radio.html#reviews" },
+    iptvplayer: { ar: "IPTV Player", en: "IPTV Player", href: "apps/iptv-player.html#reviews" },
+  };
+
+  // Homepage live rating badges + overall hero rating stat + recent reviews feed
   const homeStatsByApp = new Map();
+  let homeRecentReviews = [];
+  let homeFetchDone = false;
+
   function renderHomepageRatings() {
     let totalCount = 0;
     let totalStars = 0;
@@ -269,28 +280,110 @@ async function initCloudReviews() {
         heroRatingEl.hidden = true;
       }
     }
+
+    if (recentReviewsEl && homeFetchDone) {
+      if (!homeRecentReviews.length) {
+        recentReviewsEl.innerHTML =
+          '<div class="card recent-empty">' +
+          "<p>" +
+          esc(
+            t(
+              "كن أول من يشارك تجربته مع تطبيقات علي حافظ! افتح صفحة أي تطبيق واكتب تقييمك ليظهر هنا لجميع الزوار.",
+              "Be the first to share your experience with Ali Hafez's apps! Open any app page and post your review to appear live here."
+            )
+          ) +
+          "</p>" +
+          '<div class="hero-apps">' +
+          VALID_APPS.map((id) => {
+            const m = APP_META[id];
+            return (
+              '<a class="filter-chip" href="' +
+              m.href +
+              '">★ ' +
+              esc(lang() === "en" ? m.en : m.ar) +
+              "</a>"
+            );
+          }).join("") +
+          "</div></div>";
+        return;
+      }
+
+      recentReviewsEl.innerHTML =
+        '<div class="grid grid-3">' +
+        homeRecentReviews
+          .slice(0, 6)
+          .map((r) => {
+            const m = APP_META[r.app] || APP_META.afyamate;
+            const stars = Math.min(5, Math.max(1, parseInt(r.stars, 10) || 5));
+            const dateStr = formatDate(r.updatedAt || r.createdAt);
+            return (
+              '<article class="card review-card">' +
+              '<div class="review-card-head">' +
+              '<div class="stars" aria-label="' +
+              stars +
+              '/5">' +
+              "★".repeat(stars) +
+              "☆".repeat(5 - stars) +
+              "</div>" +
+              '<a class="tag" href="' +
+              m.href +
+              '">' +
+              esc(lang() === "en" ? m.en : m.ar) +
+              "</a>" +
+              "</div>" +
+              "<p>" +
+              esc(r.text) +
+              "</p>" +
+              "<small>" +
+              esc(r.authorName || t("مستخدم", "User")) +
+              (dateStr ? " · " + esc(dateStr) : "") +
+              "</small>" +
+              (r.adminReply
+                ? '<div class="dev-reply"><div class="dev-reply-badge">✓ ' +
+                  esc(t("رد المطور — علي حافظ", "Developer reply — Ali Hafez")) +
+                  "</div><p>" +
+                  esc(r.adminReply) +
+                  "</p></div>"
+                : "") +
+              "</article>"
+            );
+          })
+          .join("") +
+        "</div>";
+    }
   }
 
-  if (ratingBadges.length || heroRatingEl) {
+  if (ratingBadges.length || heroRatingEl || recentReviewsEl) {
     Promise.all(
       VALID_APPS.map(async (appId) => {
         try {
           const snap = await getDocs(query(collection(db, "apps", appId, "reviews"), limit(100)));
           let count = 0;
           let sum = 0;
+          const docs = [];
           snap.forEach((d) => {
-            const s = Number(d.data().stars || 0);
+            const row = d.data();
+            const s = Number(row.stars || 0);
             if (s >= 1 && s <= 5) {
               count += 1;
               sum += s;
+              docs.push(row);
             }
           });
           homeStatsByApp.set(appId, { count, sum });
+          return docs;
         } catch (err) {
           handleFirestoreError(auth, err, OperationType.LIST, "apps/" + appId + "/reviews");
+          return [];
         }
       })
-    ).then(renderHomepageRatings);
+    ).then((allGroups) => {
+      homeRecentReviews = allGroups
+        .flat()
+        .sort((a, b) => toMillis(b.updatedAt || b.createdAt) - toMillis(a.updatedAt || a.createdAt));
+      homeFetchDone = true;
+      renderHomepageRatings();
+    });
   }
 
   if (!lists.length && !forms.length) {

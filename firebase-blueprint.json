@@ -65,12 +65,72 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "ContactMessage": {
+      "title": "Contact Message",
+      "description": "A private bug report, feature suggestion, or inquiry submitted by a signed-in visitor and readable/manageable exclusively by the verified site admin.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the sender (immutable).",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the sender (immutable).",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "app": {
+          "type": "string",
+          "description": "Related app slug or general inquiry.",
+          "enum": ["general", "afyamate", "azkar", "radio", "iptvplayer"],
+          "maxLength": 20
+        },
+        "category": {
+          "type": "string",
+          "description": "Message category.",
+          "enum": ["bug", "suggestion", "question"],
+          "maxLength": 20
+        },
+        "message": {
+          "type": "string",
+          "description": "Message body text (immutable).",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "description": "Admin triage status (new on create; admin can toggle between new and read).",
+          "enum": ["new", "read"],
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the message was created (immutable)."
+        }
+      },
+      "required": [
+        "authorUid",
+        "name",
+        "app",
+        "category",
+        "message",
+        "status",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
     "/apps/{appId}/reviews/{authorUid}": {
       "schema": "AppReview",
       "description": "Publicly readable app reviews per app (afyamate, azkar, radio, iptvplayer). Authenticated users can create, update, or delete their own review (one per app); the single verified site admin can reply to or delete reviews."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": "ContactMessage",
+      "description": "Private contact/bug-report inbox. Signed-in visitors can create messages; only the single verified site admin can read, mark read/unread, or delete messages."
     }
   }
 }

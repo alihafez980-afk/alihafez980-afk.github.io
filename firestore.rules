@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // Assumed Data Model:
-// Collection /apps/{appId}/reviews/{authorUid} (appId in ['afyamate', 'azkar', 'radio', 'iptvplayer']; doc ID = reviewer Firebase Auth UID)
+// 1. Collection /apps/{appId}/reviews/{authorUid} (appId in ['afyamate', 'azkar', 'radio', 'iptvplayer']; doc ID = reviewer Firebase Auth UID)
 //   -> fields:
 //      - app: string (required, immutable, matches appId)
 //      - authorUid: string (required, immutable, matches authorUid doc ID and request.auth.uid on create)
@@ -13,6 +13,16 @@ rules_version = '2';
 //      - adminReply: string (optional, 1..500 chars, admin-only mutable field)
 //      - adminReplyAt: timestamp (optional, == request.time on admin reply write, admin-only mutable field)
 //
+// 2. Collection /contact_messages/{messageId} (auto-generated ID)
+//   -> fields:
+//      - authorUid: string (required, immutable, == request.auth.uid on create, 1..128 chars)
+//      - name: string (required, immutable, 1..60 chars)
+//      - app: string (required, immutable, in ['general', 'afyamate', 'azkar', 'radio', 'iptvplayer'])
+//      - category: string (required, immutable, in ['bug', 'suggestion', 'question'])
+//      - message: string (required, immutable, 5..1000 chars)
+//      - status: string (required, 'new' on create; admin-only mutable in ['new', 'read'])
+//      - createdAt: timestamp (required, immutable, == request.time on create)
+//
 // Access Matrix:
 // Collection /apps/{appId}/reviews/{authorUid}
 //   -> get/list: public for valid appId (explicitly requested public portfolio reviews; PII-free)
@@ -21,6 +31,12 @@ rules_version = '2';
 //        (a) signed-in owner (authorUid == request.auth.uid) -> mutable fields ONLY: authorName, stars, text, updatedAt
 //        (b) single verified admin (alihafez980@gmail.com) -> mutable fields ONLY: adminReply, adminReplyAt (set/update or remove both)
 //   -> delete: signed-in owner (authorUid == request.auth.uid) OR single verified admin (alihafez980@gmail.com)
+//
+// Collection /contact_messages/{messageId}
+//   -> get/list: single verified admin (alihafez980@gmail.com) ONLY (private inbox)
+//   -> create: any signed-in user (authorUid == request.auth.uid, status == 'new', createdAt == request.time)
+//   -> update: single verified admin ONLY -> mutable field ONLY: status ('new' | 'read')
+//   -> delete: single verified admin ONLY
 // All other paths: denied by default.
 
 service cloud.firestore {
@@ -93,6 +109,27 @@ service cloud.firestore {
                 && request.resource.data.adminReplyAt == request.time));
     }
 
+    function isValidContactMessage(data) {
+      return data.keys().hasAll(['authorUid', 'name', 'app', 'category', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['authorUid', 'name', 'app', 'category', 'message', 'status', 'createdAt'])
+        && data.authorUid is string
+        && data.authorUid.size() >= 1
+        && data.authorUid.size() <= 128
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 60
+        && data.app is string
+        && data.app in ['general', 'afyamate', 'azkar', 'radio', 'iptvplayer']
+        && data.category is string
+        && data.category in ['bug', 'suggestion', 'question']
+        && data.message is string
+        && data.message.size() >= 5
+        && data.message.size() <= 1000
+        && data.status is string
+        && data.status in ['new', 'read']
+        && data.createdAt is timestamp;
+    }
+
     match /apps/{appId}/reviews/{authorUid} {
       allow get, list: if isValidAppId(appId);
 
@@ -112,6 +149,23 @@ service cloud.firestore {
 
       allow delete: if isValidAppId(appId)
         && (isOwner(authorUid) || isAdmin());
+    }
+
+    match /contact_messages/{messageId} {
+      allow get, list: if isAdmin();
+
+      allow create: if isAuthenticated()
+        && isValidContactMessage(request.resource.data)
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidContactMessage(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && areImmutableFieldsUnchanged(['authorUid', 'name', 'app', 'category', 'message', 'createdAt']);
+
+      allow delete: if isAdmin();
     }
   }
 }

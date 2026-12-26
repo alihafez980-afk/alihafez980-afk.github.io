@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>تطبيقات ومقالات علي حافظ</title>
+  <link>https://alihafez980-afk.github.io/</link>
+  <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والتقنية.</description>
+  <language>ar</language>
+  <lastBuildDate>Sat, 26 Dec 2026 14:00:00 GMT</lastBuildDate>
+  <atom:link href="https://alihafez980-afk.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>دليلك لمتابعة الأدوية والساعة الذكية والصيام في «صحتي ودوائي»</title>
+    <link>https://alihafez980-afk.github.io/articles/afyamate-health-guide.html</link>
+    <guid>https://alihafez980-afk.github.io/articles/afyamate-health-guide.html</guid>
+    <pubDate>Sat, 26 Dec 2026 10:00:00 GMT</pubDate>
+    <description>إزاي تنظّم جرعات الأدوية وشرب الماء ومزامنة الساعة الذكية وتقارير الطبيب PDF بدون إنترنت.</description>
+  </item>
+  <item>
+    <title>تطبيق صحتي ودوائي (AfyaMate) v1.0.1</title>
+    <link>https://alihafez980-afk.github.io/apps/afyamate.html</link>
+    <guid>https://alihafez980-afk.github.io/apps/afyamate.html#v1.0.1</guid>
+    <pubDate>Sat, 26 Dec 2026 13:17:00 GMT</pubDate>
+    <description>مساعدك الصحي اليومي بدون إنترنت مع تنبيه التحديثات التلقائي، جدولة الأدوية، الساعة الذكية، ووضع الصيام.</description>
+  </item>
+  <item>
+    <title>تطبيق أذكاري (Azkari) v3.8.1</title>
+    <link>https://alihafez980-afk.github.io/apps/azkar.html</link>
+    <guid>https://alihafez980-afk.github.io/apps/azkar.html#v3.8.1</guid>
+    <pubDate>Sat, 26 Dec 2026 13:17:00 GMT</pubDate>
+    <description>مواقيت صلاة وأذان وأذكار ومصحف بوضع ليلي وتنبيه التحديثات التلقائي.</description>
+  </item>
+  <item>
+    <title>تطبيق راديو (Radio) v1.2.1</title>
+    <link>https://alihafez980-afk.github.io/apps/radio.html</link>
+    <guid>https://alihafez980-afk.github.io/apps/radio.html#v1.2.1</guid>
+    <pubDate>Sat, 26 Dec 2026 13:17:00 GMT</pubDate>
+    <description>36+ إذاعة قرآن وأخبار مصرية مباشرة مع ودجت وتسجيل البث وتنبيه التحديثات التلقائي.</description>
+  </item>
+  <item>
+    <title>تطبيق IPTV Player v1.1.1</title>
+    <link>https://alihafez980-afk.github.io/apps/iptv-player.html</link>
+    <guid>https://alihafez980-afk.github.io/apps/iptv-player.html#v1.1.1</guid>
+    <pubDate>Sat, 26 Dec 2026 13:17:00 GMT</pubDate>
+    <description>مشغّل قوائم M3U وXtream السريع مع دليل EPG وصورة داخل صورة وتنبيه التحديثات التلقائي.</description>
+  </item>
+  <item>
+    <title>إزاي تثبّت تطبيق APK بأمان على أندرويد؟</title>
+    <link>https://alihafez980-afk.github.io/articles/install-apk-safely.html</link>
+    <guid>https://alihafez980-afk.github.io/articles/install-apk-safely.html</guid>
+    <pubDate>Wed, 23 Dec 2026 10:00:00 GMT</pubDate>
+    <description>خطوات بسيطة لتثبيت ملفات APK بأمان والتحقق من المصدر الرسمي والأذونات.</description>
+  </item>
+  <item>
+    <title>أذكار المساء والنوم: روتين هادي يختم يومك</title>
+    <link>https://alihafez980-afk.github.io/articles/evening-azkar-sleep.html</link>
+    <guid>https://alihafez980-afk.github.io/articles/evening-azkar-sleep.html</guid>
+    <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
+    <description>روتين هادئ لعشر دقائق يوميًا لأذكار المساء والنوم.</description>
+  </item>
+  <item>
+    <title>خطة حفظ قرآن واقعية: قليل ثابت خير من كثير منقطع</title>
+    <link>https://alihafez980-afk.github.io/articles/quran-memorization-plan.html</link>
+    <guid>https://alihafez980-afk.github.io/articles/quran-memorization-plan.html</guid>
+    <pubDate>Wed, 23 Dec 2026 08:00:00 GMT</pubDate>
+    <description>خطة عملية لحفظ القرآن بمقدار يومي صغير ثابت ومراجعة مستمرة.</description>
+  </item>
+  <item>
+    <title>فعّل التحقق بخطوتين واحمي حساباتك في دقائق</title>
+    <link>https://alihafez980-afk.github.io/articles/two-factor-authentication.html</link>
+    <guid>https://alihafez980-afk.github.io/articles/two-factor-authentication.html</guid>
+    <pubDate>Wed, 23 Dec 2026 07:00:00 GMT</pubDate>
+    <description>حماية بريدك الإلكتروني وحساباتك المهمة بخطوة التحقق الثنائي وأكواد الاسترجاع.</description>
+  </item>
+</channel>
+</rss>

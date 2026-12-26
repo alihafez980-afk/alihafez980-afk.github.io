@@ -354,6 +354,22 @@ form.site-form select.sr-select{display:none !important;width:0 !important;paddi
 [hidden]{display:none !important}
 @media (max-width:900px){body.has-sticky-dl .to-top{bottom:5.2rem}}
 
+/* v37: Private contact inbox, live latest releases grid, and recent reviews card */
+.inbox-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}
+.inbox-head h2{margin:0}
+.inbox-card--new{border-color:var(--gold)}
+.releases-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+@media (max-width:960px){.releases-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.releases-grid{grid-template-columns:1fr}}
+.release-card{gap:.45rem;padding:1.15rem}
+.release-card small{color:var(--muted);font-size:.82rem}
+.release-actions{display:flex;align-items:center;gap:.65rem;margin-top:.5rem;flex-wrap:wrap}
+.release-actions .btn{padding:.42rem .9rem;font-size:.84rem}
+.release-more{font-size:.85rem;font-weight:700;color:var(--teal)}
+.recent-empty{gap:.9rem}
+.recent-empty p{margin:0}
+
+
 
 
 
