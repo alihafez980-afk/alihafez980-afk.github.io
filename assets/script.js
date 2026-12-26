@@ -3,14 +3,15 @@
 const DOWNLOAD_URLS = {
   azkar: "https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.8.1/azkar-3.8.1.apk",
   iptvplayer: "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.1.1/iptvplayer-1.1.1.apk",
-  radio: "https://github.com/alihafez980-afk/ali-apps/releases/download/radio-1.2.1/radio-1.2.1.apk",
+  radio: "https://github.com/alihafez980-afk/ali-apps/releases/download/radio-1.3.0/radio-1.3.0.apk",
   afyamate: "https://github.com/alihafez980-afk/ali-apps/releases/download/afyamate-1.0.1/afyamate-1.0.1.apk",
-  // لإضافة تطبيق جديد: ضيف سطر هنا بمفتاحه ورابط تحميله
+  // احتياطي فقط في حال كان الرابط فارغًا في الصفحة؛ المصدر الأساسي هو assets/apps-registry.json
 };
 const CONTACT_EMAIL = "alihafez@muse.ai"; // يظهر في صفحة التواصل والفوتر
 
 document.querySelectorAll("[data-download]").forEach((el) => {
-  const url = DOWNLOAD_URLS[el.dataset.download] || (el.getAttribute("href") || "").trim();
+  const existing = (el.getAttribute("href") || "").trim();
+  const url = /^https?:\/\//.test(existing) ? existing : (DOWNLOAD_URLS[el.dataset.download] || "");
   if (url && /^https?:\/\//.test(url)) {
     el.href = url;
     el.removeAttribute("aria-disabled");

@@ -149,6 +149,11 @@
           if (!INDEX.some((e) => e[2] === a.page)) {
             INDEX.unshift([a.nameAr, a.nameEn, a.page, a.keywords || ""]);
           }
+          if (a.downloadUrl) {
+            document.querySelectorAll('[data-download="' + a.id + '"]').forEach((el) => {
+              el.href = a.downloadUrl;
+            });
+          }
         });
         recomputeReleaseStats();
         renderStats();
