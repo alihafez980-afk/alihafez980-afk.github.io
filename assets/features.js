@@ -449,7 +449,9 @@
       if (langBtn) langBtn.addEventListener("click", () => setTimeout(syncBar, 0));
       const updateBar = () => {
         const rect = appHero.getBoundingClientRect();
-        bar.classList.toggle("show", rect.bottom < 0);
+        const show = rect.bottom < 0;
+        bar.classList.toggle("show", show);
+        document.body.classList.toggle("has-sticky-dl", show);
       };
       window.addEventListener("scroll", updateBar, { passive: true });
       updateBar();

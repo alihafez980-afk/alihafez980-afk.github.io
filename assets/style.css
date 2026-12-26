@@ -350,5 +350,10 @@ form.site-form select.sr-select{display:none !important;width:0 !important;paddi
 .related-card b{font-size:.95rem;line-height:1.45}
 .related-card span{font-size:.82rem;font-weight:700;color:var(--teal)}
 
+/* v36: Never override HTML [hidden] attribute; prevent .sticky-dl from covering .to-top on mobile */
+[hidden]{display:none !important}
+@media (max-width:900px){body.has-sticky-dl .to-top{bottom:5.2rem}}
+
+
 
 
