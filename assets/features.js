@@ -7,7 +7,7 @@
 // runs on its own scope (/push/onesignal/), so it never replaces sw.js.
 (function () {
   const script = document.querySelector('script[src*="assets/features.js"]');
-  const base = script ? script.getAttribute("src").replace("assets/features.js", "") : "";
+  const base = script ? script.getAttribute("src").split("?")[0].replace("assets/features.js", "") : "";
   const lang = () => (document.documentElement.lang === "en" ? "en" : "ar");
   const t = (ar, en) => (lang() === "en" ? en : ar);
 
@@ -33,6 +33,7 @@
     ["IPTV Player: مشغّل قوائمك الخاصة", "IPTV Player: your own playlists", "apps/iptv-player.html", "قنوات أفلام مسلسلات M3U Xtream channels movies"],
     ["راديو: إذاعات قرآن وأخبار مصرية مباشرة", "Radio: live Quran and Egyptian news stations", "apps/radio.html", "راديو إذاعة قرآن أخبار مصر تسجيل منبه radio quran news"],
     ["صحتي ودوائي: متابعة الأدوية والصحة والساعة الذكية", "AfyaMate: medications, health & smartwatch tracker", "apps/afyamate.html", "صحتي دوائي صحة أدوية دواء ماء نوم ساعة صيام ضغط سكر PDF afyamate health medication water sleep"],
+    ["دليلك لمتابعة الأدوية والساعة الذكية والصيام في صحتي ودوائي", "Guide to medications, smartwatch & fasting in AfyaMate", "articles/afyamate-health-guide.html", "صحتي دوائي أدوية ساعة ذكية صيام ماء روشتة afyamate health medication smartwatch fasting"],
     ["تطبيقاتي", "My apps", "index.html#apps", "تحميل download apps"],
     ["المقالات", "Articles", "articles/index.html", "مقالات نصائح articles tips"],
     ["إزاي تختار تطبيق مواقيت صلاة يناسبك؟", "How to choose a prayer-times app", "articles/choose-prayer-app.html", "مواقيت صلاة prayer times"],
@@ -151,7 +152,7 @@
   /* ---------- browser update notifications (local opt-in, honest limits) ---------- */
   // Bump CONTENT_VERSION whenever new articles/content ship; returning
   // opted-in visitors then get one local notification about the update.
-  const CONTENT_VERSION = "2026-12-25-afyamate";
+  const CONTENT_VERSION = "2026-12-26-all-apps-v2";
   const NOTIFY_KEY = "ali-notify-optin";
   const SEEN_CONTENT_KEY = "ali-notify-seen-content";
   const SEEN_RELEASE_KEY = "ali-notify-seen-release";
@@ -407,12 +408,105 @@
     btnPrev.addEventListener("click", (e) => { e.stopPropagation(); showAt(currentIdx - 1); });
     btnNext.addEventListener("click", (e) => { e.stopPropagation(); showAt(currentIdx + 1); });
     backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeLb(); });
+    let touchX = null;
+    backdrop.addEventListener("touchstart", (e) => {
+      if (e.touches && e.touches.length === 1) touchX = e.touches[0].clientX;
+    }, { passive: true });
+    backdrop.addEventListener("touchend", (e) => {
+      if (touchX == null || !e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) < 42) return;
+      const rtl = document.documentElement.dir === "rtl";
+      showAt(currentIdx + ((dx < 0) === rtl ? -1 : 1));
+    }, { passive: true });
     document.addEventListener("keydown", (e) => {
       if (!backdrop.classList.contains("open")) return;
       if (e.key === "Escape") closeLb();
       else if (e.key === "ArrowLeft") showAt(currentIdx + (document.documentElement.dir === "rtl" ? 1 : -1));
       else if (e.key === "ArrowRight") showAt(currentIdx + (document.documentElement.dir === "rtl" ? -1 : 1));
     });
+  }
+
+  /* ---------- offline QR quick-download card & sticky bar on app pages ---------- */
+  const appHero = document.querySelector(".app-hero");
+  if (appHero) {
+    const heroDl = appHero.querySelector("[data-download]");
+    const dlInfo = appHero.querySelector(".dl-info");
+    const appKey = heroDl && heroDl.dataset.download;
+    const qrFiles = {
+      afyamate: "assets/img/qr-afyamate.svg",
+      azkar: "assets/img/qr-azkar.svg",
+      radio: "assets/img/qr-radio.svg",
+      iptvplayer: "assets/img/qr-iptvplayer.svg",
+    };
+    if (dlInfo && appKey && qrFiles[appKey]) {
+      const qrBox = document.createElement("div");
+      qrBox.className = "dl-qr";
+      qrBox.innerHTML =
+        '<img src="' + base + qrFiles[appKey] + '" alt="QR" loading="lazy">' +
+        '<div class="dl-qr-text"><b></b><span></span></div>';
+      dlInfo.appendChild(qrBox);
+      const syncQr = () => {
+        qrBox.querySelector("b").textContent = t("تحميل سريع بالكاميرا (QR)", "Quick camera download (QR)");
+        qrBox.querySelector("span").textContent = t(
+          "لو فاتح الموقع من الكمبيوتر، امسح الكود بكاميرا موبايلك لتحميل ملف APK مباشرة.",
+          "Browsing on desktop? Scan with your phone camera to download the APK directly."
+        );
+      };
+      syncQr();
+      if (langBtn) langBtn.addEventListener("click", () => setTimeout(syncQr, 0));
+    }
+    if (heroDl && heroDl.href) {
+      const iconEl = appHero.querySelector(".app-icon");
+      const titleEl = appHero.querySelector("h1");
+      const tagEl = appHero.querySelector(".tag");
+      const bar = document.createElement("div");
+      bar.className = "sticky-dl";
+      bar.innerHTML =
+        (iconEl ? '<img src="' + iconEl.getAttribute("src") + '" alt="">' : "") +
+        '<div class="sticky-dl-meta"><b></b><small></small></div>' +
+        '<a class="btn btn-teal" href="' + heroDl.href + '"></a>';
+      document.body.appendChild(bar);
+      const syncBar = () => {
+        bar.querySelector("b").textContent = titleEl ? titleEl.textContent.trim() : "";
+        bar.querySelector("small").textContent = tagEl ? tagEl.textContent.trim() : "";
+        bar.querySelector("a").textContent = t("حمّل التطبيق", "Download APK");
+      };
+      syncBar();
+      if (langBtn) langBtn.addEventListener("click", () => setTimeout(syncBar, 0));
+      const updateBar = () => {
+        const rect = appHero.getBoundingClientRect();
+        bar.classList.toggle("show", rect.bottom < 0);
+      };
+      window.addEventListener("scroll", updateBar, { passive: true });
+      updateBar();
+    }
+  }
+
+  /* ---------- article category filters + inline search (articles/index.html) ---------- */
+  const artFilterBtns = document.querySelectorAll("[data-article-filter]");
+  const artSearch = document.querySelector("[data-article-search]");
+  const artGrid = document.querySelector("[data-articles-grid]");
+  if (artGrid && (artFilterBtns.length || artSearch)) {
+    let activeCat = "all";
+    const applyArticleFilter = () => {
+      const q = (artSearch ? artSearch.value : "").trim().toLowerCase();
+      artGrid.querySelectorAll("[data-article-cat]").forEach((card) => {
+        const cats = (card.dataset.articleCat || "").split(/\s+/);
+        const matchCat = activeCat === "all" || cats.includes(activeCat);
+        const matchQ = !q || card.textContent.toLowerCase().includes(q);
+        card.hidden = !(matchCat && matchQ);
+      });
+    };
+    artFilterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.articleFilter || "all";
+        artFilterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+        applyArticleFilter();
+      });
+    });
+    if (artSearch) artSearch.addEventListener("input", applyArticleFilter);
   }
 
   /* ---------- back-to-top floating button ---------- */

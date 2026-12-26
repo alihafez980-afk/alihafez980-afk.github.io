@@ -272,3 +272,27 @@ img,video,iframe{max-width:100%}
 
 .notify-box{margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--line)}
 .notify-box .row{margin:.8rem 0}
+
+/* v29: QR quick-download box, sticky mobile download bar, article filters, 404 grid */
+.dl-qr{display:flex;align-items:center;gap:.9rem;margin-top:.85rem;padding-top:.85rem;border-top:1px solid rgba(128,128,128,.25)}
+.dl-qr img{width:84px;height:84px;border-radius:10px;background:#fff;padding:4px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.dl-qr-text{font-size:.86rem;line-height:1.55;opacity:.92}
+.dl-qr-text b{display:block;font-size:.92rem;margin-bottom:.15rem}
+.sticky-dl{position:fixed;inset-inline:0;bottom:0;z-index:80;background:rgba(7,35,31,.96);backdrop-filter:blur(10px);color:#fff;border-top:1px solid rgba(255,255,255,.14);padding:.65rem 4%;display:flex;align-items:center;gap:.75rem;box-shadow:0 -8px 26px rgba(0,0,0,.28);transform:translateY(110%);transition:transform .25s ease}
+.sticky-dl.show{transform:translateY(0)}
+.sticky-dl img{width:38px;height:38px;border-radius:10px;flex:none}
+.sticky-dl-meta{min-width:0;flex:1}
+.sticky-dl-meta b{display:block;font-size:.96rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky-dl-meta small{display:block;font-size:.76rem;color:rgba(255,255,255,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky-dl .btn{padding:.48rem 1rem;font-size:.88rem;flex:none}
+@media (min-width:901px){.sticky-dl{max-width:520px;inset-inline:auto 1.5rem;bottom:1.25rem;border:1px solid rgba(255,255,255,.16);border-radius:18px}}
+.article-tools{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin:1.4rem 0 1.2rem}
+.article-tools input[type="search"]{flex:1 1 220px;max-width:340px;padding:.55rem .95rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.92rem}
+.notfound-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin-top:1.2rem}
+@media (max-width:640px){.notfound-grid{grid-template-columns:1fr}}
+.notfound-link{display:flex;align-items:center;gap:.85rem;text-decoration:none;color:inherit;padding:.9rem 1rem;transition:transform .18s ease,border-color .18s ease}
+.notfound-link:hover{transform:translateY(-2px);border-color:var(--teal)}
+.notfound-link img{width:46px;height:46px;border-radius:12px;flex:none}
+.notfound-link b{display:block;font-size:1rem}
+.notfound-link small{display:block;color:var(--muted);font-size:.84rem}
+

@@ -508,6 +508,22 @@ const EN = {
 "صورة داخل صورة، إيقاف تلقائي عند المكالمات أو فصل السماعة، ومؤقت نوم بخفض تدريجي للصوت.": "Picture-in-Picture, automatic pause on calls or headphone unplug, and smooth fade-out sleep timer.",
 "1) حمّل التطبيق وثبّته. 2) افتحه وضيف رابط M3U أو استورد ملف M3U من جهازك أو بيانات حساب Xtream. 3) من «المزيد» اضبط حجم البافر وهوية المشغّل حسب سرعة الإنترنت عندك. بيانات قائمتك بتفضل على جهازك.": "1) Download and install the app. 2) Add an M3U link, import a local M3U file, or sign in with Xtream. 3) Customize buffer size and User-Agent in More to match your connection. Your playlist data stays on your device.",
 "— محرك بث OkHttp متطور بدعم Redirects وAudioFocus وإيقاف تلقائي عند المكالمات أو فصل السماعة، تحميل قوائم Xtream بالتوازي أسرع 3–4 مرات مع ترميز كلمات المرور، ترقية قارئ M3U ودعم استيراد ملفات M3U/M3U8 من الجهاز، إعدادات حجم البافر وهوية المشغّل (User-Agent)، خفض تدريجي لمؤقت النوم، وحجم أخف (14.2 MB).": "— Upgraded OkHttp streaming engine with redirects, AudioFocus & headphone-unplug auto-pause, 3–4x faster parallel Xtream loading with credential URL-encoding, upgraded M3U parser + local M3U/M3U8 file import, configurable buffer profiles & User-Agent, 10-second fade-out sleep timer, and a smaller 14.2 MB APK.",
+"404 — الصفحة مش موجودة": "404 — Page Not Found",
+"الرابط اللي فتحته مش متاح أو اتنقل. تقدر توصل مباشرة لأي تطبيق من التطبيقات الأربعة أو ترجع للرئيسية:": "The page you opened isn't available or moved. Jump straight to any of the 4 apps or return home:",
+"أدوية وصحة وساعة ذكية": "Medications, health & smartwatch",
+"مواقيت صلاة وأذكار ومصحف": "Prayer times, azkar & mushaf",
+"36+ إذاعة قرآن وأخبار": "36+ Quran & news stations",
+"مشغّل M3U وXtream": "M3U & Xtream player",
+"تصفّح المقالات": "Browse Articles",
+"كتابات قصيرة وعملية في العبادة والصحة والتقنية وإدارة اليوم — بتزيد مع الوقت.": "Short, practical guides on worship, health, tech, and daily life — growing over time.",
+"الكل (18)": "All (18)",
+"إسلامي وأذكار": "Islamic & Azkar",
+"تقنية وأندرويد": "Tech & Android",
+"مالية وتوفير": "Finance & Savings",
+"فلتر المقالات بالكلمة…": "Filter articles by keyword…",
+"دليلك لمتابعة الأدوية والساعة الذكية والصيام في «صحتي ودوائي»": "Guide to Medications, Smartwatch & Fasting in AfyaMate",
+"إزاي تنظّم جرعات الأدوية وشرب الماء ومزامنة الساعة الذكية وتقارير الطبيب PDF بدون إنترنت.": "How to manage medication schedules, water intake, smartwatch sync, and PDF doctor reports offline.",
+"شوف التطبيق في ثواني قبل ما تحمّل.": "Preview the app in seconds before downloading.",
 };
 
 const LANG_KEY = "ali-apps-lang";
