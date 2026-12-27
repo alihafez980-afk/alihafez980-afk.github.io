@@ -117,6 +117,7 @@ h2.title{font-size:clamp(1.55rem,3vw,2.1rem);margin:0 0 .5rem;line-height:1.35;f
 
 /* ad slots: hidden cleanly while empty, visible automatically when active ad is mounted */
 .ad-slot{display:none;border:1px solid var(--line);background:var(--card);border-radius:var(--radius);min-height:90px;place-items:center;color:var(--muted);text-align:center;padding:.85rem 1rem;margin:2rem auto;width:min(1160px,92%);overflow:hidden;box-sizing:border-box}
+.ad-slot.ad-ready:not(.ad-live){display:block;min-height:1px;padding:0;margin:0 auto;border:0;background:transparent}
 .ad-slot.ad-live,.ad-slot:has(ins.adsbygoogle){display:grid;gap:.45rem}
 .ad-slot small{display:block;font-size:.8rem}
 .ad-label{font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--muted);opacity:.78;text-transform:uppercase}
@@ -331,7 +332,7 @@ ul.changelog li b{display:inline-block;background:var(--teal-soft);color:var(--t
 .review-signout-btn:hover{border-color:var(--teal);color:var(--teal)}
 
 /* v32/v33: Hide empty AdSense placeholders, star picker (zero-overflow sr-select), char counter, developer replies, homepage ratings, article reading UX */
-.ad-slot:not(.ad-live):not(:has(ins.adsbygoogle)){display:none}
+.ad-slot:not(.ad-live):not(.ad-ready):not(:has(ins.adsbygoogle)){display:none}
 form.site-form select.sr-select{display:none !important;width:0 !important;padding:0 !important;margin:0 !important}
 @media (max-width:900px){.band .app-actions{min-width:0;width:100%}footer.site{padding-bottom:5.2rem}.sticky-dl{width:100%;max-width:100%}}
 .star-picker{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:.35rem;padding:.45rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--card)}

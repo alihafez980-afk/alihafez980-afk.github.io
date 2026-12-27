@@ -13,7 +13,7 @@
   "use strict";
 
   const ADS_CONFIG = (window.ALI_ADS_CONFIG = {
-    provider: "none", // "none" | "adsterra" | "adsense"
+    provider: "adsterra", // "none" | "adsterra" | "adsense"
 
     adsense: {
       client: "ca-pub-1027429688309597",
@@ -29,15 +29,22 @@
 
     adsterra: {
       // Option A — Native Banner (best fit for responsive cards & mobile):
-      // Paste the script src (e.g. "https://plXXXXXX.effectivegatecpm.com/.../invoke.js")
-      // and the div id (e.g. "container-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").
-      nativeScriptUrl: "",
-      nativeContainerId: "",
+      nativeScriptUrl: "https://bauval.org/21/60827cb1bed878539309ff1738769f43",
+      nativeContainerId: "container-60827cb1bed878539309ff1738769f43",
 
-      // Option B — Display Banner (optional fallback / second placement):
-      // Desktop 728x90 & Mobile 320x50 keys + invoke.js URLs from Adsterra "Get code".
-      bannerDesktop: { key: "", width: 728, height: 90, scriptUrl: "" },
-      bannerMobile: { key: "", width: 320, height: 50, scriptUrl: "" },
+      // Option B — Display Banner (300x250 Medium Rectangle — fits both desktop & mobile cleanly):
+      bannerDesktop: {
+        key: "ba436cfb002ef18302aa029bf70e7c94",
+        width: 300,
+        height: 250,
+        scriptUrl: "https://bauval.org/22/ba436cfb002ef18302aa029bf70e7c94",
+      },
+      bannerMobile: {
+        key: "ba436cfb002ef18302aa029bf70e7c94",
+        width: 300,
+        height: 250,
+        scriptUrl: "https://bauval.org/22/ba436cfb002ef18302aa029bf70e7c94",
+      },
     },
   });
 
@@ -112,7 +119,7 @@
     frame.setAttribute("loading", "lazy");
     frame.setAttribute(
       "sandbox",
-      "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-top-navigation-by-user-activation"
+      "allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-top-navigation-by-user-activation"
     );
 
     const opts = JSON.stringify({
@@ -139,10 +146,13 @@
     return true;
   }
 
-  function renderAdsterraNative(slotEl, index) {
+  let nativeMounted = false;
+
+  function renderAdsterraNative(slotEl) {
     const url = ADS_CONFIG.adsterra.nativeScriptUrl;
     const containerId = ADS_CONFIG.adsterra.nativeContainerId;
-    if (!url || !containerId || index > 0) return false;
+    if (!url || !containerId || nativeMounted) return false;
+    nativeMounted = true;
 
     slotEl.innerHTML = "";
     slotEl.appendChild(makeLabel());
@@ -157,14 +167,14 @@
 
     const s = document.createElement("script");
     s.async = true;
+    s.setAttribute("fetchpriority", "high");
     s.setAttribute("data-cfasync", "false");
     s.src = url;
     body.appendChild(s);
     return true;
   }
 
-  function renderAdsterra(slotEl, index) {
-    if (renderAdsterraNative(slotEl, index)) return true;
+  function renderAdsterraBanner(slotEl) {
     const isMobile = window.matchMedia("(max-width: 780px)").matches;
     const primary = isMobile
       ? ADS_CONFIG.adsterra.bannerMobile
@@ -176,6 +186,17 @@
       renderAdsterraBannerFrame(slotEl, primary) ||
       renderAdsterraBannerFrame(slotEl, fallback)
     );
+  }
+
+  function renderAdsterra(slotEl, index) {
+    const fmt = (slotEl.dataset.adFormat || "").toLowerCase();
+    if (fmt === "banner") {
+      return renderAdsterraBanner(slotEl) || renderAdsterraNative(slotEl);
+    }
+    if (fmt === "native" || index === 0) {
+      return renderAdsterraNative(slotEl) || renderAdsterraBanner(slotEl);
+    }
+    return renderAdsterraBanner(slotEl);
   }
 
   function mountSlot(slotEl, index) {
@@ -193,6 +214,9 @@
     const slots = Array.from(document.querySelectorAll(".ad-slot"));
     if (!slots.length) return;
 
+    // Reveal minimal 1px sentinel box so IntersectionObserver fires reliably
+    slots.forEach((el) => el.classList.add("ad-ready"));
+
     if ("IntersectionObserver" in window) {
       const io = new IntersectionObserver(
         (entries) => {
@@ -202,7 +226,7 @@
             mountSlot(entry.target, slots.indexOf(entry.target));
           });
         },
-        { rootMargin: "300px 0px" }
+        { rootMargin: "450px 0px" }
       );
       slots.forEach((el) => io.observe(el));
     } else {
