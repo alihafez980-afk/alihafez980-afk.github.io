@@ -5,14 +5,14 @@
   <link>https://alihafez980-afk.github.io/</link>
   <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Sat, 26 Dec 2026 19:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 06:45:00 GMT</lastBuildDate>
   <atom:link href="https://alihafez980-afk.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
-    <title>تطبيق راديو (Radio) v1.4.0</title>
+    <title>تطبيق راديو (Radio) v1.5.0</title>
     <link>https://alihafez980-afk.github.io/apps/radio.html</link>
-    <guid>https://alihafez980-afk.github.io/apps/radio.html#v1.4.0</guid>
-    <pubDate>Sat, 26 Dec 2026 19:00:00 GMT</pubDate>
-    <description>واجهة جديدة كليًا لتطبيق راديو: مشغّل سفلي مصغّر مع شاشة تشغيل كاملة، شريط تنقل سفلي، بطاقات ملونة بنقطة مباشر LIVE وقائمة خيارات أنيقة، شاشة إعدادات مستقلة، وودجت بأيقونات Vector حادة.</description>
+    <guid>https://alihafez980-afk.github.io/apps/radio.html#v1.5.0</guid>
+    <pubDate>Sun, 27 Dec 2026 06:45:00 GMT</pubDate>
+    <description>مُعادل صوت مدمج بأوضاع جاهزة، وضع ثبات البث للشبكات الضعيفة، منع تقطّع الصوت عند قفل الشاشة، دعم روابط http://، أيام تكرار المنبه والرفع التدريجي للصوت، نسخ احتياطي JSON، وإحصائيات الاستماع.</description>
   </item>
   <item>
     <title>دليلك لمتابعة الأدوية والساعة الذكية والصيام في «صحتي ودوائي»</title>

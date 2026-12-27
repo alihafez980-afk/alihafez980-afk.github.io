@@ -783,6 +783,11 @@ const EN = {
 "إصدار 1.4.0 متاح للتحميل المباشر.": "Version 1.4.0 is available for direct download.",
 "الحجم 12.4 MB · أندرويد 8.0 أو أحدث · آخر تحديث 26 ديسمبر 2026": "Size 12.4 MB · Android 8.0+ · Updated Dec 26, 2026",
 "— واجهة جديدة كليًا: مشغّل سفلي مصغّر مع شاشة تشغيل كاملة، شريط تنقل سفلي من 3 تبويبات، بطاقات محطات ملونة بنقطة مباشر LIVE وقائمة خيارات أنيقة، شاشة إعدادات مستقلة، حالات فارغة مصممة، اهتزاز لمسي، وودجت بأيقونات Vector حادة.": "— Complete UI redesign: floating Mini-Player with Full Now-Playing Sheet, 3-tab bottom navigation, color-coded station cards with pulsing LIVE badge & overflow menu, dedicated Settings tab, illustrated empty states, haptic feedback, and crisp vector home widget.",
+"27 ديسمبر 2026": "December 27, 2026",
+"إصدار 1.5.0 متاح للتحميل": "Version 1.5.0 available",
+"إصدار 1.5.0 متاح للتحميل المباشر.": "Version 1.5.0 is available for direct download.",
+"الحجم 12.4 MB · أندرويد 8.0 أو أحدث · آخر تحديث 27 ديسمبر 2026": "Size 12.4 MB · Android 8.0+ · Updated Dec 27, 2026",
+"— مُعادل صوت مدمج (عادي، وضوح القرآن، عميق، هادئ للنوم)، وضع ثبات البث للشبكات الضعيفة، منع تقطّع البث عند قفل الشاشة (WakeLock)، دعم روابط http:// للمحطات المخصصة، اختيار أيام تكرار المنبه والرفع التدريجي الهادئ للصوت، نسخ احتياطي واستعادة JSON، إحصائيات الاستماع، وإصلاح أيقونة وأزرار الإشعار.": "— Built-in 5-band Audio Equalizer (Flat, Voice & Quran, Bass Boost, Soft Night), weak-network buffer presets, screen-off WakeLock stability, http:// custom stream support, alarm repeat days & gentle fade-in, JSON backup/restore, listening statistics, and notification fixes.",
 };
 
 const LANG_KEY = "ali-apps-lang";
