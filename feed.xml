@@ -5,8 +5,15 @@
   <link>https://alihafez980-afk.github.io/</link>
   <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Sun, 27 Dec 2026 13:45:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 18:48:00 GMT</lastBuildDate>
   <atom:link href="https://alihafez980-afk.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>تطبيق أذكاري (Azkari) v3.9.0</title>
+    <link>https://alihafez980-afk.github.io/apps/azkar.html</link>
+    <guid>https://alihafez980-afk.github.io/apps/azkar.html#v3.9.0</guid>
+    <pubDate>Sun, 27 Dec 2026 18:48:00 GMT</pubDate>
+    <description>إصلاح مواقيت الصلاة في التوقيت الصيفي (DST) والمناطق الزمنية ومنع تعليق الأذان بالخلفية، استبعاد عيد الفطر وأيام التشريق من الصيام التطوعي وإظهار يوم عرفة بدقة وتطبيق فرق الهجري، تصحيح أذكار السفر والسوق، سرعة التلاوة (0.75x–1.5x) وتكرار الآية، تسريع المصحف المصوّر وإصلاح القبلة AR، قائمة «أذكاري الخاصة» المتعددة في المسبحة، وفحص التحديثات اليدوي.</description>
+  </item>
   <item>
     <title>تطبيق صحتي ودوائي (AfyaMate) v1.1.0</title>
     <link>https://alihafez980-afk.github.io/apps/afyamate.html</link>
@@ -34,13 +41,6 @@
     <guid>https://alihafez980-afk.github.io/articles/afyamate-health-guide.html</guid>
     <pubDate>Sat, 26 Dec 2026 10:00:00 GMT</pubDate>
     <description>إزاي تنظّم جرعات الأدوية وشرب الماء ومزامنة الساعة الذكية وتقارير الطبيب PDF بدون إنترنت.</description>
-  </item>
-  <item>
-    <title>تطبيق أذكاري (Azkari) v3.8.1</title>
-    <link>https://alihafez980-afk.github.io/apps/azkar.html</link>
-    <guid>https://alihafez980-afk.github.io/apps/azkar.html#v3.8.1</guid>
-    <pubDate>Sat, 26 Dec 2026 13:17:00 GMT</pubDate>
-    <description>مواقيت صلاة وأذان وأذكار ومصحف بوضع ليلي وتنبيه التحديثات التلقائي.</description>
   </item>
   <item>
     <title>إزاي تثبّت تطبيق APK بأمان على أندرويد؟</title>
