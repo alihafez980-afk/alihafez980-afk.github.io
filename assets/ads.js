@@ -1,0 +1,224 @@
+/**
+ * Centralized, non-intrusive ad manager for Ali Hafez Apps.
+ *
+ * Supported providers:
+ *   - "none"     : All .ad-slot containers stay cleanly hidden (zero layout shift).
+ *   - "adsterra" : Native Banner (recommended) and/or Responsive Display Banner
+ *                  (728x90 desktop / 320x50 mobile, isolated per-slot so window.atOptions never collides).
+ *   - "adsense"  : Responsive Google AdSense <ins class="adsbygoogle"> units.
+ *
+ * To activate ads: set `provider` and paste your unit IDs below — no HTML edits needed.
+ */
+(function () {
+  "use strict";
+
+  const ADS_CONFIG = (window.ALI_ADS_CONFIG = {
+    provider: "none", // "none" | "adsterra" | "adsense"
+
+    adsense: {
+      client: "ca-pub-1027429688309597",
+      defaultSlot: "", // e.g. "1234567890"
+      slots: {
+        home: "",
+        "apps-dir": "",
+        "app-page": "",
+        "articles-index": "",
+        article: "",
+      },
+    },
+
+    adsterra: {
+      // Option A — Native Banner (best fit for responsive cards & mobile):
+      // Paste the script src (e.g. "https://plXXXXXX.effectivegatecpm.com/.../invoke.js")
+      // and the div id (e.g. "container-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx").
+      nativeScriptUrl: "",
+      nativeContainerId: "",
+
+      // Option B — Display Banner (optional fallback / second placement):
+      // Desktop 728x90 & Mobile 320x50 keys + invoke.js URLs from Adsterra "Get code".
+      bannerDesktop: { key: "", width: 728, height: 90, scriptUrl: "" },
+      bannerMobile: { key: "", width: 320, height: 50, scriptUrl: "" },
+    },
+  });
+
+  function isEnglish() {
+    return document.documentElement.lang === "en";
+  }
+
+  function makeLabel() {
+    const label = document.createElement("span");
+    label.className = "ad-label";
+    label.setAttribute("data-ad-label", "1");
+    label.textContent = isEnglish() ? "Advertisement" : "إعلان";
+    return label;
+  }
+
+  function syncLabels() {
+    const text = isEnglish() ? "Advertisement" : "إعلان";
+    document.querySelectorAll("[data-ad-label]").forEach((el) => {
+      el.textContent = text;
+    });
+  }
+
+  function renderAdsense(slotEl) {
+    const placement = slotEl.dataset.adPlacement || "";
+    const slotId =
+      (ADS_CONFIG.adsense.slots && ADS_CONFIG.adsense.slots[placement]) ||
+      ADS_CONFIG.adsense.defaultSlot;
+    if (!ADS_CONFIG.adsense.client || !slotId) return false;
+
+    slotEl.innerHTML = "";
+    slotEl.appendChild(makeLabel());
+
+    const body = document.createElement("div");
+    body.className = "ad-body";
+    const ins = document.createElement("ins");
+    ins.className = "adsbygoogle";
+    ins.style.display = "block";
+    ins.setAttribute("data-ad-client", ADS_CONFIG.adsense.client);
+    ins.setAttribute("data-ad-slot", slotId);
+    ins.setAttribute("data-ad-format", "auto");
+    ins.setAttribute("data-full-width-responsive", "true");
+    body.appendChild(ins);
+    slotEl.appendChild(body);
+    slotEl.classList.add("ad-live");
+
+    try {
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function renderAdsterraBannerFrame(slotEl, cfg) {
+    if (!cfg || !cfg.key || !cfg.scriptUrl) return false;
+    slotEl.innerHTML = "";
+    slotEl.appendChild(makeLabel());
+
+    const body = document.createElement("div");
+    body.className = "ad-body";
+
+    const frame = document.createElement("iframe");
+    frame.className = "ad-frame";
+    frame.title = isEnglish() ? "Advertisement" : "إعلان";
+    frame.width = String(cfg.width);
+    frame.height = String(cfg.height);
+    frame.style.width = cfg.width + "px";
+    frame.style.maxWidth = "100%";
+    frame.style.height = cfg.height + "px";
+    frame.setAttribute("scrolling", "no");
+    frame.setAttribute("frameborder", "0");
+    frame.setAttribute("loading", "lazy");
+    frame.setAttribute(
+      "sandbox",
+      "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-top-navigation-by-user-activation"
+    );
+
+    const opts = JSON.stringify({
+      key: cfg.key,
+      format: "iframe",
+      height: cfg.height,
+      width: cfg.width,
+      params: {},
+    });
+    const safeUrl = cfg.scriptUrl.replace(/"/g, "&quot;");
+    frame.srcdoc =
+      '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;display:flex;justify-content:center;align-items:center;background:transparent}</style></head><body>' +
+      "<script>atOptions=" +
+      opts +
+      ";</" +
+      'script><script src="' +
+      safeUrl +
+      '"></' +
+      "script></body></html>";
+
+    body.appendChild(frame);
+    slotEl.appendChild(body);
+    slotEl.classList.add("ad-live");
+    return true;
+  }
+
+  function renderAdsterraNative(slotEl, index) {
+    const url = ADS_CONFIG.adsterra.nativeScriptUrl;
+    const containerId = ADS_CONFIG.adsterra.nativeContainerId;
+    if (!url || !containerId || index > 0) return false;
+
+    slotEl.innerHTML = "";
+    slotEl.appendChild(makeLabel());
+
+    const body = document.createElement("div");
+    body.className = "ad-body ad-body--native";
+    const target = document.createElement("div");
+    target.id = containerId;
+    body.appendChild(target);
+    slotEl.appendChild(body);
+    slotEl.classList.add("ad-live");
+
+    const s = document.createElement("script");
+    s.async = true;
+    s.setAttribute("data-cfasync", "false");
+    s.src = url;
+    body.appendChild(s);
+    return true;
+  }
+
+  function renderAdsterra(slotEl, index) {
+    if (renderAdsterraNative(slotEl, index)) return true;
+    const isMobile = window.matchMedia("(max-width: 780px)").matches;
+    const primary = isMobile
+      ? ADS_CONFIG.adsterra.bannerMobile
+      : ADS_CONFIG.adsterra.bannerDesktop;
+    const fallback = isMobile
+      ? ADS_CONFIG.adsterra.bannerDesktop
+      : ADS_CONFIG.adsterra.bannerMobile;
+    return (
+      renderAdsterraBannerFrame(slotEl, primary) ||
+      renderAdsterraBannerFrame(slotEl, fallback)
+    );
+  }
+
+  function mountSlot(slotEl, index) {
+    if (slotEl.dataset.adMounted === "1") return;
+    slotEl.dataset.adMounted = "1";
+    if (ADS_CONFIG.provider === "adsense") {
+      renderAdsense(slotEl);
+    } else if (ADS_CONFIG.provider === "adsterra") {
+      renderAdsterra(slotEl, index);
+    }
+  }
+
+  function init() {
+    if (!ADS_CONFIG.provider || ADS_CONFIG.provider === "none") return;
+    const slots = Array.from(document.querySelectorAll(".ad-slot"));
+    if (!slots.length) return;
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            io.unobserve(entry.target);
+            mountSlot(entry.target, slots.indexOf(entry.target));
+          });
+        },
+        { rootMargin: "300px 0px" }
+      );
+      slots.forEach((el) => io.observe(el));
+    } else {
+      slots.forEach((el, idx) => mountSlot(el, idx));
+    }
+
+    const obs = new MutationObserver(syncLabels);
+    obs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
