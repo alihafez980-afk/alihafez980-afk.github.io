@@ -4,7 +4,7 @@ const DOWNLOAD_URLS = {
   azkar: "https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.8.1/azkar-3.8.1.apk",
   iptvplayer: "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.2.0/iptvplayer-1.2.0.apk",
   radio: "https://github.com/alihafez980-afk/ali-apps/releases/download/radio-1.5.0/radio-1.5.0.apk",
-  afyamate: "https://github.com/alihafez980-afk/ali-apps/releases/download/afyamate-1.0.1/afyamate-1.0.1.apk",
+  afyamate: "https://github.com/alihafez980-afk/ali-apps/releases/download/afyamate-1.1.0/afyamate-1.1.0.apk",
   // احتياطي فقط في حال كان الرابط فارغًا في الصفحة؛ المصدر الأساسي هو assets/apps-registry.json
 };
 const CONTACT_EMAIL = "alihafez@muse.ai"; // يظهر في صفحة التواصل والفوتر
