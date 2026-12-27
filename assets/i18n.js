@@ -788,6 +788,8 @@ const EN = {
 "إصدار 1.5.0 متاح للتحميل المباشر.": "Version 1.5.0 is available for direct download.",
 "الحجم 12.4 MB · أندرويد 8.0 أو أحدث · آخر تحديث 27 ديسمبر 2026": "Size 12.4 MB · Android 8.0+ · Updated Dec 27, 2026",
 "— مُعادل صوت مدمج (عادي، وضوح القرآن، عميق، هادئ للنوم)، وضع ثبات البث للشبكات الضعيفة، منع تقطّع البث عند قفل الشاشة (WakeLock)، دعم روابط http:// للمحطات المخصصة، اختيار أيام تكرار المنبه والرفع التدريجي الهادئ للصوت، نسخ احتياطي واستعادة JSON، إحصائيات الاستماع، وإصلاح أيقونة وأزرار الإشعار.": "— Built-in 5-band Audio Equalizer (Flat, Voice & Quran, Bass Boost, Soft Night), weak-network buffer presets, screen-off WakeLock stability, http:// custom stream support, alarm repeat days & gentle fade-in, JSON backup/restore, listening statistics, and notification fixes.",
+"الحجم 14.3 MB · أندرويد 7.0 أو أحدث · آخر تحديث 27 ديسمبر 2026": "Size 14.3 MB · Android 7.0+ · Updated Dec 27, 2026",
+"— إصلاح مفضلة القنوات وحفظ التبديل بين القوائم وPiP ومنع الانهيار مع القنوات المكررة، تحويل تلقائي بين m3u8 وts، معادل صوت مدمج، تحميل ترجمة خارجية (.srt/.vtt)، زر كتم متزامن والعودة للبث الحي، دعم هيدرز وأفلام M3U، إعلان تشويقي للمسلسلات، تذكيرات مباريات دقيقة تعمل بعد إعادة التشغيل، تشفير PIN بـ SHA-256، وإصلاح تسريبات WebView وDLNA والمساعد الذكي.": "— Fixed live channel favorites, multi-playlist switch persistence, PiP audio leak, and duplicate stream crashes; added automatic HLS↔TS fallback, built-in 5-band Equalizer, external .srt/.vtt subtitles, synced mute & Jump-to-Live, M3U headers & VOD support, series trailers, reboot-persistent exact match reminders, SHA-256 PIN hashing, and WebView/DLNA/AI leak fixes.",
 };
 
 const LANG_KEY = "ali-apps-lang";
