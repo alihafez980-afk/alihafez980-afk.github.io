@@ -123,20 +123,26 @@
       }
     }
     const relWrap = document.querySelector("[data-latest-releases]");
-    if (relWrap && latestByApp) {
-      const list = registryApps.filter((a) => latestByApp[a.id]).slice(0, 8);
-      relWrap.innerHTML = list.map((info) => {
-        const rel = latestByApp[info.id];
-        const dt = rel.published_at ? new Date(rel.published_at).toLocaleDateString(loc, { year: "numeric", month: "short", day: "numeric" }) : "";
-        const apk = (rel.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
-        const dlUrl = apk ? apk.browser_download_url : (base + info.page);
-        const ver = rel.tag_name.replace(/^[a-z0-9-]+?-/i, "");
-        return '<article class="card release-card">' +
-          '<div class="review-card-head"><b>' + (lang() === "en" ? info.nameEn : info.nameAr) + '</b><span class="tag">v' + ver + '</span></div>' +
-          '<small>' + (dt ? t("نُشر في ", "Released ") + dt : "") + '</small>' +
-          '<div class="release-actions"><a class="btn btn-teal" href="' + dlUrl + '">' + t("تحميل APK", "Download APK") + '</a>' +
-          '<a class="release-more" href="' + base + info.page + '">' + t("التفاصيل", "Details") + '</a></div></article>';
-      }).join("");
+    if (relWrap && registryApps.length) {
+      const list = registryApps.filter((a) => (latestByApp && latestByApp[a.id]) || a.version).slice(0, 8);
+      if (list.length) {
+        relWrap.innerHTML = list.map((info) => {
+          const rel = latestByApp && latestByApp[info.id];
+          const dt = rel && rel.published_at
+            ? new Date(rel.published_at).toLocaleDateString(loc, { year: "numeric", month: "short", day: "numeric" })
+            : (lang() === "en" ? (info.updatedEn || "") : (info.updatedAr || ""));
+          const apk = rel && (rel.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
+          const dlUrl = apk ? apk.browser_download_url : (info.downloadUrl || (base + info.page));
+          const ver = rel && rel.tag_name
+            ? rel.tag_name.replace(/^[a-z0-9-]+?-/i, "")
+            : (info.version || "");
+          return '<article class="card release-card">' +
+            '<div class="review-card-head"><b>' + (lang() === "en" ? info.nameEn : info.nameAr) + '</b><span class="tag">v' + ver + '</span></div>' +
+            '<small>' + (dt ? t("نُشر في ", "Released ") + dt : "") + '</small>' +
+            '<div class="release-actions"><a class="btn btn-teal" href="' + dlUrl + '">' + t("تحميل APK", "Download APK") + '</a>' +
+            '<a class="release-more" href="' + base + info.page + '">' + t("التفاصيل", "Details") + '</a></div></article>';
+        }).join("");
+      }
     }
   }
 
@@ -735,7 +741,12 @@
   topBtn.type = "button";
   topBtn.className = "to-top";
   topBtn.textContent = "↑";
-  topBtn.setAttribute("aria-label", t("العودة للأعلى", "Back to top"));
+  const syncTopBtnLabel = () => topBtn.setAttribute("aria-label", t("العودة للأعلى", "Back to top"));
+  syncTopBtnLabel();
+  new MutationObserver(syncTopBtnLabel).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
   topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   document.body.appendChild(topBtn);
   window.addEventListener("scroll", () => {

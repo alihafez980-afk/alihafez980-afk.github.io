@@ -176,6 +176,7 @@ function enhanceFormWidgets(form) {
     }
 
     function syncPicker() {
+      picker.setAttribute("aria-label", t("تقييمك بالنجوم", "Your star rating"));
       const cur = Math.min(5, Math.max(1, parseInt(select.value, 10) || 5));
       paintPicker(cur);
     }
