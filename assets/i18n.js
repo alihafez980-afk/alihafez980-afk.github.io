@@ -847,6 +847,18 @@ const EN = {
 "إصدار 1.1.4 موقع رسمياً ومتاح للتحميل المباشر.": "Version 1.1.4 is officially signed and available for direct download.",
 "الحجم 13.9 MB · أندرويد 8.0 أو أحدث · آخر تحديث 28 ديسمبر 2026": "Size 13.9 MB · Android 8.0+ · Updated Dec 28, 2026",
 "— قراءة رقم الإصدار الفعلي تلقائياً داخل شاشة الإعدادات، بجانب تطوير فحص التحديثات السريع من الموقع بدون حدّ طلبات GitHub API والإصلاح الشامل لمراقبة النوم ومزامنته عبر Health Connect (14 يوماً + عرض آخر نوم مسجّل + تسجيل يدوي).": "— Reads the installed app version dynamically in Settings, alongside the fast CDN-first update checker (no GitHub API rate limit) and the comprehensive Health Connect sleep monitoring fix (14-day sync, latest-sleep fallback, and manual logging).",
+"إصدار 1.1.5 متاح للتحميل": "Version 1.1.5 available",
+"إصدار 1.1.5 موقع رسمياً ومتاح للتحميل المباشر.": "Version 1.1.5 is officially signed and available for direct download.",
+"إصدار 3.9.3 متاح للتحميل": "Version 3.9.3 available",
+"إصدار 3.9.3 متاح للتحميل المباشر، وقريبًا على Google Play إن شاء الله.": "Version 3.9.3 is available for direct download, and coming to Google Play soon.",
+"إصدار 1.5.3 متاح للتحميل": "Version 1.5.3 available",
+"إصدار 1.5.3 متاح للتحميل المباشر.": "Version 1.5.3 is available for direct download.",
+"إصدار 1.2.3 متاح للتحميل": "Version 1.2.3 available",
+"إصدار 1.2.3 متاح للتحميل المباشر.": "Version 1.2.3 is available for direct download.",
+"— تحديث أمني شامل: تعطيل النسخ الاحتياطي التلقائي والاتصال غير المشفر، تفعيل FLAG_SECURE وحماية إيقاف قفل البصمة بالتحقق القوي، إخفاء تفاصيل الأدوية عن شاشة القفل، فحص وتقييد روابط التحديث والنسخ الاحتياطي وملفات CSV وقراءات البلوتوث.": "— Comprehensive security update: disabled automatic cloud backup and cleartext traffic, added FLAG_SECURE and strong biometric confirmation before unlocking/disabling app lock, hid medication details on lock-screen notifications, and hardened update URLs, backup imports, CSV export, and BLE readings.",
+"— تحديث أمني شامل: تقييد روابط التحديث ومنع SSRF في صفحات التحديث، فرض HTTPS افتراضياً وتعطيل النسخ التلقائي، عزل مستقبل تحديث الودجت، تحصين استيراد النسخة الاحتياطية والإحداثيات ضد القيم الفاسدة، وإصلاح دورة حياة كاميرا القبلة.": "— Comprehensive security update: allowlisted update URLs and blocked SSRF in update pagination, enforced HTTPS-by-default and disabled cloud backup, isolated the widget refresh receiver, hardened backup import and coordinates against malformed values, and fixed Qibla camera lifecycle handling.",
+"— تحديث أمني شامل: عزل مستقبل المنبه عن الإقلاع لمنع التشغيل الخارجي، حماية ضد SSRF وفحص عناوين IP عند البث وإعادة التوجيه، تقييد روابط التحديث وفرض HTTPS، حد أقصى آمن للتسجيل والمساحة، وتنظيف بيانات البث والنسخ الاحتياطي.": "— Comprehensive security update: split BootReceiver from AlarmReceiver to block external playback triggers, added SSRF URL and DNS IP validation on streams and redirects, allowlisted update URLs with HTTPS pinning, capped recordings and free-space safety margins, and sanitized metadata and backups.",
+"— تحديث أمني شامل: تشفير كلمات مرور Xtream ومفاتيح AI عبر Android Keystore AES-256-GCM، حصر ملفات M3U المحلية داخل مجلد آمن، حماية البث للتلفزيون DLNA وWebView الإعلانات وهيدرز M3U، وترقية الرمز السري إلى PBKDF2 مع قفل ضد التخمين.": "— Comprehensive security update: encrypted Xtream passwords, saved playlists, and AI API keys with Android Keystore AES-256-GCM, confined local M3U reads to a private directory, hardened DLNA casting, trailer WebView, and M3U headers, and upgraded the parental PIN to salted PBKDF2 with brute-force lockout.",
 };
 
 const LANG_KEY = "ali-apps-lang";

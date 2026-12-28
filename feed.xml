@@ -5,35 +5,35 @@
   <link>https://alihafez980-afk.github.io/</link>
   <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Mon, 28 Dec 2026 16:12:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 19:45:00 GMT</lastBuildDate>
   <atom:link href="https://alihafez980-afk.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
-    <title>تطبيق صحتي ودوائي (AfyaMate) v1.1.4</title>
+    <title>تطبيق صحتي ودوائي (AfyaMate) v1.1.5</title>
     <link>https://alihafez980-afk.github.io/apps/afyamate.html</link>
-    <guid>https://alihafez980-afk.github.io/apps/afyamate.html#v1.1.4</guid>
-    <pubDate>Mon, 28 Dec 2026 15:20:00 GMT</pubDate>
-    <description>إصلاح كامل لمراقبة النوم ومزامنته عبر Health Connect: قراءة جلسات النوم حتى 14 يوماً مع دعم الفارق الزمني ودمج الجلسات المتداخلة، عرض آخر نوم مسجّل تلقائياً مع تاريخه، فتح إعدادات Health Connect تلقائياً عند نقص صلاحية النوم، تنبيهات واضحة داخل بطاقة النوم، وإضافة خيار تسجيل ساعات النوم يدوياً.</description>
+    <guid>https://alihafez980-afk.github.io/apps/afyamate.html#v1.1.5</guid>
+    <pubDate>Mon, 28 Dec 2026 19:45:00 GMT</pubDate>
+    <description>تحديث أمني شامل: تعطيل النسخ الاحتياطي التلقائي والاتصال غير المشفر، تفعيل FLAG_SECURE وحماية إيقاف قفل البصمة مع التحقق القوي، إخفاء تفاصيل الأدوية عن شاشة القفل، فحص وتقييد روابط التحديث والنسخ الاحتياطي وملفات CSV وقراءات البلوتوث.</description>
   </item>
   <item>
-    <title>تطبيق أذكاري (Azkari) v3.9.2</title>
+    <title>تطبيق أذكاري (Azkari) v3.9.3</title>
     <link>https://alihafez980-afk.github.io/apps/azkar.html</link>
-    <guid>https://alihafez980-afk.github.io/apps/azkar.html#v3.9.2</guid>
-    <pubDate>Sun, 27 Dec 2026 19:34:00 GMT</pubDate>
-    <description>إصلاح مواقيت الصلاة في التوقيت الصيفي (DST) والمناطق الزمنية ومنع تعليق الأذان بالخلفية، استبعاد عيد الفطر وأيام التشريق من الصيام التطوعي وإظهار يوم عرفة بدقة وتطبيق فرق الهجري، تصحيح أذكار السفر والسوق، سرعة التلاوة (0.75x–1.5x) وتكرار الآية، تسريع المصحف المصوّر وإصلاح القبلة AR، قائمة «أذكاري الخاصة» المتعددة في المسبحة، وفحص التحديثات اليدوي.</description>
+    <guid>https://alihafez980-afk.github.io/apps/azkar.html#v3.9.3</guid>
+    <pubDate>Mon, 28 Dec 2026 19:45:00 GMT</pubDate>
+    <description>تحديث أمني شامل: تقييد روابط التحديث ومنع SSRF في صفحات التحديث، فرض HTTPS افتراضياً وتعطيل النسخ التلقائي، عزل مستقبل تحديث الودجت، تحصين استيراد النسخة الاحتياطية والإحداثيات ضد القيم الفاسدة، وإصلاح دورة حياة كاميرا القبلة.</description>
   </item>
   <item>
-    <title>تطبيق IPTV Player v1.2.2</title>
+    <title>تطبيق IPTV Player v1.2.3</title>
     <link>https://alihafez980-afk.github.io/apps/iptv-player.html</link>
-    <guid>https://alihafez980-afk.github.io/apps/iptv-player.html#v1.2.2</guid>
-    <pubDate>Sun, 27 Dec 2026 10:30:00 GMT</pubDate>
-    <description>إصلاح مفضلة القنوات وحفظ التبديل بين القوائم وPiP، تحويل تلقائي بين m3u8 وts، معادل صوت مدمج، ترجمة خارجية (.srt/.vtt)، زر كتم متزامن والعودة للبث الحي، دعم هيدرز وأفلام M3U، إعلان تشويقي للمسلسلات، تذكيرات مباريات دقيقة، وتشفير PIN بـ SHA-256.</description>
+    <guid>https://alihafez980-afk.github.io/apps/iptv-player.html#v1.2.3</guid>
+    <pubDate>Mon, 28 Dec 2026 19:45:00 GMT</pubDate>
+    <description>تحديث أمني شامل: تشفير كلمات مرور Xtream ومفاتيح AI عبر Android Keystore AES-256-GCM، حصر ملفات M3U المحلية داخل مجلد آمن، حماية البث للتلفزيون DLNA وWebView الإعلانات وهيدرز M3U، وترقية الرمز السري إلى PBKDF2 مع قفل ضد التخمين.</description>
   </item>
   <item>
-    <title>تطبيق راديو (Radio) v1.5.2</title>
+    <title>تطبيق راديو (Radio) v1.5.3</title>
     <link>https://alihafez980-afk.github.io/apps/radio.html</link>
-    <guid>https://alihafez980-afk.github.io/apps/radio.html#v1.5.2</guid>
-    <pubDate>Sun, 27 Dec 2026 06:45:00 GMT</pubDate>
-    <description>مُعادل صوت مدمج بأوضاع جاهزة، وضع ثبات البث للشبكات الضعيفة، منع تقطّع الصوت عند قفل الشاشة، دعم روابط http://، أيام تكرار المنبه والرفع التدريجي للصوت، نسخ احتياطي JSON، وإحصائيات الاستماع.</description>
+    <guid>https://alihafez980-afk.github.io/apps/radio.html#v1.5.3</guid>
+    <pubDate>Mon, 28 Dec 2026 19:45:00 GMT</pubDate>
+    <description>تحديث أمني شامل: عزل مستقبل المنبه عن الإقلاع لمنع التشغيل الخارجي، حماية ضد SSRF وفحص عناوين IP عند البث وإعادة التوجيه، تقييد روابط التحديث وفرض HTTPS، حد أقصى آمن للتسجيل والمساحة، وتنظيف بيانات البث والنسخ الاحتياطي.</description>
   </item>
   <item>
     <title>دليلك لمتابعة الأدوية والساعة الذكية والصيام في «صحتي ودوائي»</title>

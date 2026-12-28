@@ -7,7 +7,7 @@
       "nameEn": "AfyaMate",
       "taglineAr": "مساعدك الصحي اليومي بدون إنترنت: جدولة الأدوية، شرب الماء، مزامنة الساعة الذكية والنوم، ووضع الصيام.",
       "taglineEn": "Your offline daily health companion: flexible medication schedules, water tracking, smartwatch & sleep sync, and fasting mode.",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "size": "13.9 MB",
       "minAndroid": "8.0",
       "updatedAt": "2026-12-28",
@@ -19,7 +19,7 @@
       "categoryLabelAr": "صحة وعافية",
       "categoryLabelEn": "Health & Wellness",
       "icon": "assets/img/afyamate-icon.webp",
-      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/afyamate-1.1.4/afyamate-1.1.4.apk",
+      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/afyamate-1.1.5/afyamate-1.1.5.apk",
       "video": "assets/video/afyamate-promo.mp4",
       "videoPoster": "assets/img/afyamate-home.webp",
       "keywords": "صحتي دوائي صحة أدوية دواء ماء نوم ساعة صيام ضغط سكر PDF afyamate health medication water sleep",
@@ -45,7 +45,7 @@
           "capEn": "Vitals & PDF Report"
         }
       ],
-      "releaseNotesAr": "إظهار رقم الإصدار الفعلي تلقائياً داخل شاشة الإعدادات، مع فحص التحديثات السريع من الموقع بدون حدّ GitHub API وإصلاح مراقبة النوم ومزامنة Health Connect والتسجيل اليدوي."
+      "releaseNotesAr": "تحديث أمني شامل: تعطيل النسخ الاحتياطي التلقائي والاتصال غير المشفر، تفعيل FLAG_SECURE وحماية إيقاف قفل البصمة مع التحقق القوي، إخفاء تفاصيل الأدوية عن شاشة القفل، فحص وتقييد روابط التحديث والنسخ الاحتياطي وملفات CSV وقراءات البلوتوث."
     },
     {
       "id": "azkar",
@@ -54,7 +54,7 @@
       "nameEn": "Azkari",
       "taglineAr": "رفيقك اليومي للصلاة والذكر: مواقيت دقيقة، أذان، أذكار الصباح والمساء، ومصحف كامل بوضع ليلي متكامل.",
       "taglineEn": "Your daily companion for prayer and dhikr: accurate prayer times, adhan, morning/evening azkar, and a full mushaf with dark mode.",
-      "version": "3.9.2",
+      "version": "3.9.3",
       "size": "11.8 MB",
       "minAndroid": "8.0",
       "updatedAt": "2026-12-28",
@@ -66,7 +66,7 @@
       "categoryLabelAr": "إسلامي",
       "categoryLabelEn": "Islamic",
       "icon": "assets/img/azkar-icon.webp",
-      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.9.2/azkar-3.9.2.apk",
+      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.9.3/azkar-3.9.3.apk",
       "video": "assets/video/azkar-promo.mp4",
       "videoPoster": "assets/img/azkar-tasbih.webp",
       "keywords": "صلاة أذان أذكار مصحف قبلة تسبيح prayer adhan qibla azkar mushaf",
@@ -92,7 +92,7 @@
           "capEn": "Tasbih Counter"
         }
       ],
-      "releaseNotesAr": "تحديث فحص التحديثات ليقرأ مباشرة من الموقع بدون حدّ GitHub API مع التمييز الواضح بين أحدث إصدار وانقطاع الإنترنت، بجانب كل مميزات وإصلاحات 3.9.1."
+      "releaseNotesAr": "تحديث أمني شامل: تقييد روابط التحديث ومنع SSRF في صفحات التحديث، فرض HTTPS افتراضياً وتعطيل النسخ التلقائي، عزل مستقبل تحديث الودجت، تحصين استيراد النسخة الاحتياطية والإحداثيات ضد القيم الفاسدة، وإصلاح دورة حياة كاميرا القبلة."
     },
     {
       "id": "radio",
@@ -101,7 +101,7 @@
       "nameEn": "Radio",
       "taglineAr": "36+ محطة مباشرة مع إضافة محطاتك الخاصة: إذاعة القرآن من السعودية والقاهرة، رقية وأذكار، قراء، وأخبار مصرية.",
       "taglineEn": "36+ live stations plus your own custom streams: Saudi & Cairo Qur'an radio, Ruqyah, reciters, and Egyptian news.",
-      "version": "1.5.2",
+      "version": "1.5.3",
       "size": "12.4 MB",
       "minAndroid": "8.0",
       "updatedAt": "2026-12-28",
@@ -114,7 +114,7 @@
       "categoryLabelAr": "إسلامي · وسائط",
       "categoryLabelEn": "Islamic · Media",
       "icon": "assets/img/radio-icon.webp",
-      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/radio-1.5.2/radio-1.5.2.apk",
+      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/radio-1.5.3/radio-1.5.3.apk",
       "video": "assets/video/radio-promo.mp4",
       "videoPoster": "assets/img/radio-home.webp",
       "keywords": "راديو إذاعة قرآن أخبار مصر تسجيل منبه radio quran news stream",
@@ -140,7 +140,7 @@
           "capEn": "Settings & Alarm"
         }
       ],
-      "releaseNotesAr": "تحديث فحص التحديثات ليقرأ مباشرة من الموقع بدون حدّ GitHub API مع التمييز الواضح بين أحدث إصدار وانقطاع الإنترنت، بجانب كل مميزات 1.5.1."
+      "releaseNotesAr": "تحديث أمني شامل: عزل مستقبل المنبه عن الإقلاع لمنع التشغيل الخارجي، حماية ضد SSRF وفحص عناوين IP عند البث وإعادة التوجيه، تقييد روابط التحديث وفرض HTTPS، حد أقصى آمن للتسجيل والمساحة، وتنظيف بيانات البث والنسخ الاحتياطي."
     },
     {
       "id": "iptvplayer",
@@ -149,7 +149,7 @@
       "nameEn": "IPTV Player",
       "taglineAr": "مشغّل قنوات وأفلام ومسلسلات لقوائمك الخاصة: رابط M3U أو ملف محلي أو حساب Xtream بتحميل فائق وبث ثابت.",
       "taglineEn": "Fast player for your own M3U links, local files, and Xtream accounts with EPG and PiP. No built-in channels.",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "size": "14.1 MB",
       "minAndroid": "7.0",
       "updatedAt": "2026-12-28",
@@ -161,7 +161,7 @@
       "categoryLabelAr": "وسائط وبث",
       "categoryLabelEn": "Media & Streaming",
       "icon": "assets/img/iptv-icon.webp",
-      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.2.2/iptvplayer-1.2.2.apk",
+      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.2.3/iptvplayer-1.2.3.apk",
       "video": "assets/video/iptv-promo.mp4",
       "videoPoster": "assets/img/iptv-home.webp",
       "keywords": "قنوات أفلام مسلسلات M3U Xtream IPTV channels movies series",
@@ -187,7 +187,7 @@
           "capEn": "Series"
         }
       ],
-      "releaseNotesAr": "تحديث فحص التحديثات ليقرأ مباشرة من الموقع بدون حدّ GitHub API مع التمييز الواضح بين أحدث إصدار وانقطاع الإنترنت، بجانب كل مميزات 1.2.1."
+      "releaseNotesAr": "تحديث أمني شامل: تشفير كلمات مرور Xtream ومفاتيح AI عبر Android Keystore AES-256-GCM، حصر ملفات M3U المحلية داخل مجلد آمن، حماية البث للتلفزيون DLNA وWebView الإعلانات وهيدرز M3U، وترقية الرمز السري إلى PBKDF2 مع قفل ضد التخمين."
     }
   ]
 }
