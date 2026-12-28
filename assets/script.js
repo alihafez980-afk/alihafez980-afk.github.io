@@ -1,10 +1,10 @@
 // روابط التحميل: استبدل القيم بروابط GitHub Releases أو Google Play بعد النشر.
 // اتركها فارغة لتعطيل الزر مع رسالة «قريبًا».
 const DOWNLOAD_URLS = {
-  azkar: "https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.9.1/azkar-3.9.1.apk",
-  iptvplayer: "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.2.1/iptvplayer-1.2.1.apk",
-  radio: "https://github.com/alihafez980-afk/ali-apps/releases/download/radio-1.5.1/radio-1.5.1.apk",
-  afyamate: "https://github.com/alihafez980-afk/ali-apps/releases/download/afyamate-1.1.2/afyamate-1.1.2.apk",
+  azkar: "https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.9.2/azkar-3.9.2.apk",
+  iptvplayer: "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.2.2/iptvplayer-1.2.2.apk",
+  radio: "https://github.com/alihafez980-afk/ali-apps/releases/download/radio-1.5.2/radio-1.5.2.apk",
+  afyamate: "https://github.com/alihafez980-afk/ali-apps/releases/download/afyamate-1.1.3/afyamate-1.1.3.apk",
   // احتياطي فقط في حال كان الرابط فارغًا في الصفحة؛ المصدر الأساسي هو assets/apps-registry.json
 };
 const CONTACT_EMAIL = "alihafez@muse.ai"; // يظهر في صفحة التواصل والفوتر

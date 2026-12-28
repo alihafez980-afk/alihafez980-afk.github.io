@@ -828,6 +828,21 @@ const EN = {
 "إصدار 1.1.2 موقع رسمياً ومتاح للتحميل المباشر.": "Version 1.1.2 is officially signed and available for direct download.",
 "الحجم 13.8 MB · أندرويد 8.0 أو أحدث · آخر تحديث 28 ديسمبر 2026": "Size 13.8 MB · Android 8.0+ · Updated Dec 28, 2026",
 "— إصلاح شامل لمراقبة النوم ومزامنته عبر Health Connect (قراءة الجلسات حتى 14 يوماً مع دعم الفارق الزمني ودمج الجلسات المتداخلة واحتساب إجمالي النوم التلقائي)، عرض آخر نوم مسجّل تلقائياً مع تاريخه، فتح إعدادات Health Connect تلقائياً عند نقص صلاحية النوم مع إرشادات واضحة، وإضافة خيار تسجيل ساعات النوم يدوياً.": "— Comprehensive smartwatch sleep monitoring & Health Connect fix (14-day paginated sleep reading with timezone offset support, overlapping session merging, and SLEEP_DURATION_TOTAL aggregate fallback), automatic latest-sleep fallback with date label, automatic Health Connect settings recovery when Sleep permission is missing, clear inline guidance, and quick manual sleep logging.",
+"إصدار 1.1.3 متاح للتحميل": "Version 1.1.3 available",
+"إصدار 1.1.3 موقع رسمياً ومتاح للتحميل المباشر.": "Version 1.1.3 is officially signed and available for direct download.",
+"إصدار 3.9.2 متاح للتحميل": "Version 3.9.2 available",
+"إصدار 3.9.2 متاح للتحميل المباشر، وقريبًا على Google Play إن شاء الله.": "Version 3.9.2 is available for direct download, and coming to Google Play soon.",
+"إصدار 1.5.2 متاح للتحميل": "Version 1.5.2 available",
+"إصدار 1.5.2 متاح للتحميل المباشر.": "Version 1.5.2 is available for direct download.",
+"إصدار 1.2.2 متاح للتحميل": "Version 1.2.2 available",
+"إصدار 1.2.2 متاح للتحميل المباشر.": "Version 1.2.2 is available for direct download.",
+"الحجم 11.8 MB · أندرويد 8.0 أو أحدث · آخر تحديث 28 ديسمبر 2026": "Size 11.8 MB · Android 8.0+ · Updated Dec 28, 2026",
+"الحجم 12.4 MB · أندرويد 8.0 أو أحدث · آخر تحديث 28 ديسمبر 2026": "Size 12.4 MB · Android 8.0+ · Updated Dec 28, 2026",
+"الحجم 14.1 MB · أندرويد 7.0 أو أحدث · آخر تحديث 28 ديسمبر 2026": "Size 14.1 MB · Android 7.0+ · Updated Dec 28, 2026",
+"— تطوير فحص التحديثات داخل التطبيق ليقرأ مباشرةً من الموقع بدون حدّ طلبات GitHub API مع التمييز الواضح بين أحدث إصدار وانقطاع الإنترنت، بجانب الإصلاح الشامل لمراقبة النوم ومزامنته عبر Health Connect (14 يوماً + عرض آخر نوم مسجّل + تسجيل يدوي).": "— Upgraded in-app update checker to read directly from the website CDN with zero GitHub API rate-limit issues and clear offline/error feedback, alongside the comprehensive Health Connect sleep monitoring fix (14-day sync, latest-sleep fallback, and manual logging).",
+"— تطوير فحص التحديثات داخل التطبيق ليقرأ مباشرةً من الموقع بدون حدّ طلبات GitHub API مع التمييز الواضح بين أحدث إصدار وانقطاع الإنترنت، بجانب كل مميزات وإصلاحات 3.9.1 (الأيقونة التكيفية، مواقيت الصلاة بالتوقيت الصيفي، الأذان بالخلفية، سرعة التلاوة، والقبلة AR).": "— Upgraded in-app update checker to read directly from the website CDN with zero GitHub API rate-limit issues and clear offline/error feedback, alongside all v3.9.1 features (adaptive icons, DST prayer times, background Adhan reliability, recitation speed, and AR Qibla).",
+"— تطوير فحص التحديثات داخل التطبيق ليقرأ مباشرةً من الموقع بدون حدّ طلبات GitHub API مع التمييز الواضح بين أحدث إصدار وانقطاع الإنترنت، بجانب كل مميزات 1.5.1 (الأيقونة المتجهة التكيفية، المعادل الصوتي، وضع ثبات البث، WakeLock، والنسخ الاحتياطي).": "— Upgraded in-app update checker to read directly from the website CDN with zero GitHub API rate-limit issues and clear offline/error feedback, alongside all v1.5.1 features (adaptive vector icon, 5-band Equalizer, weak-network buffers, WakeLock, and JSON backup).",
+"— تطوير فحص التحديثات داخل التطبيق ليقرأ مباشرةً من الموقع بدون حدّ طلبات GitHub API مع التمييز الواضح بين أحدث إصدار وانقطاع الإنترنت، بجانب كل مميزات 1.2.1 (الأيقونة المتجهة التكيفية، المعادل الصوتي، الترجمة الخارجية، تحويل m3u8/ts التلقائي، وتذكيرات المباريات).": "— Upgraded in-app update checker to read directly from the website CDN with zero GitHub API rate-limit issues and clear offline/error feedback, alongside all v1.2.1 features (adaptive vector icon, 5-band Equalizer, external subtitles, HLS↔TS fallback, and match reminders).",
 };
 
 const LANG_KEY = "ali-apps-lang";
