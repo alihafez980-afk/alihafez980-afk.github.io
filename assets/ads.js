@@ -128,7 +128,7 @@
     frame.setAttribute("scrolling", "no");
     frame.setAttribute("frameborder", "0");
     frame.setAttribute("loading", "lazy");
-    frame.setAttribute("referrerpolicy", "no-referrer");
+    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
     // Strict opaque-origin sandbox (NEVER combine allow-scripts + allow-same-origin on srcdoc)
     // so ad scripts cannot access parent DOM, cookies, localStorage, or Firebase Auth IndexedDB.
     frame.setAttribute(
@@ -147,11 +147,11 @@
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
     }[c]));
     frame.srcdoc =
-      '<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><style>html,body{margin:0;padding:0;overflow:hidden;display:flex;justify-content:center;align-items:center;background:transparent}</style></head><body>' +
+      '<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><style>html,body{margin:0;padding:0;overflow:hidden;display:flex;justify-content:center;align-items:center;background:transparent}</style></head><body>' +
       "<script>atOptions=" +
       opts +
       ";</" +
-      'script><script referrerpolicy="no-referrer" src="' +
+      'script><script referrerpolicy="strict-origin-when-cross-origin" src="' +
       safeUrl +
       '"></' +
       "script></body></html>";
