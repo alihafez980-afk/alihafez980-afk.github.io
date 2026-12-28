@@ -4,4 +4,4 @@ Disallow: /.firebaserc
 Disallow: /firestore.rules
 Disallow: /firebase-blueprint.json
 Disallow: /firebase-applet-config.json
-Sitemap: https://alihafez980-afk.github.io/sitemap.xml
+Sitemap: https://alihafezapps.com/sitemap.xml

@@ -1,7 +1,7 @@
 # موقع تطبيقات علي حافظ
 
 موقع ثابت عربي RTL (HTML/CSS/JS خفيف، من غير مكتبات) جاهز للنشر على GitHub Pages.
-**منشور** على https://alihafez980-afk.github.io/
+**منشور** على https://alihafezapps.com/
 
 ## الصفحات
 - `index.html` — الرئيسية: التطبيقات، المميزات، اللقطات، المقالات

@@ -2,71 +2,71 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <title>تطبيقات ومقالات علي حافظ</title>
-  <link>https://alihafez980-afk.github.io/</link>
+  <link>https://alihafezapps.com/</link>
   <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Mon, 28 Dec 2026 19:45:00 GMT</lastBuildDate>
-  <atom:link href="https://alihafez980-afk.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>Mon, 28 Dec 2026 22:55:00 GMT</lastBuildDate>
+  <atom:link href="https://alihafezapps.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
-    <title>تطبيق صحتي ودوائي (AfyaMate) v1.1.5</title>
-    <link>https://alihafez980-afk.github.io/apps/afyamate.html</link>
-    <guid>https://alihafez980-afk.github.io/apps/afyamate.html#v1.1.5</guid>
-    <pubDate>Mon, 28 Dec 2026 19:45:00 GMT</pubDate>
+    <title>تطبيق صحتي ودوائي (AfyaMate) v1.1.6</title>
+    <link>https://alihafezapps.com/apps/afyamate.html</link>
+    <guid>https://alihafezapps.com/apps/afyamate.html#v1.1.6</guid>
+    <pubDate>Mon, 28 Dec 2026 22:55:00 GMT</pubDate>
     <description>تحديث أمني شامل: تعطيل النسخ الاحتياطي التلقائي والاتصال غير المشفر، تفعيل FLAG_SECURE وحماية إيقاف قفل البصمة مع التحقق القوي، إخفاء تفاصيل الأدوية عن شاشة القفل، فحص وتقييد روابط التحديث والنسخ الاحتياطي وملفات CSV وقراءات البلوتوث.</description>
   </item>
   <item>
-    <title>تطبيق أذكاري (Azkari) v3.9.3</title>
-    <link>https://alihafez980-afk.github.io/apps/azkar.html</link>
-    <guid>https://alihafez980-afk.github.io/apps/azkar.html#v3.9.3</guid>
-    <pubDate>Mon, 28 Dec 2026 19:45:00 GMT</pubDate>
+    <title>تطبيق أذكاري (Azkari) v3.9.4</title>
+    <link>https://alihafezapps.com/apps/azkar.html</link>
+    <guid>https://alihafezapps.com/apps/azkar.html#v3.9.4</guid>
+    <pubDate>Mon, 28 Dec 2026 22:55:00 GMT</pubDate>
     <description>تحديث أمني شامل: تقييد روابط التحديث ومنع SSRF في صفحات التحديث، فرض HTTPS افتراضياً وتعطيل النسخ التلقائي، عزل مستقبل تحديث الودجت، تحصين استيراد النسخة الاحتياطية والإحداثيات ضد القيم الفاسدة، وإصلاح دورة حياة كاميرا القبلة.</description>
   </item>
   <item>
-    <title>تطبيق IPTV Player v1.2.3</title>
-    <link>https://alihafez980-afk.github.io/apps/iptv-player.html</link>
-    <guid>https://alihafez980-afk.github.io/apps/iptv-player.html#v1.2.3</guid>
-    <pubDate>Mon, 28 Dec 2026 19:45:00 GMT</pubDate>
+    <title>تطبيق IPTV Player v1.2.4</title>
+    <link>https://alihafezapps.com/apps/iptv-player.html</link>
+    <guid>https://alihafezapps.com/apps/iptv-player.html#v1.2.4</guid>
+    <pubDate>Mon, 28 Dec 2026 22:55:00 GMT</pubDate>
     <description>تحديث أمني شامل: تشفير كلمات مرور Xtream ومفاتيح AI عبر Android Keystore AES-256-GCM، حصر ملفات M3U المحلية داخل مجلد آمن، حماية البث للتلفزيون DLNA وWebView الإعلانات وهيدرز M3U، وترقية الرمز السري إلى PBKDF2 مع قفل ضد التخمين.</description>
   </item>
   <item>
-    <title>تطبيق راديو (Radio) v1.5.3</title>
-    <link>https://alihafez980-afk.github.io/apps/radio.html</link>
-    <guid>https://alihafez980-afk.github.io/apps/radio.html#v1.5.3</guid>
-    <pubDate>Mon, 28 Dec 2026 19:45:00 GMT</pubDate>
+    <title>تطبيق راديو (Radio) v1.5.4</title>
+    <link>https://alihafezapps.com/apps/radio.html</link>
+    <guid>https://alihafezapps.com/apps/radio.html#v1.5.4</guid>
+    <pubDate>Mon, 28 Dec 2026 22:55:00 GMT</pubDate>
     <description>تحديث أمني شامل: عزل مستقبل المنبه عن الإقلاع لمنع التشغيل الخارجي، حماية ضد SSRF وفحص عناوين IP عند البث وإعادة التوجيه، تقييد روابط التحديث وفرض HTTPS، حد أقصى آمن للتسجيل والمساحة، وتنظيف بيانات البث والنسخ الاحتياطي.</description>
   </item>
   <item>
     <title>دليلك لمتابعة الأدوية والساعة الذكية والصيام في «صحتي ودوائي»</title>
-    <link>https://alihafez980-afk.github.io/articles/afyamate-health-guide.html</link>
-    <guid>https://alihafez980-afk.github.io/articles/afyamate-health-guide.html</guid>
+    <link>https://alihafezapps.com/articles/afyamate-health-guide.html</link>
+    <guid>https://alihafezapps.com/articles/afyamate-health-guide.html</guid>
     <pubDate>Sat, 26 Dec 2026 10:00:00 GMT</pubDate>
     <description>إزاي تنظّم جرعات الأدوية وشرب الماء ومزامنة الساعة الذكية وتقارير الطبيب PDF بدون إنترنت.</description>
   </item>
   <item>
     <title>إزاي تثبّت تطبيق APK بأمان على أندرويد؟</title>
-    <link>https://alihafez980-afk.github.io/articles/install-apk-safely.html</link>
-    <guid>https://alihafez980-afk.github.io/articles/install-apk-safely.html</guid>
+    <link>https://alihafezapps.com/articles/install-apk-safely.html</link>
+    <guid>https://alihafezapps.com/articles/install-apk-safely.html</guid>
     <pubDate>Wed, 23 Dec 2026 10:00:00 GMT</pubDate>
     <description>خطوات بسيطة لتثبيت ملفات APK بأمان والتحقق من المصدر الرسمي والأذونات.</description>
   </item>
   <item>
     <title>أذكار المساء والنوم: روتين هادي يختم يومك</title>
-    <link>https://alihafez980-afk.github.io/articles/evening-azkar-sleep.html</link>
-    <guid>https://alihafez980-afk.github.io/articles/evening-azkar-sleep.html</guid>
+    <link>https://alihafezapps.com/articles/evening-azkar-sleep.html</link>
+    <guid>https://alihafezapps.com/articles/evening-azkar-sleep.html</guid>
     <pubDate>Wed, 23 Dec 2026 09:00:00 GMT</pubDate>
     <description>روتين هادئ لعشر دقائق يوميًا لأذكار المساء والنوم.</description>
   </item>
   <item>
     <title>خطة حفظ قرآن واقعية: قليل ثابت خير من كثير منقطع</title>
-    <link>https://alihafez980-afk.github.io/articles/quran-memorization-plan.html</link>
-    <guid>https://alihafez980-afk.github.io/articles/quran-memorization-plan.html</guid>
+    <link>https://alihafezapps.com/articles/quran-memorization-plan.html</link>
+    <guid>https://alihafezapps.com/articles/quran-memorization-plan.html</guid>
     <pubDate>Wed, 23 Dec 2026 08:00:00 GMT</pubDate>
     <description>خطة عملية لحفظ القرآن بمقدار يومي صغير ثابت ومراجعة مستمرة.</description>
   </item>
   <item>
     <title>فعّل التحقق بخطوتين واحمي حساباتك في دقائق</title>
-    <link>https://alihafez980-afk.github.io/articles/two-factor-authentication.html</link>
-    <guid>https://alihafez980-afk.github.io/articles/two-factor-authentication.html</guid>
+    <link>https://alihafezapps.com/articles/two-factor-authentication.html</link>
+    <guid>https://alihafezapps.com/articles/two-factor-authentication.html</guid>
     <pubDate>Wed, 23 Dec 2026 07:00:00 GMT</pubDate>
     <description>حماية بريدك الإلكتروني وحساباتك المهمة بخطوة التحقق الثنائي وأكواد الاسترجاع.</description>
   </item>
