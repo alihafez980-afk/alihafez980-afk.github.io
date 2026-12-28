@@ -80,25 +80,16 @@ function formatDate(ts) {
   }
 }
 
+const DOC_ID_RE = /^[A-Za-z0-9_-]{1,128}$/;
+
 function handleFirestoreError(auth, error, operationType, path) {
-  const u = auth ? auth.currentUser : null;
   const errInfo = {
-    error: error instanceof Error ? error.message : String(error),
+    code: error && error.code ? String(error.code) : "unknown",
     operationType,
     path,
-    authInfo: {
-      userId: u ? u.uid : null,
-      email: u ? u.email : null,
-      emailVerified: u ? u.emailVerified : null,
-      isAnonymous: u ? u.isAnonymous : null,
-      tenantId: u ? u.tenantId : null,
-      providerInfo:
-        u && Array.isArray(u.providerData)
-          ? u.providerData.map((p) => ({ providerId: p.providerId, email: p.email }))
-          : [],
-    },
+    authenticated: Boolean(auth && auth.currentUser),
   };
-  console.error("Firestore Error: ", JSON.stringify(errInfo));
+  console.error("Firestore Error:", JSON.stringify(errInfo));
   return errInfo;
 }
 
@@ -343,8 +334,9 @@ async function initContactCloud() {
 
     inboxWrap.querySelectorAll("[data-toggle-read]").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        const id = btn.dataset.toggleRead;
-        const nextStatus = btn.dataset.nextStatus;
+        const id = String(btn.dataset.toggleRead || "");
+        const nextStatus = btn.dataset.nextStatus === "read" ? "read" : btn.dataset.nextStatus === "new" ? "new" : "";
+        if (!DOC_ID_RE.test(id) || !nextStatus) return;
         btn.disabled = true;
         try {
           await updateDoc(doc(db, "contact_messages", id), { status: nextStatus });
@@ -358,7 +350,8 @@ async function initContactCloud() {
     inboxWrap.querySelectorAll("[data-del-msg]").forEach((btn) => {
       let timer = null;
       btn.addEventListener("click", async () => {
-        const id = btn.dataset.delMsg;
+        const id = String(btn.dataset.delMsg || "");
+        if (!DOC_ID_RE.test(id)) return;
         if (btn.dataset.confirming !== "1") {
           btn.dataset.confirming = "1";
           btn.classList.add("review-del-btn--confirm");
@@ -409,6 +402,8 @@ async function initContactCloud() {
   });
 
   if (form) {
+    let lastSubmittedAt = 0;
+    const stripCtrl = (s) => String(s || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
     const textarea = form.querySelector('textarea[name="message"]');
     if (textarea && !form.querySelector(".char-counter")) {
       const max = parseInt(textarea.getAttribute("maxlength"), 10) || 1000;
@@ -430,10 +425,20 @@ async function initContactCloud() {
       ev.preventDefault();
       const note = form.querySelector("[data-contact-note]");
       const submitBtn = form.querySelector('button[type="submit"]');
+      const now = Date.now();
+      if (now - lastSubmittedAt < 20000) {
+        if (note) {
+          note.textContent = t(
+            "تم استلام رسالتك للتو؛ انتظر 20 ثانية قبل إرسال رسالة أخرى.",
+            "Your message was just sent; please wait 20 seconds before sending another."
+          );
+        }
+        return;
+      }
       const data = new FormData(form);
       const appVal = String(data.get("app") || "general");
       const catVal = String(data.get("category") || "question");
-      const message = String(data.get("message") || "").trim().slice(0, 1000);
+      const message = stripCtrl(data.get("message")).trim().slice(0, 1000);
 
       if (message.length < 5) {
         if (note) {
@@ -452,8 +457,8 @@ async function initContactCloud() {
           user = await signInGoogle(note);
           if (!user) return;
         }
-        const rawName = String(data.get("name") || "").trim();
-        const senderName = (rawName || user.displayName || t("مستخدم", "User")).slice(0, 60);
+        const rawName = stripCtrl(data.get("name")).trim();
+        const senderName = (rawName || stripCtrl(user.displayName).trim() || t("مستخدم", "User")).slice(0, 60);
 
         if (note) note.textContent = t("جارٍ إرسال رسالتك…", "Sending your message…");
         await addDoc(collection(db, "contact_messages"), {
@@ -465,6 +470,7 @@ async function initContactCloud() {
           status: "new",
           createdAt: serverTimestamp(),
         });
+        lastSubmittedAt = Date.now();
         form.reset();
         if (note) {
           note.textContent = t(

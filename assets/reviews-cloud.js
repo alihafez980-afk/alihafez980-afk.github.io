@@ -104,25 +104,16 @@ async function loadFirebaseConfig() {
   return res.json();
 }
 
+const DOC_ID_RE = /^[A-Za-z0-9_-]{1,128}$/;
+
 function handleFirestoreError(auth, error, operationType, path) {
-  const u = auth ? auth.currentUser : null;
   const errInfo = {
-    error: error instanceof Error ? error.message : String(error),
+    code: error && error.code ? String(error.code) : "unknown",
     operationType,
     path,
-    authInfo: {
-      userId: u ? u.uid : null,
-      email: u ? u.email : null,
-      emailVerified: u ? u.emailVerified : null,
-      isAnonymous: u ? u.isAnonymous : null,
-      tenantId: u ? u.tenantId : null,
-      providerInfo:
-        u && Array.isArray(u.providerData)
-          ? u.providerData.map((p) => ({ providerId: p.providerId, email: p.email }))
-          : [],
-    },
+    authenticated: Boolean(auth && auth.currentUser),
   };
-  console.error("Firestore Error: ", JSON.stringify(errInfo));
+  console.error("Firestore Error:", JSON.stringify(errInfo));
   return errInfo;
 }
 
@@ -329,7 +320,7 @@ async function initCloudReviews() {
             const m = APP_META[id];
             return (
               '<a class="filter-chip" href="' +
-              m.href +
+              esc(m.href) +
               '">★ ' +
               esc(lang() === "en" ? m.en : m.ar) +
               "</a>"
@@ -357,7 +348,7 @@ async function initCloudReviews() {
               "☆".repeat(5 - stars) +
               "</div>" +
               '<a class="tag" href="' +
-              m.href +
+              esc(m.href) +
               '">' +
               esc(lang() === "en" ? m.en : m.ar) +
               "</a>" +
@@ -725,9 +716,12 @@ async function initCloudReviews() {
           rForm.addEventListener("submit", async (ev) => {
             ev.preventDefault();
             const targetApp = rForm.dataset.replyForm;
-            const targetUid = rForm.dataset.replyUid;
-            const replyText = String(new FormData(rForm).get("reply") || "").trim().slice(0, 500);
-            if (!VALID_APPS_SET.has(targetApp) || !targetUid || !replyText) return;
+            const targetUid = String(rForm.dataset.replyUid || "");
+            const replyText = String(new FormData(rForm).get("reply") || "")
+              .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+              .trim()
+              .slice(0, 500);
+            if (!VALID_APPS_SET.has(targetApp) || !DOC_ID_RE.test(targetUid) || !replyText) return;
             const btn = rForm.querySelector('button[type="submit"]');
             if (btn) btn.disabled = true;
             try {
@@ -747,8 +741,8 @@ async function initCloudReviews() {
         list.querySelectorAll("[data-remove-reply]").forEach((btn) => {
           btn.addEventListener("click", async () => {
             const targetApp = btn.dataset.removeReply;
-            const targetUid = btn.dataset.replyUid;
-            if (!VALID_APPS_SET.has(targetApp) || !targetUid) return;
+            const targetUid = String(btn.dataset.replyUid || "");
+            if (!VALID_APPS_SET.has(targetApp) || !DOC_ID_RE.test(targetUid)) return;
             btn.disabled = true;
             try {
               await updateDoc(doc(db, "apps", targetApp, "reviews", targetUid), {
@@ -767,6 +761,7 @@ async function initCloudReviews() {
         list.querySelectorAll("[data-edit-review]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const targetApp = btn.dataset.editReview;
+            if (!VALID_APPS_SET.has(targetApp)) return;
             const form = document.querySelector('[data-review-form="' + targetApp + '"]');
             const myReview = currentUser
               ? (reviewsByApp.get(targetApp) || []).find((r) => r.authorUid === currentUser.uid)
@@ -792,8 +787,8 @@ async function initCloudReviews() {
           let confirmTimer = null;
           btn.addEventListener("click", async () => {
             const targetApp = btn.dataset.deleteReview;
-            const targetUid = btn.dataset.deleteUid;
-            if (!VALID_APPS_SET.has(targetApp) || !targetUid) return;
+            const targetUid = String(btn.dataset.deleteUid || "");
+            if (!VALID_APPS_SET.has(targetApp) || !DOC_ID_RE.test(targetUid)) return;
 
             if (btn.dataset.confirming !== "1") {
               btn.dataset.confirming = "1";
@@ -892,6 +887,8 @@ async function initCloudReviews() {
     activeAppIds.forEach((appId) => renderAppReviews(appId));
   });
 
+  const stripCtrl = (s) => String(s || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
+
   forms.forEach((form) => {
     enhanceFormWidgets(form);
     renderAuthBar(form);
@@ -904,7 +901,7 @@ async function initCloudReviews() {
       const submitBtn = form.querySelector('button[type="submit"]');
       const data = new FormData(form);
       const stars = Math.min(5, Math.max(1, parseInt(data.get("stars"), 10) || 5));
-      const text = String(data.get("text") || "").trim().slice(0, 500);
+      const text = stripCtrl(data.get("text")).trim().slice(0, 500);
       if (!text) {
         if (note) note.textContent = t("اكتب رأيك أولًا قبل النشر.", "Please write your review first.");
         return;
@@ -919,8 +916,8 @@ async function initCloudReviews() {
           if (!user) return;
         }
 
-        const rawName = String(data.get("name") || "").trim();
-        const authorName = (rawName || user.displayName || t("مستخدم", "User"))
+        const rawName = stripCtrl(data.get("name")).trim();
+        const authorName = (rawName || stripCtrl(user.displayName).trim() || t("مستخدم", "User"))
           .trim()
           .slice(0, 60);
 

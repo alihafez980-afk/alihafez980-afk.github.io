@@ -12,41 +12,50 @@
 (function () {
   "use strict";
 
-  const ADS_CONFIG = (window.ALI_ADS_CONFIG = {
+  const ADS_CONFIG = Object.freeze({
     provider: "adsterra", // "none" | "adsterra" | "adsense"
 
-    adsense: {
+    adsense: Object.freeze({
       client: "ca-pub-1027429688309597",
       defaultSlot: "", // e.g. "1234567890"
-      slots: {
+      slots: Object.freeze({
         home: "",
         "apps-dir": "",
         "app-page": "",
         "articles-index": "",
         article: "",
-      },
-    },
+      }),
+    }),
 
-    adsterra: {
+    adsterra: Object.freeze({
       // Option A — Native Banner (best fit for responsive cards & mobile):
       nativeScriptUrl: "https://bauval.org/21/60827cb1bed878539309ff1738769f43",
       nativeContainerId: "container-60827cb1bed878539309ff1738769f43",
 
       // Option B — Display Banner (300x250 Medium Rectangle — fits both desktop & mobile cleanly):
-      bannerDesktop: {
+      bannerDesktop: Object.freeze({
         key: "ba436cfb002ef18302aa029bf70e7c94",
         width: 300,
         height: 250,
         scriptUrl: "https://bauval.org/22/ba436cfb002ef18302aa029bf70e7c94",
-      },
-      bannerMobile: {
+      }),
+      bannerMobile: Object.freeze({
         key: "ba436cfb002ef18302aa029bf70e7c94",
         width: 300,
         height: 250,
         scriptUrl: "https://bauval.org/22/ba436cfb002ef18302aa029bf70e7c94",
-      },
-    },
+      }),
+    }),
   });
+
+  function isSafeHttpsUrl(raw) {
+    try {
+      const u = new URL(String(raw || ""));
+      return u.protocol === "https:";
+    } catch (_) {
+      return false;
+    }
+  }
 
   function isEnglish() {
     return document.documentElement.lang === "en";
@@ -74,7 +83,7 @@
       ADS_CONFIG.adsense.defaultSlot;
     if (!ADS_CONFIG.adsense.client || !slotId) return false;
 
-    slotEl.innerHTML = "";
+    slotEl.textContent = "";
     slotEl.appendChild(makeLabel());
 
     const body = document.createElement("div");
@@ -99,8 +108,8 @@
   }
 
   function renderAdsterraBannerFrame(slotEl, cfg) {
-    if (!cfg || !cfg.key || !cfg.scriptUrl) return false;
-    slotEl.innerHTML = "";
+    if (!cfg || !cfg.key || !isSafeHttpsUrl(cfg.scriptUrl)) return false;
+    slotEl.textContent = "";
     slotEl.appendChild(makeLabel());
 
     const body = document.createElement("div");
@@ -109,33 +118,40 @@
     const frame = document.createElement("iframe");
     frame.className = "ad-frame";
     frame.title = isEnglish() ? "Advertisement" : "إعلان";
-    frame.width = String(cfg.width);
-    frame.height = String(cfg.height);
-    frame.style.width = cfg.width + "px";
+    const w = Math.max(120, Math.min(1000, parseInt(cfg.width, 10) || 300));
+    const h = Math.max(50, Math.min(600, parseInt(cfg.height, 10) || 250));
+    frame.width = String(w);
+    frame.height = String(h);
+    frame.style.width = w + "px";
     frame.style.maxWidth = "100%";
-    frame.style.height = cfg.height + "px";
+    frame.style.height = h + "px";
     frame.setAttribute("scrolling", "no");
     frame.setAttribute("frameborder", "0");
     frame.setAttribute("loading", "lazy");
+    frame.setAttribute("referrerpolicy", "no-referrer");
+    // Strict opaque-origin sandbox (NEVER combine allow-scripts + allow-same-origin on srcdoc)
+    // so ad scripts cannot access parent DOM, cookies, localStorage, or Firebase Auth IndexedDB.
     frame.setAttribute(
       "sandbox",
-      "allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-top-navigation-by-user-activation"
+      "allow-scripts allow-popups allow-popups-to-escape-sandbox"
     );
 
     const opts = JSON.stringify({
-      key: cfg.key,
+      key: String(cfg.key),
       format: "iframe",
-      height: cfg.height,
-      width: cfg.width,
+      height: h,
+      width: w,
       params: {},
-    });
-    const safeUrl = cfg.scriptUrl.replace(/"/g, "&quot;");
+    }).replace(/</g, "\\u003c");
+    const safeUrl = String(cfg.scriptUrl).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[c]));
     frame.srcdoc =
-      '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;overflow:hidden;display:flex;justify-content:center;align-items:center;background:transparent}</style></head><body>' +
+      '<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><style>html,body{margin:0;padding:0;overflow:hidden;display:flex;justify-content:center;align-items:center;background:transparent}</style></head><body>' +
       "<script>atOptions=" +
       opts +
       ";</" +
-      'script><script src="' +
+      'script><script referrerpolicy="no-referrer" src="' +
       safeUrl +
       '"></' +
       "script></body></html>";
@@ -151,10 +167,10 @@
   function renderAdsterraNative(slotEl) {
     const url = ADS_CONFIG.adsterra.nativeScriptUrl;
     const containerId = ADS_CONFIG.adsterra.nativeContainerId;
-    if (!url || !containerId || nativeMounted) return false;
+    if (!isSafeHttpsUrl(url) || !containerId || nativeMounted) return false;
     nativeMounted = true;
 
-    slotEl.innerHTML = "";
+    slotEl.textContent = "";
     slotEl.appendChild(makeLabel());
 
     const body = document.createElement("div");
@@ -167,6 +183,7 @@
 
     const s = document.createElement("script");
     s.async = true;
+    s.referrerPolicy = "no-referrer";
     s.setAttribute("fetchpriority", "high");
     s.setAttribute("data-cfasync", "false");
     s.src = url;

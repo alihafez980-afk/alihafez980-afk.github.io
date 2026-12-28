@@ -11,8 +11,8 @@ const CONTACT_EMAIL = "alihafez@muse.ai"; // يظهر في صفحة التواص
 
 document.querySelectorAll("[data-download]").forEach((el) => {
   const existing = (el.getAttribute("href") || "").trim();
-  const url = /^https?:\/\//.test(existing) ? existing : (DOWNLOAD_URLS[el.dataset.download] || "");
-  if (url && /^https?:\/\//.test(url)) {
+  const url = /^https:\/\//i.test(existing) ? existing : (DOWNLOAD_URLS[el.dataset.download] || "");
+  if (url && /^https:\/\//i.test(url)) {
     el.href = url;
     el.removeAttribute("aria-disabled");
   } else {
@@ -24,8 +24,25 @@ document.querySelectorAll("[data-download]").forEach((el) => {
 
 document.querySelectorAll("[data-contact-email]").forEach((mail) => {
   if (CONTACT_EMAIL) {
-    mail.innerHTML = '<a href="mailto:' + CONTACT_EMAIL + '" dir="ltr">' + CONTACT_EMAIL + "</a>";
+    mail.textContent = "";
+    const a = document.createElement("a");
+    a.href = "mailto:" + CONTACT_EMAIL;
+    a.dir = "ltr";
+    a.textContent = CONTACT_EMAIL;
+    mail.appendChild(a);
   }
+});
+
+document.querySelectorAll("[data-copy-url]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const url = (btn.dataset.copyUrl || "").trim();
+    if (!/^https:\/\//i.test(url)) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        btn.textContent = document.documentElement.lang === "en" ? "Link copied ✓" : "اتنسخ الرابط ✓";
+      }).catch(() => {});
+    }
+  });
 });
 
 const menuBtn = document.querySelector(".menu-btn");

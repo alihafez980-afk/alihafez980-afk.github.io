@@ -10,6 +10,22 @@
   const base = script ? script.getAttribute("src").split("?")[0].replace("assets/features.js", "") : "";
   const lang = () => (document.documentElement.lang === "en" ? "en" : "ar");
   const t = (ar, en) => (lang() === "en" ? en : ar);
+  const SLUG_RE = /^[a-z][a-z0-9-]{1,29}$/;
+  const esc = (s) =>
+    String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[c]));
+  const safeHref = (raw, allowRelative) => {
+    const s = String(raw || "").trim();
+    if (!s) return "";
+    if (/^https:\/\//i.test(s)) return s;
+    if (allowRelative && !/^[a-z][a-z0-9+.-]*:/i.test(s) && !s.startsWith("//")) return s;
+    return "";
+  };
 
   /* ---------- dark mode (saved) ---------- */
   const THEME_KEY = "ali-apps-theme";
@@ -62,12 +78,12 @@
   function renderSearch(q) {
     if (!searchResults) return;
     q = (q || "").trim().toLowerCase();
-    if (q.length < 2) { searchResults.innerHTML = ""; searchResults.hidden = true; return; }
+    if (q.length < 2) { searchResults.textContent = ""; searchResults.hidden = true; return; }
     const hits = INDEX.filter((e) => (e[0] + " " + e[1] + " " + e[3]).toLowerCase().includes(q)).slice(0, 8);
     searchResults.hidden = false;
     searchResults.innerHTML = hits.length
-      ? hits.map((e) => '<a href="' + base + e[2] + '">' + (lang() === "en" ? e[1] : e[0]) + "</a>").join("")
-      : '<span class="search-none">' + t("مفيش نتائج مطابقة", "No matching results") + "</span>";
+      ? hits.map((e) => '<a href="' + esc(safeHref(base + e[2], true)) + '">' + esc(lang() === "en" ? e[1] : e[0]) + "</a>").join("")
+      : '<span class="search-none">' + esc(t("مفيش نتائج مطابقة", "No matching results")) + "</span>";
   }
 
   /* ---------- dynamic apps registry + GitHub Releases stats & latest releases ---------- */
@@ -116,8 +132,8 @@
       if (heroDl) {
         const total = Object.values(stats).reduce((a, b) => a + (b || 0), 0);
         if (total > 0) {
-          heroDl.innerHTML = "<b>" + total.toLocaleString(loc) + "+</b><span>" +
-            t("عملية تحميل مباشرة من GitHub", "Direct downloads from GitHub") + "</span>";
+          heroDl.innerHTML = "<b>" + esc(total.toLocaleString(loc)) + "+</b><span>" +
+            esc(t("عملية تحميل مباشرة من GitHub", "Direct downloads from GitHub")) + "</span>";
           heroDl.hidden = false;
         }
       }
@@ -132,15 +148,17 @@
             ? new Date(rel.published_at).toLocaleDateString(loc, { year: "numeric", month: "short", day: "numeric" })
             : (lang() === "en" ? (info.updatedEn || "") : (info.updatedAr || ""));
           const apk = rel && (rel.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
-          const dlUrl = apk ? apk.browser_download_url : (info.downloadUrl || (base + info.page));
+          const rawDl = apk ? apk.browser_download_url : (info.downloadUrl || (base + info.page));
+          const dlUrl = safeHref(rawDl, !apk) || safeHref(base + info.page, true);
+          const pageHref = safeHref(base + info.page, true);
           const ver = rel && rel.tag_name
-            ? rel.tag_name.replace(/^[a-z0-9-]+?-/i, "")
-            : (info.version || "");
+            ? String(rel.tag_name).replace(/^[a-z0-9-]+?-/i, "")
+            : String(info.version || "");
           return '<article class="card release-card">' +
-            '<div class="review-card-head"><b>' + (lang() === "en" ? info.nameEn : info.nameAr) + '</b><span class="tag">v' + ver + '</span></div>' +
-            '<small>' + (dt ? t("نُشر في ", "Released ") + dt : "") + '</small>' +
-            '<div class="release-actions"><a class="btn btn-teal" href="' + dlUrl + '">' + t("تحميل APK", "Download APK") + '</a>' +
-            '<a class="release-more" href="' + base + info.page + '">' + t("التفاصيل", "Details") + '</a></div></article>';
+            '<div class="review-card-head"><b>' + esc(lang() === "en" ? info.nameEn : info.nameAr) + '</b><span class="tag">v' + esc(ver) + '</span></div>' +
+            '<small>' + (dt ? esc(t("نُشر في ", "Released ") + dt) : "") + '</small>' +
+            '<div class="release-actions"><a class="btn btn-teal" href="' + esc(dlUrl) + '">' + esc(t("تحميل APK", "Download APK")) + '</a>' +
+            '<a class="release-more" href="' + esc(pageHref) + '">' + esc(t("التفاصيل", "Details")) + '</a></div></article>';
         }).join("");
       }
     }
@@ -150,14 +168,16 @@
     .then((r) => (r.ok ? r.json() : null))
     .then((data) => {
       if (data && Array.isArray(data.apps) && data.apps.length) {
-        registryApps = data.apps;
+        registryApps = data.apps.filter((a) => a && SLUG_RE.test(a.id));
         registryApps.forEach((a) => {
-          if (!INDEX.some((e) => e[2] === a.page)) {
-            INDEX.unshift([a.nameAr, a.nameEn, a.page, a.keywords || ""]);
+          const safePage = safeHref(a.page, true);
+          if (safePage && !INDEX.some((e) => e[2] === safePage)) {
+            INDEX.unshift([String(a.nameAr || a.id), String(a.nameEn || a.id), safePage, String(a.keywords || "")]);
           }
-          if (a.downloadUrl) {
+          const safeDl = safeHref(a.downloadUrl, false);
+          if (safeDl) {
             document.querySelectorAll('[data-download="' + a.id + '"]').forEach((el) => {
-              el.href = a.downloadUrl;
+              el.href = safeDl;
             });
           }
         });
@@ -172,7 +192,7 @@
     fetch("https://api.github.com/repos/alihafez980-afk/ali-apps/releases?per_page=100")
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((rels) => {
-        rawReleases = rels;
+        rawReleases = Array.isArray(rels) ? rels : [];
         recomputeReleaseStats();
       })
       .catch(() => {}); // offline / rate-limited: stats line simply stays hidden
@@ -184,7 +204,8 @@
   document.querySelectorAll("[data-newsletter]").forEach((form) => {
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
-      const email = String(new FormData(form).get("email") || "").trim();
+      const email = String(new FormData(form).get("email") || "").replace(/[\r\n]/g, "").trim().slice(0, 120);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
       const subject = t("اشتراك في نشرة إصدارات تطبيقات علي حافظ", "Subscribe to Ali Hafez apps release updates");
       const body = t("عايز أعرف أول ما ينزل إصدار جديد. بريدي: ", "Please let me know when a new release is out. My email: ") + email;
       window.location.href = "mailto:alihafez@muse.ai?subject=" +
@@ -439,19 +460,22 @@
       const meta = isEn
         ? ("Size " + a.size + " · Android " + a.minAndroid + "+ · Updated " + a.updatedEn)
         : ("الحجم " + a.size + " · أندرويد " + a.minAndroid + " أو أحدث · آخر تحديث " + a.updatedAr);
-      return '<article class="card" data-orig-idx="' + idx + '" data-app-id="' + a.id + '" data-category="' + (a.categories || []).join(" ") + '">' +
+      const iconHref = safeHref(base + a.icon, true);
+      const pageHref = safeHref(base + a.page, true);
+      const dlHref = safeHref(a.downloadUrl, false) || pageHref;
+      return '<article class="card" data-orig-idx="' + idx + '" data-app-id="' + esc(a.id) + '" data-category="' + esc((a.categories || []).join(" ")) + '">' +
         '<div class="app-head">' +
-        '<img class="app-icon" src="' + base + a.icon + '" alt="' + name + '">' +
-        '<div><h3>' + name + '</h3><div class="app-badges">' +
-        '<span class="tag">' + verLbl + '</span>' +
-        '<span class="tag cat">' + catLbl + '</span>' +
-        '<a class="rating-badge" data-rating-badge="' + a.id + '" href="' + base + a.page + '#reviews" hidden></a>' +
+        '<img class="app-icon" src="' + esc(iconHref) + '" alt="' + esc(name) + '">' +
+        '<div><h3>' + esc(name) + '</h3><div class="app-badges">' +
+        '<span class="tag">' + esc(verLbl) + '</span>' +
+        '<span class="tag cat">' + esc(catLbl) + '</span>' +
+        '<a class="rating-badge" data-rating-badge="' + esc(a.id) + '" href="' + esc(pageHref) + '#reviews" hidden></a>' +
         '</div></div></div>' +
-        '<p>' + tag + '</p>' +
-        '<div class="app-actions"><a class="btn btn-teal" href="' + a.downloadUrl + '">' + t("حمّل التطبيق", "Download app") + '</a>' +
-        '<a class="btn btn-outline-teal" href="' + base + a.page + '">' + t("تفاصيل التطبيق", "App details") + '</a></div>' +
-        '<p class="stat-line" data-stats="' + a.id + '" hidden></p>' +
-        '<p class="dl-meta">' + meta + '</p></article>';
+        '<p>' + esc(tag) + '</p>' +
+        '<div class="app-actions"><a class="btn btn-teal" href="' + esc(dlHref) + '">' + esc(t("حمّل التطبيق", "Download app")) + '</a>' +
+        '<a class="btn btn-outline-teal" href="' + esc(pageHref) + '">' + esc(t("تفاصيل التطبيق", "App details")) + '</a></div>' +
+        '<p class="stat-line" data-stats="' + esc(a.id) + '" hidden></p>' +
+        '<p class="dl-meta">' + esc(meta) + '</p></article>';
     }).join("");
     renderStats();
     applyAppsFilterAndSort();
@@ -473,25 +497,32 @@
     const tabsHtml = registryApps.map((a) => {
       const aName = isEn ? a.nameEn : a.nameAr;
       const active = a.id === appObj.id;
-      return '<button type="button" class="showcase-tab' + (active ? " active" : "") + '" role="tab" aria-selected="' + active + '" data-showcase-tab="' + a.id + '">' +
-        '<img src="' + base + a.icon + '" alt="">' + aName + '</button>';
+      const aIcon = safeHref(base + a.icon, true);
+      return '<button type="button" class="showcase-tab' + (active ? " active" : "") + '" role="tab" aria-selected="' + active + '" data-showcase-tab="' + esc(a.id) + '">' +
+        '<img src="' + esc(aIcon) + '" alt="">' + esc(aName) + '</button>';
     }).join("");
-    const shotsHtml = (appObj.shots || []).map((s) =>
-      '<figure><img src="' + base + s.src + '" alt="' + (isEn ? s.capEn : s.capAr) + '" loading="lazy"><figcaption>' + (isEn ? s.capEn : s.capAr) + '</figcaption></figure>'
-    ).join("");
-    const videoHtml = appObj.video
-      ? '<div class="showcase-video-row"><figure><video controls preload="metadata" poster="' + base + (appObj.videoPoster || "") + '" src="' + base + appObj.video + '"></video><figcaption>' +
-        (isEn ? (name + " promo video") : ("فيديو " + name + " الترويجي")) + '</figcaption></figure></div>'
+    const shotsHtml = (appObj.shots || []).map((s) => {
+      const sSrc = safeHref(base + s.src, true);
+      const cap = isEn ? s.capEn : s.capAr;
+      return '<figure><img src="' + esc(sSrc) + '" alt="' + esc(cap) + '" loading="lazy"><figcaption>' + esc(cap) + '</figcaption></figure>';
+    }).join("");
+    const videoSrc = appObj.video ? safeHref(base + appObj.video, true) : "";
+    const posterSrc = appObj.videoPoster ? safeHref(base + appObj.videoPoster, true) : "";
+    const videoHtml = videoSrc
+      ? '<div class="showcase-video-row"><figure><video controls preload="metadata" poster="' + esc(posterSrc) + '" src="' + esc(videoSrc) + '"></video><figcaption>' +
+        esc(isEn ? (name + " promo video") : ("فيديو " + name + " الترويجي")) + '</figcaption></figure></div>'
       : "";
+    const pageHref = safeHref(base + appObj.page, true);
+    const dlHref = safeHref(appObj.downloadUrl, false) || pageHref;
     showcaseRoot.innerHTML =
       '<div class="showcase-tabs" role="tablist">' + tabsHtml + '</div>' +
       '<div class="showcase-panel">' +
-      '<p class="sub" style="margin-bottom:1.2rem">' + tag + '</p>' +
+      '<p class="sub" style="margin-bottom:1.2rem">' + esc(tag) + '</p>' +
       '<div class="shots shots-4">' + shotsHtml + '</div>' +
       videoHtml +
       '<div class="app-actions app-actions--center" style="margin-top:1.4rem">' +
-      '<a class="btn btn-teal" href="' + appObj.downloadUrl + '">' + t("حمّل التطبيق", "Download app") + '</a>' +
-      '<a class="btn btn-outline-teal" href="' + base + appObj.page + '">' + t("تفاصيل التطبيق", "App details") + '</a>' +
+      '<a class="btn btn-teal" href="' + esc(dlHref) + '">' + esc(t("حمّل التطبيق", "Download app")) + '</a>' +
+      '<a class="btn btn-outline-teal" href="' + esc(pageHref) + '">' + esc(t("تفاصيل التطبيق", "App details")) + '</a>' +
       '</div></div>';
 
     showcaseRoot.querySelectorAll("[data-showcase-tab]").forEach((btn) => {
@@ -630,28 +661,32 @@
       const iconEl = appHero.querySelector(".app-icon");
       const titleEl = appHero.querySelector("h1");
       const tagEl = appHero.querySelector(".tag");
-      const bar = document.createElement("div");
-      bar.className = "sticky-dl";
-      bar.innerHTML =
-        (iconEl ? '<img src="' + iconEl.getAttribute("src") + '" alt="">' : "") +
-        '<div class="sticky-dl-meta"><b></b><small></small></div>' +
-        '<a class="btn btn-teal" href="' + heroDl.href + '"></a>';
-      document.body.appendChild(bar);
-      const syncBar = () => {
-        bar.querySelector("b").textContent = titleEl ? titleEl.textContent.trim() : "";
-        bar.querySelector("small").textContent = tagEl ? tagEl.textContent.trim() : "";
-        bar.querySelector("a").textContent = t("حمّل التطبيق", "Download APK");
-      };
-      syncBar();
-      if (langBtn) langBtn.addEventListener("click", () => setTimeout(syncBar, 0));
-      const updateBar = () => {
-        const rect = appHero.getBoundingClientRect();
-        const show = rect.bottom < 0;
-        bar.classList.toggle("show", show);
-        document.body.classList.toggle("has-sticky-dl", show);
-      };
-      window.addEventListener("scroll", updateBar, { passive: true });
-      updateBar();
+      const safeIcon = iconEl ? safeHref(iconEl.getAttribute("src"), true) : "";
+      const safeDlHref = safeHref(heroDl.href, false);
+      if (safeDlHref) {
+        const bar = document.createElement("div");
+        bar.className = "sticky-dl";
+        bar.innerHTML =
+          (safeIcon ? '<img src="' + esc(safeIcon) + '" alt="">' : "") +
+          '<div class="sticky-dl-meta"><b></b><small></small></div>' +
+          '<a class="btn btn-teal" href="' + esc(safeDlHref) + '"></a>';
+        document.body.appendChild(bar);
+        const syncBar = () => {
+          bar.querySelector("b").textContent = titleEl ? titleEl.textContent.trim() : "";
+          bar.querySelector("small").textContent = tagEl ? tagEl.textContent.trim() : "";
+          bar.querySelector("a").textContent = t("حمّل التطبيق", "Download APK");
+        };
+        syncBar();
+        if (langBtn) langBtn.addEventListener("click", () => setTimeout(syncBar, 0));
+        const updateBar = () => {
+          const rect = appHero.getBoundingClientRect();
+          const show = rect.bottom < 0;
+          bar.classList.toggle("show", show);
+          document.body.classList.toggle("has-sticky-dl", show);
+        };
+        window.addEventListener("scroll", updateBar, { passive: true });
+        updateBar();
+      }
     }
   }
 
@@ -720,12 +755,12 @@
         ? "⏱ " + mins + " min read"
         : "⏱ وقت القراءة: " + (mins === 1 ? "دقيقة واحدة" : mins === 2 ? "دقيقتان" : mins + " دقائق");
       relatedWrap.innerHTML =
-        "<h3>" + t("مقالات أخرى قد تهمّك", "More articles you may like") + "</h3>" +
+        "<h3>" + esc(t("مقالات أخرى قد تهمّك", "More articles you may like")) + "</h3>" +
         '<div class="related-grid">' +
         picked.map((e) =>
-          '<a class="card related-card" href="' + base + e[2] + '">' +
-          "<b>" + (lang() === "en" ? e[1] : e[0]) + "</b>" +
-          "<span>" + t("اقرأ المقال ←", "Read article →") + "</span></a>"
+          '<a class="card related-card" href="' + esc(safeHref(base + e[2], true)) + '">' +
+          "<b>" + esc(lang() === "en" ? e[1] : e[0]) + "</b>" +
+          "<span>" + esc(t("اقرأ المقال ←", "Read article →")) + "</span></a>"
         ).join("") +
         "</div>";
     };
