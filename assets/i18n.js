@@ -823,6 +823,11 @@ const EN = {
 "الحجم": "Size",
 "أقل أندرويد": "Min Android",
 "آخر تحديث": "Updated",
+"28 ديسمبر 2026": "Dec 28, 2026",
+"إصدار 1.1.2 متاح للتحميل": "Version 1.1.2 available",
+"إصدار 1.1.2 موقع رسمياً ومتاح للتحميل المباشر.": "Version 1.1.2 is officially signed and available for direct download.",
+"الحجم 13.8 MB · أندرويد 8.0 أو أحدث · آخر تحديث 28 ديسمبر 2026": "Size 13.8 MB · Android 8.0+ · Updated Dec 28, 2026",
+"— إصلاح شامل لمراقبة النوم ومزامنته عبر Health Connect (قراءة الجلسات حتى 14 يوماً مع دعم الفارق الزمني ودمج الجلسات المتداخلة واحتساب إجمالي النوم التلقائي)، عرض آخر نوم مسجّل تلقائياً مع تاريخه، فتح إعدادات Health Connect تلقائياً عند نقص صلاحية النوم مع إرشادات واضحة، وإضافة خيار تسجيل ساعات النوم يدوياً.": "— Comprehensive smartwatch sleep monitoring & Health Connect fix (14-day paginated sleep reading with timezone offset support, overlapping session merging, and SLEEP_DURATION_TOTAL aggregate fallback), automatic latest-sleep fallback with date label, automatic Health Connect settings recovery when Sleep permission is missing, clear inline guidance, and quick manual sleep logging.",
 };
 
 const LANG_KEY = "ali-apps-lang";

@@ -5,21 +5,21 @@
   <link>https://alihafez980-afk.github.io/</link>
   <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Sun, 27 Dec 2026 19:34:00 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 15:20:00 GMT</lastBuildDate>
   <atom:link href="https://alihafez980-afk.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>تطبيق صحتي ودوائي (AfyaMate) v1.1.2</title>
+    <link>https://alihafez980-afk.github.io/apps/afyamate.html</link>
+    <guid>https://alihafez980-afk.github.io/apps/afyamate.html#v1.1.2</guid>
+    <pubDate>Mon, 28 Dec 2026 15:20:00 GMT</pubDate>
+    <description>إصلاح كامل لمراقبة النوم ومزامنته عبر Health Connect: قراءة جلسات النوم حتى 14 يوماً مع دعم الفارق الزمني ودمج الجلسات المتداخلة، عرض آخر نوم مسجّل تلقائياً مع تاريخه، فتح إعدادات Health Connect تلقائياً عند نقص صلاحية النوم، تنبيهات واضحة داخل بطاقة النوم، وإضافة خيار تسجيل ساعات النوم يدوياً.</description>
+  </item>
   <item>
     <title>تطبيق أذكاري (Azkari) v3.9.1</title>
     <link>https://alihafez980-afk.github.io/apps/azkar.html</link>
     <guid>https://alihafez980-afk.github.io/apps/azkar.html#v3.9.1</guid>
     <pubDate>Sun, 27 Dec 2026 19:34:00 GMT</pubDate>
     <description>إصلاح مواقيت الصلاة في التوقيت الصيفي (DST) والمناطق الزمنية ومنع تعليق الأذان بالخلفية، استبعاد عيد الفطر وأيام التشريق من الصيام التطوعي وإظهار يوم عرفة بدقة وتطبيق فرق الهجري، تصحيح أذكار السفر والسوق، سرعة التلاوة (0.75x–1.5x) وتكرار الآية، تسريع المصحف المصوّر وإصلاح القبلة AR، قائمة «أذكاري الخاصة» المتعددة في المسبحة، وفحص التحديثات اليدوي.</description>
-  </item>
-  <item>
-    <title>تطبيق صحتي ودوائي (AfyaMate) v1.1.1</title>
-    <link>https://alihafez980-afk.github.io/apps/afyamate.html</link>
-    <guid>https://alihafez980-afk.github.io/apps/afyamate.html#v1.1.1</guid>
-    <pubDate>Sun, 27 Dec 2026 13:45:00 GMT</pubDate>
-    <description>إصلاح حفظ القياسات المتعددة وحماية صور العائلة وتنظيف التنبيهات، نسخ احتياطي شامل v7 يحفظ كل الإعدادات، تذكيرات أدوية وغفوة ومنبّه دقيق محدثة، مزامنة الساعة بالخلفية وتحديد صاحب الساعة، قفل بصمة فوري، دعم الأرقام العربية وتصحيح الهجري (±٢ يوم)، وتطوير تقرير الطبيب PDF والوضع الليلي.</description>
   </item>
   <item>
     <title>تطبيق IPTV Player v1.2.1</title>
