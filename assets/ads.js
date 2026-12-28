@@ -29,21 +29,21 @@
 
     adsterra: Object.freeze({
       // Option A — Native Banner (best fit for responsive cards & mobile):
-      nativeScriptUrl: "https://bauval.org/21/60827cb1bed878539309ff1738769f43",
-      nativeContainerId: "container-60827cb1bed878539309ff1738769f43",
+      nativeScriptUrl: "https://bauval.org/21/69e64017d83603506e49ec33d248a4f1",
+      nativeContainerId: "container-69e64017d83603506e49ec33d248a4f1",
 
       // Option B — Display Banner (300x250 Medium Rectangle — fits both desktop & mobile cleanly):
       bannerDesktop: Object.freeze({
-        key: "ba436cfb002ef18302aa029bf70e7c94",
+        key: "81a3459b3ca075c4e564735068966ca3",
         width: 300,
         height: 250,
-        scriptUrl: "https://bauval.org/22/ba436cfb002ef18302aa029bf70e7c94",
+        scriptUrl: "https://bauval.org/22/81a3459b3ca075c4e564735068966ca3",
       }),
       bannerMobile: Object.freeze({
-        key: "ba436cfb002ef18302aa029bf70e7c94",
+        key: "81a3459b3ca075c4e564735068966ca3",
         width: 300,
         height: 250,
-        scriptUrl: "https://bauval.org/22/ba436cfb002ef18302aa029bf70e7c94",
+        scriptUrl: "https://bauval.org/22/81a3459b3ca075c4e564735068966ca3",
       }),
     }),
   });
