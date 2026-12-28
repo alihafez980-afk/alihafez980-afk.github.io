@@ -813,6 +813,16 @@ const EN = {
 "— تحويل أيقونة التطبيق إلى أيقونة متجهة تكيفية (Adaptive Vector Icon) داخل مساحة الأمان لمنع قصّ الإطار على هواتف سامسونج وغيرها مع دعم أيقونات أندرويد 13+ الملوّنة، بجانب كل إصلاحات ومميزات 1.2.0 (المعادل الصوتي، الترجمة الخارجية، تحويل m3u8/ts التلقائي، تذكيرات المباريات، وتشفير PIN).": "— Upgraded launcher icon to a crisp Adaptive Vector Icon inside the Android safe zone so the frame never clips on Samsung or other phones, plus Android 13+ themed monochrome support and all v1.2.0 features (5-band Equalizer, external subtitles, HLS↔TS fallback, match reminders, and SHA-256 PIN).",
 "— إعادة بناء أيقونة الراديو كأيقونة متجهة تكيفية (Adaptive Vector Icon) متوازنة بدون أي تلامس أو قصّ للأطراف أو الهوائي على أي هاتف مع دعم أيقونات أندرويد 13+ الملوّنة، بجانب كل مميزات 1.5.0 (المعادل الصوتي، وضع ثبات البث، WakeLock، روابط http://، تكرار المنبه، والنسخ الاحتياطي).": "— Rebuilt the Radio launcher icon as a razor-sharp Adaptive Vector Icon cleanly centered inside the safe zone with zero edge clipping on any phone, plus Android 13+ themed monochrome support and all v1.5.0 features (5-band Equalizer, weak-network buffers, WakeLock, http:// streams, alarm repeat days, and JSON backup).",
 "— تحسين توازن الأيقونة التكيفية (Adaptive Icon) وإضافة دعم أيقونات أندرويد 13+ الملوّنة وأيقونات الإصدارات الأقدم، بجانب كل مميزات وإصلاحات 1.1.0 (النسخ الاحتياطي الشامل v7، مزامنة الساعة بالخلفية وتحديد صاحبها، قفل البصمة الفوري، الأرقام العربية، تصحيح الهجري، وتقرير الطبيب PDF).": "— Polished the Adaptive Icon proportions with Android 13+ themed monochrome support and legacy launcher mipmaps, alongside all v1.1.0 upgrades (v7 full backup, background smartwatch sync & watch owner selection, frame-0 biometric lock, Arabic digit input, Hijri offset, and enhanced PDF doctor reports).",
+"مجموعة التطبيقات": "App Suite",
+"معايير الجودة": "Built With Care",
+"معاينة حيّة": "Live Preview",
+"تجارب حقيقية": "Real Feedback",
+"تحديثات مستمرة": "Continuous Updates",
+"مقالات عملية": "Practical Guides",
+"إجابات سريعة": "Quick Answers",
+"الحجم": "Size",
+"أقل أندرويد": "Min Android",
+"آخر تحديث": "Updated",
 };
 
 const LANG_KEY = "ali-apps-lang";

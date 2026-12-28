@@ -32,6 +32,8 @@
   let themeBtn;
   function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0a1714" : "#07231f");
     if (themeBtn) {
       themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
       themeBtn.setAttribute("aria-label",
@@ -335,8 +337,9 @@
   });
   checkForUpdates();
 
-  /* ---------- header controls ---------- */
+  /* ---------- header controls (with compact mobile collapsible search) ---------- */
   const nav = document.querySelector(".nav");
+  let searchToggleBtn = null;
   if (nav) {
     const box = document.createElement("div");
     box.className = "search-box";
@@ -348,19 +351,112 @@
     searchResults.hidden = true;
     box.append(searchInput, searchResults);
     searchInput.addEventListener("input", () => renderSearch(searchInput.value));
-    document.addEventListener("click", (e) => { if (!box.contains(e.target)) searchResults.hidden = true; });
+
+    searchToggleBtn = document.createElement("button");
+    searchToggleBtn.type = "button";
+    searchToggleBtn.className = "search-toggle-btn";
+    searchToggleBtn.setAttribute("aria-expanded", "false");
+    searchToggleBtn.setAttribute("aria-label", t("فتح البحث", "Open search"));
+    searchToggleBtn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>';
+    searchToggleBtn.addEventListener("click", () => {
+      const open = nav.classList.toggle("search-open");
+      searchToggleBtn.setAttribute("aria-expanded", String(open));
+      if (open) searchInput.focus();
+      else searchResults.hidden = true;
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!box.contains(e.target) && e.target !== searchToggleBtn && !searchToggleBtn.contains(e.target)) {
+        searchResults.hidden = true;
+        if (nav.classList.contains("search-open") && !searchInput.value.trim()) {
+          nav.classList.remove("search-open");
+          searchToggleBtn.setAttribute("aria-expanded", "false");
+        }
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("search-open")) {
+        nav.classList.remove("search-open");
+        searchToggleBtn.setAttribute("aria-expanded", "false");
+        searchResults.hidden = true;
+      }
+    });
+
     themeBtn = document.createElement("button");
     themeBtn.type = "button";
     themeBtn.className = "theme-btn";
     themeBtn.addEventListener("click", () =>
       applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
-    nav.append(box, themeBtn);
+    nav.append(searchToggleBtn, box, themeBtn);
   }
+
+  /* ---------- shimmer skeletons until async GitHub / Firestore sections hydrate ---------- */
+  const initReleasesWrap = document.querySelector("[data-latest-releases]");
+  if (initReleasesWrap && !initReleasesWrap.children.length) {
+    initReleasesWrap.innerHTML = '<div class="skel-card" aria-hidden="true"></div>'.repeat(4);
+  }
+  const initRecentWrap = document.querySelector("[data-recent-reviews]");
+  if (initRecentWrap && !initRecentWrap.children.length) {
+    initRecentWrap.innerHTML = '<div class="grid grid-3" aria-hidden="true">' + '<div class="skel-card"></div>'.repeat(3) + "</div>";
+  }
+
+  /* ---------- hero phone carousel (showcases all 4 apps gently) ---------- */
+  const heroPhones = document.querySelector("[data-hero-phones]");
+  if (heroPhones) {
+    const pairs = [
+      [
+        { src: "assets/img/afyamate-home.webp", ar: "لقطة من تطبيق صحتي ودوائي", en: "AfyaMate screenshot" },
+        { src: "assets/img/azkar-qibla.webp", ar: "لقطة من تطبيق أذكاري", en: "Azkari screenshot" },
+      ],
+      [
+        { src: "assets/img/radio-home.webp", ar: "لقطة من تطبيق راديو", en: "Radio screenshot" },
+        { src: "assets/img/iptv-home.webp", ar: "لقطة من تطبيق IPTV Player", en: "IPTV Player screenshot" },
+      ],
+    ];
+    const imgs = heroPhones.querySelectorAll("img");
+    if (imgs.length === 2) {
+      let pairIdx = 0;
+      const dotsWrap = document.createElement("div");
+      dotsWrap.className = "hero-phone-dots";
+      const dots = pairs.map((_, i) => {
+        const d = document.createElement("button");
+        d.type = "button";
+        d.className = "hero-phone-dot" + (i === 0 ? " active" : "");
+        d.setAttribute("aria-label", String(i + 1));
+        d.addEventListener("click", () => setPair(i));
+        dotsWrap.appendChild(d);
+        return d;
+      });
+      heroPhones.insertAdjacentElement("afterend", dotsWrap);
+      function setPair(idx) {
+        pairIdx = idx % pairs.length;
+        dots.forEach((d, i) => d.classList.toggle("active", i === pairIdx));
+        imgs.forEach((im) => { im.style.opacity = "0"; });
+        setTimeout(() => {
+          pairs[pairIdx].forEach((item, k) => {
+            imgs[k].src = base + item.src;
+            imgs[k].alt = lang() === "en" ? item.en : item.ar;
+            imgs[k].style.opacity = "1";
+          });
+        }, 180);
+      }
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        let paused = false;
+        heroPhones.addEventListener("mouseenter", () => { paused = true; });
+        heroPhones.addEventListener("mouseleave", () => { paused = false; });
+        setInterval(() => { if (!paused) setPair(pairIdx + 1); }, 5500);
+      }
+    }
+  }
+
   function syncLang() {
     if (searchInput) {
       searchInput.placeholder = t("ابحث في الموقع…", "Search the site…");
       searchInput.setAttribute("aria-label", t("بحث في الموقع", "Search the site"));
       renderSearch(searchInput.value);
+    }
+    if (searchToggleBtn) {
+      searchToggleBtn.setAttribute("aria-label", t("فتح البحث", "Open search"));
     }
     applyTheme(document.documentElement.dataset.theme || savedTheme);
     if (installBtn) installBtn.textContent = t("📲 ثبّت الموقع كتطبيق", "📲 Install app");

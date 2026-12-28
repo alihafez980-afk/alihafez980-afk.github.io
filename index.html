@@ -23,7 +23,10 @@
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css?v=51">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css?v=52">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#07231f">
 <script type="application/ld+json">
@@ -82,10 +85,10 @@
           <a class="btn btn-ghost" href="#showcase">شاهد اللقطات والفيديوهات</a>
         </div>
         <div class="hero-apps">
-          <a class="hero-app-chip" href="apps/afyamate.html"><img src="assets/img/afyamate-icon.webp?v=51" alt="">صحتي ودوائي</a>
-          <a class="hero-app-chip" href="apps/azkar.html"><img src="assets/img/azkar-icon.webp?v=51" alt="">أذكاري</a>
-          <a class="hero-app-chip" href="apps/radio.html"><img src="assets/img/radio-icon.webp?v=51" alt="">راديو</a>
-          <a class="hero-app-chip" href="apps/iptv-player.html"><img src="assets/img/iptv-icon.webp?v=51" alt="">IPTV Player</a>
+          <a class="hero-app-chip" href="apps/afyamate.html"><img src="assets/img/afyamate-icon.webp?v=52" alt="">صحتي ودوائي</a>
+          <a class="hero-app-chip" href="apps/azkar.html"><img src="assets/img/azkar-icon.webp?v=52" alt="">أذكاري</a>
+          <a class="hero-app-chip" href="apps/radio.html"><img src="assets/img/radio-icon.webp?v=52" alt="">راديو</a>
+          <a class="hero-app-chip" href="apps/iptv-player.html"><img src="assets/img/iptv-icon.webp?v=52" alt="">IPTV Player</a>
         </div>
         <div class="stats">
           <div><b><span data-apps-count>4</span> تطبيقات</b><span>جاهزة للتحميل المباشر مجانًا</span></div>
@@ -95,15 +98,18 @@
           <div data-hero-rating hidden></div>
         </div>
       </div>
-      <div class="phones">
-        <figure><img src="assets/img/afyamate-home.webp" alt="لقطة من تطبيق صحتي ودوائي"></figure>
-        <figure><img src="assets/img/azkar-qibla.webp" alt="لقطة من تطبيق أذكاري"></figure>
+      <div>
+        <div class="phones" data-hero-phones>
+          <figure><img src="assets/img/afyamate-home.webp" alt="لقطة من تطبيق صحتي ودوائي"></figure>
+          <figure><img src="assets/img/azkar-qibla.webp" alt="لقطة من تطبيق أذكاري"></figure>
+        </div>
       </div>
     </div>
   </div>
 
   <section id="apps">
     <div class="wrap">
+      <span class="eyebrow">مجموعة التطبيقات</span>
       <h2 class="title">تطبيقاتي</h2>
       <p class="sub">تطبيقات أندرويد عربية من فئات مختلفة. كل تطبيق معمول لحاجة واحدة واضحة، وبيتطوّر باستمرار بناءً على تجربة الاستخدام الحقيقية.</p>
       <div class="apps-toolbar">
@@ -125,7 +131,7 @@
       <div class="grid grid-2" data-apps-grid>
         <article class="card reveal" data-app-id="afyamate" data-category="health">
           <div class="app-head">
-            <img class="app-icon" src="assets/img/afyamate-icon.webp?v=51" alt="أيقونة تطبيق صحتي ودوائي">
+            <img class="app-icon" src="assets/img/afyamate-icon.webp?v=52" alt="أيقونة تطبيق صحتي ودوائي">
             <div>
               <h3>صحتي ودوائي</h3>
               <div class="app-badges">
@@ -147,7 +153,7 @@
 
         <article class="card reveal" data-app-id="azkar" data-category="islamic">
           <div class="app-head">
-            <img class="app-icon" src="assets/img/azkar-icon.webp?v=51" alt="أيقونة تطبيق أذكاري">
+            <img class="app-icon" src="assets/img/azkar-icon.webp?v=52" alt="أيقونة تطبيق أذكاري">
             <div>
               <h3>أذكاري</h3>
               <div class="app-badges">
@@ -169,7 +175,7 @@
 
         <article class="card reveal" data-app-id="iptvplayer" data-category="media">
           <div class="app-head">
-            <img class="app-icon" src="assets/img/iptv-icon.webp?v=51" alt="أيقونة تطبيق IPTV Player">
+            <img class="app-icon" src="assets/img/iptv-icon.webp?v=52" alt="أيقونة تطبيق IPTV Player">
             <div>
               <h3>IPTV Player</h3>
               <div class="app-badges">
@@ -191,7 +197,7 @@
 
         <article class="card reveal" data-app-id="radio" data-category="islamic media">
           <div class="app-head">
-            <img class="app-icon" src="assets/img/radio-icon.webp?v=51" alt="أيقونة تطبيق راديو">
+            <img class="app-icon" src="assets/img/radio-icon.webp?v=52" alt="أيقونة تطبيق راديو">
             <div>
               <h3>راديو</h3>
               <div class="app-badges">
@@ -223,19 +229,21 @@
 
   <section id="features" class="alt">
     <div class="wrap">
+      <span class="eyebrow">معايير الجودة</span>
       <h2 class="title">ليه تطبيقات علي حافظ مختلفة؟</h2>
       <p class="sub">مبادئ ثابتة بنلتزم بيها في كل تطبيق جديد بنضيفه للموقع — علشان تجربتك تفضل هادئة وسريعة وموثوقة.</p>
       <div class="feature-grid">
-        <div class="feature reveal"><div class="ico">🚫</div><h3>بدون إعلانات مزعجة</h3><p>كل تطبيقاتنا مجانية بالكامل ومن غير نوافذ منبثقة أو إعلانات تقطع استخدامك.</p></div>
-        <div class="feature reveal"><div class="ico">🔒</div><h3>خصوصية على جهازك</h3><p>بياناتك وأدويتك وأذكارك وقوائمك بتفضل محفوظة على موبايلك، مش على خوادم خارجية.</p></div>
-        <div class="feature reveal"><div class="ico">🌓</div><h3>عربي وإنجليزي ووضع ليلي</h3><p>تصميم واضح ومريح للعين بدعم كامل للغتين العربية والإنجليزية والوضع الليلي والودجت.</p></div>
-        <div class="feature reveal"><div class="ico">🔔</div><h3>تحديثات تلقائية ومباشرة</h3><p>كل تطبيق بيفحص التحديثات تلقائيًا وينبهك جوه التطبيق فور نزول إصدار جديد وموقّع.</p></div>
+        <div class="feature reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h3>بدون إعلانات مزعجة</h3><p>كل تطبيقاتنا مجانية بالكامل ومن غير نوافذ منبثقة أو إعلانات تقطع استخدامك.</p></div>
+        <div class="feature reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V7l7-4z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg></div><h3>خصوصية على جهازك</h3><p>بياناتك وأدويتك وأذكارك وقوائمك بتفضل محفوظة على موبايلك، مش على خوادم خارجية.</p></div>
+        <div class="feature reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" stroke="none"/></svg></div><h3>عربي وإنجليزي ووضع ليلي</h3><p>تصميم واضح ومريح للعين بدعم كامل للغتين العربية والإنجليزية والوضع الليلي والودجت.</p></div>
+        <div class="feature reveal"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div><h3>تحديثات تلقائية ومباشرة</h3><p>كل تطبيق بيفحص التحديثات تلقائيًا وينبهك جوه التطبيق فور نزول إصدار جديد وموقّع.</p></div>
       </div>
     </div>
   </section>
 
   <section id="showcase">
     <div class="wrap">
+      <span class="eyebrow">معاينة حيّة</span>
       <h2 class="title">لقطات وفيديوهات التطبيقات</h2>
       <p class="sub">اختر أي تطبيق لمعاينة لقطات الشاشة بالحجم الكامل ومشاهدة الفيديو الترويجي قبل التحميل.</p>
       <div data-showcase></div>
@@ -244,6 +252,7 @@
 
   <section id="recent-reviews" class="alt">
     <div class="wrap">
+      <span class="eyebrow">تجارب حقيقية</span>
       <h2 class="title">أحدث آراء المستخدمين</h2>
       <p class="sub">تقييمات حقيقية ومباشرة من زوار الموقع على جميع تطبيقاتنا.</p>
       <div data-recent-reviews></div>
@@ -252,6 +261,7 @@
 
   <section id="latest-releases">
     <div class="wrap">
+      <span class="eyebrow">تحديثات مستمرة</span>
       <h2 class="title">آخر الإصدارات المنشورة</h2>
       <p class="sub">تحديثات حيّة ومباشرة من GitHub Releases بأحدث نسخ جميع تطبيقاتنا.</p>
       <div class="releases-grid" data-latest-releases></div>
@@ -260,6 +270,7 @@
 
 <section class="alt">
     <div class="wrap">
+      <span class="eyebrow">مقالات عملية</span>
       <h2 class="title">مقالات ونصائح</h2>
       <p class="sub">كتابات قصيرة وعملية عن التطبيقات والتقنية والحياة اليومية واستخدام الهاتف بذكاء.</p>
       <div class="grid grid-3">
@@ -284,6 +295,7 @@
 
   <section id="faq">
     <div class="wrap">
+      <span class="eyebrow">إجابات سريعة</span>
       <h2 class="title">أسئلة شائعة</h2>
       <p class="sub">إجابات سريعة على أكثر الأسئلة تكرارًا حول التحميل والأمان والتحديثات.</p>
       <div class="faq">
@@ -355,10 +367,10 @@
     </div>
   </div>
 </footer>
-<script src="assets/script.js?v=51"></script>
-<script src="assets/i18n.js?v=51"></script>
-<script src="assets/features.js?v=51"></script>
-<script src="assets/ads.js?v=51" defer></script>
-<script type="module" src="assets/reviews-cloud.js?v=51"></script>
+<script src="assets/script.js?v=52"></script>
+<script src="assets/i18n.js?v=52"></script>
+<script src="assets/features.js?v=52"></script>
+<script src="assets/ads.js?v=52" defer></script>
+<script type="module" src="assets/reviews-cloud.js?v=52"></script>
 </body>
 </html>

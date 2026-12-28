@@ -9,16 +9,49 @@ const DOWNLOAD_URLS = {
 };
 const CONTACT_EMAIL = "alihafez@muse.ai"; // يظهر في صفحة التواصل والفوتر
 
+function makeSvg(pathD, viewBox) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", viewBox || "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "2.1");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  pathD.forEach((d) => {
+    const p = document.createElementNS(ns, "path");
+    p.setAttribute("d", d);
+    svg.appendChild(p);
+  });
+  return svg;
+}
+
 document.querySelectorAll("[data-download]").forEach((el) => {
   const existing = (el.getAttribute("href") || "").trim();
   const url = /^https:\/\//i.test(existing) ? existing : (DOWNLOAD_URLS[el.dataset.download] || "");
   if (url && /^https:\/\//i.test(url)) {
     el.href = url;
     el.removeAttribute("aria-disabled");
+    if (!el.querySelector("svg")) {
+      el.prepend(makeSvg(["M12 3v12", "M7 10l5 5 5-5", "M5 20h14"]));
+    }
   } else {
     el.setAttribute("aria-disabled", "true");
     el.title = "رابط التحميل هيتفعّل بعد النشر";
     if (!el.dataset.keepText) el.textContent = "التحميل قريبًا";
+  }
+});
+
+document.querySelectorAll(".share-btn").forEach((el) => {
+  if (el.querySelector("svg")) return;
+  const href = el.getAttribute("href") || "";
+  if (href.includes("wa.me")) {
+    el.prepend(makeSvg(["M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20l1.3-5.2A8.4 8.4 0 1 1 21 11.5z"]));
+  } else if (href.includes("facebook.com")) {
+    el.prepend(makeSvg(["M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"]));
+  } else if (el.hasAttribute("data-copy-url")) {
+    el.prepend(makeSvg(["M9 9h10v10H9z", "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"]));
   }
 });
 
@@ -39,7 +72,11 @@ document.querySelectorAll("[data-copy-url]").forEach((btn) => {
     if (!/^https:\/\//i.test(url)) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(() => {
-        btn.textContent = document.documentElement.lang === "en" ? "Link copied ✓" : "اتنسخ الرابط ✓";
+        const icon = btn.querySelector("svg");
+        const label = document.documentElement.lang === "en" ? "Link copied ✓" : "اتنسخ الرابط ✓";
+        btn.textContent = "";
+        if (icon) btn.appendChild(icon);
+        btn.appendChild(document.createTextNode(label));
       }).catch(() => {});
     }
   });
@@ -51,6 +88,20 @@ if (menuBtn && nav) {
   menuBtn.addEventListener("click", () => {
     const open = nav.classList.toggle("open");
     menuBtn.setAttribute("aria-expanded", open);
+  });
+  // Highlight current active navigation link
+  const curPath = window.location.pathname.replace(/\/index\.html$/i, "/");
+  nav.querySelectorAll("a[href]").forEach((a) => {
+    try {
+      const linkUrl = new URL(a.getAttribute("href"), window.location.href);
+      if (linkUrl.hash) return;
+      const linkPath = linkUrl.pathname.replace(/\/index\.html$/i, "/");
+      const isAppSub = linkPath.endsWith("/apps/") && curPath.includes("/apps/");
+      const isArtSub = linkPath.endsWith("/articles/") && curPath.includes("/articles/");
+      if (linkPath === curPath || isAppSub || isArtSub) {
+        a.setAttribute("aria-current", "page");
+      }
+    } catch (e) {}
   });
 }
 
