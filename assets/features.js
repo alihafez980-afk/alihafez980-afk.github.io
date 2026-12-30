@@ -661,12 +661,13 @@
     backdrop.innerHTML =
       '<button class="lb-close" type="button" aria-label="إغلاق">✕</button>' +
       '<button class="lb-nav lb-prev" type="button" aria-label="السابق">‹</button>' +
-      '<div class="lb-stage"><img alt=""></div>' +
+      '<div class="lb-stage"></div>' +
       '<div class="lb-caption"></div>' +
       '<button class="lb-nav lb-next" type="button" aria-label="التالي">›</button>';
     document.body.appendChild(backdrop);
 
-    const lbImg = backdrop.querySelector(".lb-stage img");
+    const lbStage = backdrop.querySelector(".lb-stage");
+    let lbImg = null;
     const lbCap = backdrop.querySelector(".lb-caption");
     const btnClose = backdrop.querySelector(".lb-close");
     const btnPrev = backdrop.querySelector(".lb-prev");
@@ -690,6 +691,10 @@
       if (!groupImgs.length) return;
       currentIdx = (idx + groupImgs.length) % groupImgs.length;
       const target = groupImgs[currentIdx];
+      if (!lbImg) {
+        lbImg = document.createElement("img");
+        lbStage.appendChild(lbImg);
+      }
       lbImg.src = target.currentSrc || target.src;
       lbImg.alt = target.alt || "";
       const fig = target.closest("figure");
@@ -712,6 +717,10 @@
       backdrop.classList.remove("open");
       backdrop.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
+      if (lbImg) {
+        lbImg.remove();
+        lbImg = null;
+      }
       if (lastFocused && typeof lastFocused.focus === "function") {
         lastFocused.focus();
       }
@@ -840,6 +849,7 @@
       const safeIcon = iconEl ? safeHref(iconEl.getAttribute("src"), true) : "";
       const safeDlHref = isTrustedDownloadUrl(heroDl.href) ? String(heroDl.href).trim() : "";
       if (safeDlHref) {
+        let dismissed = false;
         const bar = document.createElement("div");
         bar.className = "sticky-dl";
         bar.setAttribute("aria-hidden", "true");
@@ -847,23 +857,32 @@
         bar.innerHTML =
           (safeIcon ? '<img src="' + esc(safeIcon) + '" alt="">' : "") +
           '<div class="sticky-dl-meta"><b></b><small></small></div>' +
-          '<a class="btn btn-teal" href="' + esc(safeDlHref) + '"></a>';
+          '<a class="btn btn-teal" href="' + esc(safeDlHref) + '"></a>' +
+          '<button type="button" class="sticky-dl-close" aria-label="إغلاق">✕</button>';
         document.body.appendChild(bar);
+        const closeStickyBtn = bar.querySelector(".sticky-dl-close");
         const syncBar = () => {
           bar.querySelector("b").textContent = titleEl ? titleEl.textContent.trim() : "";
           bar.querySelector("small").textContent = tagEl ? tagEl.textContent.trim() : "";
           bar.querySelector("a").textContent = t("حمّل التطبيق", "Download APK");
+          if (closeStickyBtn) closeStickyBtn.setAttribute("aria-label", t("إخفاء شريط التحميل", "Hide download bar"));
         };
         syncBar();
         if (langBtn) langBtn.addEventListener("click", () => setTimeout(syncBar, 0));
         const updateBar = () => {
           const rect = appHero.getBoundingClientRect();
-          const show = rect.bottom < 0;
+          const show = !dismissed && rect.bottom < 0;
           bar.classList.toggle("show", show);
           bar.setAttribute("aria-hidden", String(!show));
           bar.inert = !show;
           document.body.classList.toggle("has-sticky-dl", show);
         };
+        if (closeStickyBtn) {
+          closeStickyBtn.addEventListener("click", () => {
+            dismissed = true;
+            updateBar();
+          });
+        }
         window.addEventListener("scroll", updateBar, { passive: true });
         updateBar();
       }

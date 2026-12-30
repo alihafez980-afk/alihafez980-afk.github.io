@@ -475,3 +475,12 @@ body.has-sticky-dl footer.site{padding-bottom:5.5rem}
 .dl-sha-copy{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#fff;border-radius:999px;padding:.2rem .68rem;font:inherit;font-size:.75rem;font-weight:700;cursor:pointer;flex:none;transition:background .15s ease}
 .dl-sha-copy:hover{background:rgba(255,255,255,.22)}
 
+/* v59: Prevent .to-top / .sticky-dl overlap on desktop & mobile + dismissible sticky bar */
+body.has-sticky-dl .to-top{bottom:6rem}
+@media (min-width:901px){body.has-sticky-dl .to-top{bottom:6.8rem}}
+body.has-sticky-dl footer.site{padding-bottom:6.2rem}
+.sticky-dl-close{background:transparent;border:0;color:rgba(255,255,255,.72);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:1rem;line-height:1;cursor:pointer;flex:none;transition:background .15s ease,color .15s ease}
+.sticky-dl-close:hover{background:rgba(255,255,255,.14);color:#fff}
+form.site-form,.review-auth-bar{scroll-margin-bottom:6.5rem}
+
+

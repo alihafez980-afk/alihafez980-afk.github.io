@@ -119,26 +119,26 @@
       "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/radio-1.5.4/radio-1.5.4.apk",
       "sha256": "ba7f77c4c94480195033e3fb197f62535e182e361a62c5a4adb74778f7274cd9",
       "video": "assets/video/radio-promo.mp4",
-      "videoPoster": "assets/img/radio-home.webp",
+      "videoPoster": "assets/img/radio-home.webp?v=59",
       "keywords": "راديو إذاعة قرآن أخبار مصر تسجيل منبه radio quran news stream",
       "shots": [
         {
-          "src": "assets/img/radio-home.webp",
+          "src": "assets/img/radio-home.webp?v=59",
           "capAr": "المحطات",
           "capEn": "Stations"
         },
         {
-          "src": "assets/img/radio-egypt.webp",
+          "src": "assets/img/radio-egypt.webp?v=59",
           "capAr": "أخبار مصر",
           "capEn": "Egypt News"
         },
         {
-          "src": "assets/img/radio-recordings.webp",
+          "src": "assets/img/radio-recordings.webp?v=59",
           "capAr": "تسجيلاتي",
           "capEn": "My Recordings"
         },
         {
-          "src": "assets/img/radio-settings.webp",
+          "src": "assets/img/radio-settings.webp?v=59",
           "capAr": "الإعدادات والمنبه",
           "capEn": "Settings & Alarm"
         }

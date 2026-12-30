@@ -144,7 +144,7 @@ const revealInView = () => {
   revealEls.forEach((el) => {
     if (el.classList.contains("in")) return;
     const rect = el.getBoundingClientRect();
-    if (rect.top < vh + 80) el.classList.add("in");
+    if (rect.top < vh + 180) el.classList.add("in");
   });
 };
 if ("IntersectionObserver" in window) {
@@ -155,12 +155,13 @@ if ("IntersectionObserver" in window) {
         io.unobserve(e.target);
       }
     }),
-    { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
+    { threshold: 0.01, rootMargin: "0px 0px 180px 0px" }
   );
   revealEls.forEach((el) => io.observe(el));
 }
 window.addEventListener("scroll", revealInView, { passive: true });
 revealInView();
+setTimeout(revealInView, 350);
 
 const year = document.querySelector("[data-year]");
 if (year) year.textContent = new Date().getFullYear();
