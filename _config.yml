@@ -1,0 +1,10 @@
+# GitHub Pages (Jekyll) build config.
+# Keep internal Firebase/repo docs out of the published web root while publishing .well-known/security.txt.
+# firebase-applet-config.json stays published because reviews-cloud.js and contact-cloud.js fetch it at runtime.
+exclude:
+  - firestore.rules
+  - firebase-blueprint.json
+  - .firebaserc
+  - README.md
+include:
+  - ".well-known"

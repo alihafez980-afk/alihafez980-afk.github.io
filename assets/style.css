@@ -466,3 +466,12 @@ body.has-sticky-dl footer.site{padding-bottom:5.5rem}
 .showcase-video-row figure{margin:0;text-align:center}
 .showcase-video-row video{width:100%;max-width:300px;aspect-ratio:9/16;object-fit:cover;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow);background:#000}
 .showcase-video-row figcaption{color:var(--muted);margin-top:.55rem;font-weight:700;font-size:.9rem}
+
+/* v58: Verifiable APK SHA-256 integrity box */
+.dl-sha{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;margin-top:.85rem;padding:.55rem .8rem;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font-size:.78rem}
+.dl-sha-label{display:flex;align-items:center;gap:.45rem;min-width:0;flex:1 1 200px}
+.dl-sha-label b{white-space:nowrap;color:#93e5d7}
+.dl-sha-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.dl-sha-copy{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#fff;border-radius:999px;padding:.2rem .68rem;font:inherit;font-size:.75rem;font-weight:700;cursor:pointer;flex:none;transition:background .15s ease}
+.dl-sha-copy:hover{background:rgba(255,255,255,.22)}
+

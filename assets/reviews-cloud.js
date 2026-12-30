@@ -2,7 +2,7 @@
 // Features: public live reviews + average rating badges (app pages & homepage),
 // interactive 5-star picker + live character counter, deferred/explicit Google Sign-In,
 // 2-tap inline delete, reviewer edit, and official Developer Reply (admin-only).
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {
   getAuth,
   GoogleAuthProvider,
@@ -119,8 +119,17 @@ function handleFirestoreError(auth, error, operationType, path) {
 
 function getStandaloneUrl() {
   const u = new URL(window.location.href);
+  if (u.protocol !== "https:" && u.protocol !== "http:") {
+    return new URL("https://alihafezapps.com/");
+  }
   if (u.hostname === "127.0.0.1") u.hostname = "localhost";
   return u;
+}
+
+function safeRelativePage(raw) {
+  const s = String(raw || "").trim();
+  if (!s || /^[a-z][a-z0-9+.-]*:/i.test(s) || s.startsWith("//") || s.includes("..")) return "";
+  return s;
 }
 
 function enhanceFormWidgets(form) {
@@ -235,7 +244,7 @@ async function initCloudReviews() {
     return;
   }
 
-  const app = initializeApp(config);
+  const app = getApps().length ? getApps()[0] : initializeApp(config);
   const db = getFirestore(app, config.firestoreDatabaseId);
   const auth = getAuth(app);
 
@@ -243,7 +252,9 @@ async function initCloudReviews() {
   const prefix = inSubdir ? "../" : "";
   const APP_META = {};
   catalog.forEach((a) => {
-    APP_META[a.id] = { ar: a.nameAr, en: a.nameEn, href: prefix + a.page + "#reviews" };
+    const cleanPage = safeRelativePage(a.page);
+    if (!cleanPage || !isAllowedApp(a.id)) return;
+    APP_META[a.id] = { ar: a.nameAr, en: a.nameEn, href: prefix + cleanPage + "#reviews" };
   });
 
   // Homepage live rating badges + overall hero rating stat + recent reviews feed
@@ -704,7 +715,10 @@ async function initCloudReviews() {
         // Toggle developer reply form (admin only)
         list.querySelectorAll("[data-toggle-reply]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const key = btn.dataset.toggleReply + ":" + btn.dataset.replyUid;
+            const targetApp = String(btn.dataset.toggleReply || "");
+            const targetUid = String(btn.dataset.replyUid || "");
+            if (!VALID_APPS_SET.has(targetApp) || !DOC_ID_RE.test(targetUid)) return;
+            const key = targetApp + ":" + targetUid;
             if (openReplyBoxFor.has(key)) openReplyBoxFor.delete(key);
             else openReplyBoxFor.add(key);
             renderAppReviews(appId);

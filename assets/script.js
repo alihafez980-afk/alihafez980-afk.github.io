@@ -27,10 +27,29 @@ function makeSvg(pathD, viewBox) {
   return svg;
 }
 
+function isTrustedDownloadUrl(raw) {
+  try {
+    const u = new URL(String(raw || "").trim());
+    if (u.protocol !== "https:") return false;
+    const h = u.hostname.toLowerCase();
+    if (h === "github.com") {
+      return u.pathname.startsWith("/alihafez980-afk/ali-apps/releases/download/");
+    }
+    return (
+      h === "alihafezapps.com" ||
+      h === "objects.githubusercontent.com" ||
+      h === "release-assets.githubusercontent.com" ||
+      h === "play.google.com"
+    );
+  } catch (e) {
+    return false;
+  }
+}
+
 document.querySelectorAll("[data-download]").forEach((el) => {
   const existing = (el.getAttribute("href") || "").trim();
-  const url = /^https:\/\//i.test(existing) ? existing : (DOWNLOAD_URLS[el.dataset.download] || "");
-  if (url && /^https:\/\//i.test(url)) {
+  const url = isTrustedDownloadUrl(existing) ? existing : (DOWNLOAD_URLS[el.dataset.download] || "");
+  if (isTrustedDownloadUrl(url)) {
     el.href = url;
     el.removeAttribute("aria-disabled");
     if (!el.querySelector("svg")) {
@@ -85,9 +104,23 @@ document.querySelectorAll("[data-copy-url]").forEach((btn) => {
 const menuBtn = document.querySelector(".menu-btn");
 const nav = document.querySelector(".nav nav");
 if (menuBtn && nav) {
+  const closeMenu = () => {
+    if (!nav.classList.contains("open")) return;
+    nav.classList.remove("open");
+    menuBtn.setAttribute("aria-expanded", "false");
+  };
   menuBtn.addEventListener("click", () => {
     const open = nav.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  nav.querySelectorAll("a[href]").forEach((a) => a.addEventListener("click", closeMenu));
+  document.addEventListener("click", (e) => {
+    if (nav.classList.contains("open") && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
+      closeMenu();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
   });
   // Highlight current active navigation link
   const curPath = window.location.pathname.replace(/\/index\.html$/i, "/");

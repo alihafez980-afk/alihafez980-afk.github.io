@@ -3,11 +3,10 @@
  *
  * Supported providers:
  *   - "none"     : All .ad-slot containers stay cleanly hidden (zero layout shift).
- *   - "adsterra" : Native Banner (recommended) and/or Responsive Display Banner
- *                  (728x90 desktop / 320x50 mobile, isolated per-slot so window.atOptions never collides).
+ *   - "adsterra" : Native Banner and Responsive Display Banner — BOTH strictly isolated
+ *                  inside opaque-origin sandboxed iframes so third-party ad scripts can
+ *                  never touch parent DOM, download links, localStorage, or Firebase Auth.
  *   - "adsense"  : Responsive Google AdSense <ins class="adsbygoogle"> units.
- *
- * To activate ads: set `provider` and paste your unit IDs below — no HTML edits needed.
  */
 (function () {
   "use strict";
@@ -28,7 +27,7 @@
     }),
 
     adsterra: Object.freeze({
-      // Option A — Native Banner (best fit for responsive cards & mobile):
+      // Option A — Native Banner (isolated inside opaque-origin iframe; never injected into parent DOM):
       nativeScriptUrl: "https://bauval.org/21/69e64017d83603506e49ec33d248a4f1",
       nativeContainerId: "container-69e64017d83603506e49ec33d248a4f1",
 
@@ -55,6 +54,12 @@
     } catch (_) {
       return false;
     }
+  }
+
+  function escHtml(raw) {
+    return String(raw || "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[c]));
   }
 
   function isEnglish() {
@@ -143,9 +148,7 @@
       width: w,
       params: {},
     }).replace(/</g, "\\u003c");
-    const safeUrl = String(cfg.scriptUrl).replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-    }[c]));
+    const safeUrl = escHtml(cfg.scriptUrl);
     frame.srcdoc =
       '<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><style>html,body{margin:0;padding:0;overflow:hidden;display:flex;justify-content:center;align-items:center;background:transparent}</style></head><body>' +
       "<script>atOptions=" +
@@ -166,7 +169,7 @@
 
   function renderAdsterraNative(slotEl) {
     const url = ADS_CONFIG.adsterra.nativeScriptUrl;
-    const containerId = ADS_CONFIG.adsterra.nativeContainerId;
+    const containerId = String(ADS_CONFIG.adsterra.nativeContainerId || "").replace(/[^A-Za-z0-9_-]/g, "");
     if (!isSafeHttpsUrl(url) || !containerId || nativeMounted) return false;
     nativeMounted = true;
 
@@ -175,19 +178,31 @@
 
     const body = document.createElement("div");
     body.className = "ad-body ad-body--native";
-    const target = document.createElement("div");
-    target.id = containerId;
-    body.appendChild(target);
+
+    // Strictly isolate third-party native ad script in an opaque-origin sandboxed iframe
+    // while sending only site origin via strict-origin-when-cross-origin so new-domain units fill cleanly.
+    const frame = document.createElement("iframe");
+    frame.className = "ad-frame";
+    frame.title = isEnglish() ? "Advertisement" : "إعلان";
+    frame.style.width = "100%";
+    frame.style.maxWidth = "728px";
+    frame.style.height = "260px";
+    frame.setAttribute("scrolling", "no");
+    frame.setAttribute("frameborder", "0");
+    frame.setAttribute("loading", "lazy");
+    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    frame.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox");
+
+    const safeUrl = escHtml(url);
+    frame.srcdoc =
+      '<!doctype html><html><head><meta charset="utf-8"><meta name="referrer" content="strict-origin-when-cross-origin"><style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>' +
+      '<div id="' + containerId + '"></div>' +
+      '<script async referrerpolicy="strict-origin-when-cross-origin" data-cfasync="false" src="' + safeUrl + '"></' + "script>" +
+      "</body></html>";
+
+    body.appendChild(frame);
     slotEl.appendChild(body);
     slotEl.classList.add("ad-live");
-
-    const s = document.createElement("script");
-    s.async = true;
-    s.referrerPolicy = "no-referrer";
-    s.setAttribute("fetchpriority", "high");
-    s.setAttribute("data-cfasync", "false");
-    s.src = url;
-    body.appendChild(s);
     return true;
   }
 

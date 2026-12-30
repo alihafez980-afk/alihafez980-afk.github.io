@@ -95,6 +95,9 @@ function handleFirestoreError(auth, error, operationType, path) {
 
 function getStandaloneUrl() {
   const u = new URL(window.location.href);
+  if (u.protocol !== "https:" && u.protocol !== "http:") {
+    return new URL("https://alihafezapps.com/");
+  }
   if (u.hostname === "127.0.0.1") u.hostname = "localhost";
   return u;
 }

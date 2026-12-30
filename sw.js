@@ -1,9 +1,10 @@
 // Service worker: offline shell for the site's own pages/assets only.
 // Cross-origin requests (AdSense, Adsterra, GitHub API/downloads) are never intercepted.
-const CACHE = "ali-apps-v57";
+const CACHE = "ali-apps-v58";
 const CORE = [
   "./",
   "./index.html",
+  "./404.html",
   "./about.html",
   "./apps/index.html",
   "./apps/azkar.html",
@@ -37,7 +38,9 @@ const CORE = [
 ];
 
 function isCacheableSameOriginResponse(res) {
-  return Boolean(res && res.ok && res.type === "basic");
+  if (!res || !res.ok || res.type !== "basic") return false;
+  const cc = (res.headers.get("cache-control") || "").toLowerCase();
+  return !cc.includes("no-store");
 }
 
 function safeSameOriginUrl(raw) {
@@ -75,22 +78,27 @@ self.addEventListener("fetch", (e) => {
           }
           return res;
         })
-        .catch(() => caches.match(e.request).then((r) => r || (e.request.mode === "navigate" ? caches.match("./index.html") : undefined)))
+        .catch(() =>
+          caches.match(e.request, { ignoreSearch: true })
+            .then((r) => r || (e.request.mode === "navigate" ? caches.match("./index.html") : new Response("", { status: 503 })))
+        )
     );
     return;
   }
   // Media/images: cache first, then network (and store a basic same-origin copy).
   e.respondWith(
-    caches.match(e.request).then(
+    caches.match(e.request, { ignoreSearch: true }).then(
       (hit) =>
         hit ||
-        fetch(e.request).then((res) => {
-          if (isCacheableSameOriginResponse(res)) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(e.request, copy));
-          }
-          return res;
-        })
+        fetch(e.request)
+          .then((res) => {
+            if (isCacheableSameOriginResponse(res)) {
+              const copy = res.clone();
+              caches.open(CACHE).then((c) => c.put(e.request, copy));
+            }
+            return res;
+          })
+          .catch(() => new Response("", { status: 503 }))
     )
   );
 });

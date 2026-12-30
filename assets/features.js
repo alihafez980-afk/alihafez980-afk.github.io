@@ -26,6 +26,26 @@
     if (allowRelative && !/^[a-z][a-z0-9+.-]*:/i.test(s) && !s.startsWith("//")) return s;
     return "";
   };
+  const isTrustedDownloadUrl = (raw) => {
+    try {
+      const u = new URL(String(raw || "").trim());
+      if (u.protocol !== "https:") return false;
+      const h = u.hostname.toLowerCase();
+      if (h === "github.com") {
+        return u.pathname.startsWith("/alihafez980-afk/ali-apps/releases/download/");
+      }
+      return (
+        h === "alihafezapps.com" ||
+        h === "objects.githubusercontent.com" ||
+        h === "release-assets.githubusercontent.com" ||
+        h === "play.google.com"
+      );
+    } catch (e) {
+      return false;
+    }
+  };
+  const safeDownloadHref = (raw, fallback) =>
+    isTrustedDownloadUrl(raw) ? String(raw).trim() : (safeHref(fallback, true) || "");
 
   /* ---------- dark mode (saved) ---------- */
   const THEME_KEY = "ali-apps-theme";
@@ -151,7 +171,7 @@
             : (lang() === "en" ? (info.updatedEn || "") : (info.updatedAr || ""));
           const apk = rel && (rel.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
           const rawDl = apk ? apk.browser_download_url : (info.downloadUrl || (base + info.page));
-          const dlUrl = safeHref(rawDl, !apk) || safeHref(base + info.page, true);
+          const dlUrl = safeDownloadHref(rawDl, base + info.page);
           const pageHref = safeHref(base + info.page, true);
           const ver = rel && rel.tag_name
             ? String(rel.tag_name).replace(/^[a-z0-9-]+?-/i, "")
@@ -176,8 +196,8 @@
           if (safePage && !INDEX.some((e) => e[2] === safePage)) {
             INDEX.unshift([String(a.nameAr || a.id), String(a.nameEn || a.id), safePage, String(a.keywords || "")]);
           }
-          const safeDl = safeHref(a.downloadUrl, false);
-          if (safeDl) {
+          if (isTrustedDownloadUrl(a.downloadUrl)) {
+            const safeDl = String(a.downloadUrl).trim();
             document.querySelectorAll('[data-download="' + a.id + '"]').forEach((el) => {
               el.href = safeDl;
             });
@@ -558,7 +578,7 @@
         : ("الحجم " + a.size + " · أندرويد " + a.minAndroid + " أو أحدث · آخر تحديث " + a.updatedAr);
       const iconHref = safeHref(base + a.icon, true);
       const pageHref = safeHref(base + a.page, true);
-      const dlHref = safeHref(a.downloadUrl, false) || pageHref;
+      const dlHref = safeDownloadHref(a.downloadUrl, pageHref);
       return '<article class="card" data-orig-idx="' + idx + '" data-app-id="' + esc(a.id) + '" data-category="' + esc((a.categories || []).join(" ")) + '">' +
         '<div class="app-head">' +
         '<img class="app-icon" src="' + esc(iconHref) + '" alt="' + esc(name) + '">' +
@@ -609,7 +629,7 @@
         esc(isEn ? (name + " promo video") : ("فيديو " + name + " الترويجي")) + '</figcaption></figure></div>'
       : "";
     const pageHref = safeHref(base + appObj.page, true);
-    const dlHref = safeHref(appObj.downloadUrl, false) || pageHref;
+    const dlHref = safeDownloadHref(appObj.downloadUrl, pageHref);
     showcaseRoot.innerHTML =
       '<div class="showcase-tabs" role="tablist">' + tabsHtml + '</div>' +
       '<div class="showcase-panel">' +
@@ -637,6 +657,7 @@
     backdrop.className = "lb-backdrop";
     backdrop.setAttribute("role", "dialog");
     backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-hidden", "true");
     backdrop.innerHTML =
       '<button class="lb-close" type="button" aria-label="إغلاق">✕</button>' +
       '<button class="lb-nav lb-prev" type="button" aria-label="السابق">‹</button>' +
@@ -652,6 +673,18 @@
     const btnNext = backdrop.querySelector(".lb-next");
     let groupImgs = [];
     let currentIdx = 0;
+    let lastFocused = null;
+
+    function syncLbLabels() {
+      btnClose.setAttribute("aria-label", t("إغلاق", "Close"));
+      btnPrev.setAttribute("aria-label", t("السابق", "Previous"));
+      btnNext.setAttribute("aria-label", t("التالي", "Next"));
+    }
+    syncLbLabels();
+    new MutationObserver(syncLbLabels).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"],
+    });
 
     function showAt(idx) {
       if (!groupImgs.length) return;
@@ -667,14 +700,22 @@
       btnNext.hidden = !multi;
     }
     function openLb(imgs, idx) {
+      lastFocused = document.activeElement;
       groupImgs = imgs;
       showAt(idx);
       backdrop.classList.add("open");
+      backdrop.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
+      btnClose.focus();
     }
     function closeLb() {
       backdrop.classList.remove("open");
+      backdrop.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
+      if (lastFocused && typeof lastFocused.focus === "function") {
+        lastFocused.focus();
+      }
+      lastFocused = null;
     }
 
     function bindLightbox(root) {
@@ -724,7 +765,7 @@
     renderShowcase();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-  /* ---------- offline QR quick-download card & sticky bar on app pages ---------- */
+  /* ---------- offline QR quick-download card, SHA-256 verification & sticky bar on app pages ---------- */
   const appHero = document.querySelector(".app-hero");
   if (appHero) {
     const heroDl = appHero.querySelector("[data-download]");
@@ -753,15 +794,56 @@
       syncQr();
       if (langBtn) langBtn.addEventListener("click", () => setTimeout(syncQr, 0));
     }
+    if (dlInfo && appKey) {
+      registryReady.then((appsList) => {
+        const entry = (appsList || []).find((a) => a && a.id === appKey);
+        const sha = entry && typeof entry.sha256 === "string" ? entry.sha256.trim() : "";
+        if (!/^[a-f0-9]{64}$/i.test(sha)) return;
+        const shaBox = document.createElement("div");
+        shaBox.className = "dl-sha";
+        const lbl = document.createElement("div");
+        lbl.className = "dl-sha-label";
+        const strong = document.createElement("b");
+        const code = document.createElement("code");
+        code.className = "dl-sha-code";
+        code.title = sha;
+        code.textContent = sha.slice(0, 16) + "…" + sha.slice(-12);
+        lbl.append(strong, code);
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "dl-sha-copy";
+        const syncSha = () => {
+          strong.textContent = t("🔒 بصمة SHA-256:", "🔒 APK SHA-256:");
+          copyBtn.textContent = t("نسخ البصمة", "Copy SHA-256");
+        };
+        syncSha();
+        copyBtn.addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(sha).then(() => {
+              copyBtn.textContent = t("تم النسخ ✓", "Copied ✓");
+              setTimeout(syncSha, 2200);
+            }).catch(() => {});
+          }
+        });
+        new MutationObserver(syncSha).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["lang"],
+        });
+        shaBox.append(lbl, copyBtn);
+        dlInfo.appendChild(shaBox);
+      });
+    }
     if (heroDl && heroDl.href) {
       const iconEl = appHero.querySelector(".app-icon");
       const titleEl = appHero.querySelector("h1");
       const tagEl = appHero.querySelector(".tag");
       const safeIcon = iconEl ? safeHref(iconEl.getAttribute("src"), true) : "";
-      const safeDlHref = safeHref(heroDl.href, false);
+      const safeDlHref = isTrustedDownloadUrl(heroDl.href) ? String(heroDl.href).trim() : "";
       if (safeDlHref) {
         const bar = document.createElement("div");
         bar.className = "sticky-dl";
+        bar.setAttribute("aria-hidden", "true");
+        bar.inert = true;
         bar.innerHTML =
           (safeIcon ? '<img src="' + esc(safeIcon) + '" alt="">' : "") +
           '<div class="sticky-dl-meta"><b></b><small></small></div>' +
@@ -778,6 +860,8 @@
           const rect = appHero.getBoundingClientRect();
           const show = rect.bottom < 0;
           bar.classList.toggle("show", show);
+          bar.setAttribute("aria-hidden", String(!show));
+          bar.inert = !show;
           document.body.classList.toggle("has-sticky-dl", show);
         };
         window.addEventListener("scroll", updateBar, { passive: true });
