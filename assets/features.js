@@ -67,6 +67,7 @@
 
   /* ---------- search ---------- */
   const INDEX = [
+    ["مصاريفي: إدارة المصاريف والميزانية بدون إنترنت", "Masarifi: offline expense & budget manager", "apps/masarifi.html", "مصاريفي مصاريف ميزانية راتب ادخار فواتير PDF Excel PIN masarifi budget expense savings"],
     ["أذكاري: مواقيت الصلاة والأذكار والمصحف", "Azkari: prayer times, azkar and mushaf", "apps/azkar.html", "صلاة أذان أذكار مصحف قبلة prayer adhan qibla"],
     ["IPTV Player: مشغّل قوائمك الخاصة", "IPTV Player: your own playlists", "apps/iptv-player.html", "قنوات أفلام مسلسلات M3U Xtream channels movies"],
     ["راديو: إذاعات قرآن وأخبار مصرية مباشرة", "Radio: live Quran and Egyptian news stations", "apps/radio.html", "راديو إذاعة قرآن أخبار مصر تسجيل منبه radio quran news"],
@@ -110,6 +111,7 @@
 
   /* ---------- dynamic apps registry + GitHub Releases stats & latest releases ---------- */
   let registryApps = [
+    { id: "masarifi", nameAr: "مصاريفي", nameEn: "Masarifi", page: "apps/masarifi.html" },
     { id: "afyamate", nameAr: "صحتي ودوائي", nameEn: "AfyaMate", page: "apps/afyamate.html" },
     { id: "azkar", nameAr: "أذكاري", nameEn: "Azkari", page: "apps/azkar.html" },
     { id: "radio", nameAr: "راديو", nameEn: "Radio", page: "apps/radio.html" },
@@ -781,6 +783,7 @@
     const dlInfo = appHero.querySelector(".dl-info");
     const appKey = heroDl && heroDl.dataset.download;
     const qrFiles = {
+      masarifi: "assets/img/qr-masarifi.svg",
       afyamate: "assets/img/qr-afyamate.svg",
       azkar: "assets/img/qr-azkar.svg",
       radio: "assets/img/qr-radio.svg",

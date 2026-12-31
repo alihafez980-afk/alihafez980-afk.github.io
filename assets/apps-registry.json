@@ -1,6 +1,52 @@
 {
   "apps": [
     {
+      "id": "masarifi",
+      "page": "apps/masarifi.html",
+      "nameAr": "مصاريفي",
+      "nameEn": "Masarifi",
+      "taglineAr": "إدارة المصاريف اليومية والميزانية الشهرية بقاعدة 50/30/20، أهداف الادخار والفواتير، وتقارير PDF وExcel — 100% بدون إنترنت.",
+      "taglineEn": "100% offline personal expense & 50/30/20 budget manager with savings goals, monthly bills, PIN lock, and PDF/Excel reports.",
+      "version": "1.0.0",
+      "size": "1.2 MB",
+      "minAndroid": "8.0",
+      "updatedAt": "2026-12-31",
+      "updatedAr": "31 ديسمبر 2026",
+      "updatedEn": "Dec 31, 2026",
+      "categories": [
+        "finance"
+      ],
+      "categoryLabelAr": "مالية وميزانية",
+      "categoryLabelEn": "Finance & Budget",
+      "icon": "assets/img/masarifi-icon.webp?v=60",
+      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/masarifi-1.0.0/masarifi-1.0.0.apk",
+      "sha256": "44e6b5b7b325e90a25b77b248fc2ea881d0001280e9243f562e6178c9871fe53",
+      "keywords": "مصاريفي مصاريف ميزانية راتب ادخار فواتير PDF Excel PIN masarifi budget expense savings finance",
+      "shots": [
+        {
+          "src": "assets/img/masarifi-home.webp?v=60",
+          "capAr": "الرئيسية والميزانية",
+          "capEn": "Home & 50/30/20 Budget"
+        },
+        {
+          "src": "assets/img/masarifi-reports.webp?v=60",
+          "capAr": "التقارير والتحليل",
+          "capEn": "Reports & Charts"
+        },
+        {
+          "src": "assets/img/masarifi-goals.webp?v=60",
+          "capAr": "الأهداف والفواتير",
+          "capEn": "Savings Goals & Bills"
+        },
+        {
+          "src": "assets/img/masarifi-settings.webp?v=60",
+          "capAr": "الإعدادات والخصوصية",
+          "capEn": "Settings & Privacy"
+        }
+      ],
+      "releaseNotesAr": "الإصدار الأول الرسمي من «مصاريفي»: إدارة الدخل والمصاريف 100% بدون إنترنت، تقسيم الميزانية بقاعدة 50/30/20 والحد اليومي الآمن، رسوم بيانية (دائري + 6 أشهر)، أهداف الادخار وتذكيرات الفواتير الشهرية، 8 عملات عربية وعالمية، قفل برقم سري PIN مع حماية FLAG_SECURE، وتصدير PDF وCSV ونسخ احتياطي JSON."
+    },
+    {
       "id": "afyamate",
       "page": "apps/afyamate.html",
       "nameAr": "صحتي ودوائي",

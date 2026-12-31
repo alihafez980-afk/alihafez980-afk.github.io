@@ -28,6 +28,7 @@ const VALID_CATS = new Set(["bug", "suggestion", "question"]);
 
 const APP_LABELS = {
   general: ["عام / الموقع", "General / Website"],
+  masarifi: ["مصاريفي", "Masarifi"],
   afyamate: ["صحتي ودوائي", "AfyaMate"],
   azkar: ["أذكاري", "Azkari"],
   radio: ["راديو", "Radio"],

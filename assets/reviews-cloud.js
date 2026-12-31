@@ -29,6 +29,7 @@ import {
 const ADMIN_EMAIL = "alihafez980@gmail.com";
 const SLUG_RE = /^[a-z][a-z0-9-]{1,29}$/;
 const DEFAULT_APPS = [
+  { id: "masarifi", nameAr: "مصاريفي", nameEn: "Masarifi", page: "apps/masarifi.html" },
   { id: "afyamate", nameAr: "صحتي ودوائي", nameEn: "AfyaMate", page: "apps/afyamate.html" },
   { id: "azkar", nameAr: "أذكاري", nameEn: "Azkari", page: "apps/azkar.html" },
   { id: "radio", nameAr: "راديو", nameEn: "Radio", page: "apps/radio.html" },

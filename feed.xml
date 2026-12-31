@@ -3,10 +3,17 @@
 <channel>
   <title>تطبيقات ومقالات علي حافظ</title>
   <link>https://alihafezapps.com/</link>
-  <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والتقنية.</description>
+  <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (مصاريفي، صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والمال والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Mon, 28 Dec 2026 22:55:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 00:05:00 GMT</lastBuildDate>
   <atom:link href="https://alihafezapps.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>تطبيق مصاريفي (Masarifi) v1.0.0 — إدارة المصاريف والميزانية بدون إنترنت</title>
+    <link>https://alihafezapps.com/apps/masarifi.html</link>
+    <guid>https://alihafezapps.com/apps/masarifi.html#v1.0.0</guid>
+    <pubDate>Thu, 31 Dec 2026 00:05:00 GMT</pubDate>
+    <description>الإصدار الأول الرسمي من «مصاريفي»: إدارة الدخل والمصاريف 100% بدون إنترنت، قاعدة الميزانية 50/30/20 والحد اليومي الآمن، رسوم بيانية، أهداف الادخار والفواتير المتكررة، 8 عملات عربية وعالمية، قفل برقم سري PIN مع FLAG_SECURE، وتصدير PDF وExcel (CSV) ونسخ احتياطي JSON.</description>
+  </item>
   <item>
     <title>تطبيق صحتي ودوائي (AfyaMate) v1.1.6</title>
     <link>https://alihafezapps.com/apps/afyamate.html</link>
