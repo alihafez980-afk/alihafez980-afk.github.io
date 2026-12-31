@@ -5,14 +5,14 @@
   <link>https://alihafezapps.com/</link>
   <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (مصاريفي، صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والمال والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Thu, 31 Dec 2026 00:05:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 07:15:00 GMT</lastBuildDate>
   <atom:link href="https://alihafezapps.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
-    <title>تطبيق مصاريفي (Masarifi) v1.0.0 — إدارة المصاريف والميزانية بدون إنترنت</title>
+    <title>تطبيق مصاريفي (Masarifi) v1.1.0 — الدخول بالبصمة وتحسينات شاملة</title>
     <link>https://alihafezapps.com/apps/masarifi.html</link>
-    <guid>https://alihafezapps.com/apps/masarifi.html#v1.0.0</guid>
-    <pubDate>Thu, 31 Dec 2026 00:05:00 GMT</pubDate>
-    <description>الإصدار الأول الرسمي من «مصاريفي»: إدارة الدخل والمصاريف 100% بدون إنترنت، قاعدة الميزانية 50/30/20 والحد اليومي الآمن، رسوم بيانية، أهداف الادخار والفواتير المتكررة، 8 عملات عربية وعالمية، قفل برقم سري PIN مع FLAG_SECURE، وتصدير PDF وExcel (CSV) ونسخ احتياطي JSON.</description>
+    <guid>https://alihafezapps.com/apps/masarifi.html#v1.1.0</guid>
+    <pubDate>Thu, 31 Dec 2026 07:15:00 GMT</pubDate>
+    <description>إضافة الدخول بالبصمة أو الوجه (BIOMETRIC_STRONG) وإعادة القفل التلقائي وحماية تعديل أو إلغاء الـ PIN، إصلاح الأرقام العربية (٠-٩) وانعكاس الرسم البياني ولوحة الـ PIN وتذكيرات نهاية الشهر، تحسين تقارير PDF العربية، وإضافة إخفاء الأرصدة واختيار تاريخ العملية وتأكيد حذف الأهداف والفواتير.</description>
   </item>
   <item>
     <title>تطبيق صحتي ودوائي (AfyaMate) v1.1.6</title>
