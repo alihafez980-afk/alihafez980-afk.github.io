@@ -5,10 +5,10 @@
       "page": "apps/masarifi.html",
       "nameAr": "مصاريفي",
       "nameEn": "Masarifi",
-      "taglineAr": "إدارة المصاريف اليومية والميزانية الشهرية بقاعدة 50/30/20، أهداف الادخار والفواتير، وتقارير PDF وExcel — 100% بدون إنترنت.",
-      "taglineEn": "100% offline personal expense & 50/30/20 budget manager with savings goals, monthly bills, PIN lock, and PDF/Excel reports.",
-      "version": "1.1.0",
-      "size": "1.8 MB",
+      "taglineAr": "إدارة المصاريف والمحافظ والديون وحاسبة الزكاة وقاعدة 50/30/20، أهداف الادخار والفواتير، وتقارير PDF وExcel — 100% بدون إنترنت.",
+      "taglineEn": "100% offline finance manager: expenses, multi-wallets, debts ledger, Zakat calculator (2.5%), 50/30/20 budget, and PDF/Excel reports.",
+      "version": "1.2.0",
+      "size": "1.9 MB",
       "minAndroid": "8.0",
       "updatedAt": "2026-12-31",
       "updatedAr": "31 ديسمبر 2026",
@@ -18,33 +18,33 @@
       ],
       "categoryLabelAr": "مالية وميزانية",
       "categoryLabelEn": "Finance & Budget",
-      "icon": "assets/img/masarifi-icon.webp?v=61",
-      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/masarifi-1.1.0/masarifi-1.1.0.apk",
-      "sha256": "73d3895732583fa8ef97b09ca3dedc2a605d7355d0da5ced813d73eba0c12f3a",
-      "keywords": "مصاريفي مصاريف ميزانية راتب ادخار فواتير بصمة PDF Excel PIN masarifi budget expense savings finance biometric",
+      "icon": "assets/img/masarifi-icon.webp?v=62",
+      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/masarifi-1.2.0/masarifi-1.2.0.apk",
+      "sha256": "814967aab96542a2b6e12a20c81395dff6473c6a5d0231d7dcb1c62438a6f636",
+      "keywords": "مصاريفي مصاريف ميزانية راتب ادخار فواتير محافظ ديون سلف زكاة حاسبة ودجت بصمة PDF Excel PIN masarifi budget expense wallets debts zakat widget biometric",
       "shots": [
         {
-          "src": "assets/img/masarifi-home.webp?v=61",
+          "src": "assets/img/masarifi-home.webp?v=62",
           "capAr": "الرئيسية والميزانية",
           "capEn": "Home & 50/30/20 Budget"
         },
         {
-          "src": "assets/img/masarifi-reports.webp?v=61",
+          "src": "assets/img/masarifi-reports.webp?v=62",
           "capAr": "التقارير والتحليل",
           "capEn": "Reports & Charts"
         },
         {
-          "src": "assets/img/masarifi-goals.webp?v=61",
+          "src": "assets/img/masarifi-goals.webp?v=62",
           "capAr": "الأهداف والفواتير",
           "capEn": "Savings Goals & Bills"
         },
         {
-          "src": "assets/img/masarifi-settings.webp?v=61",
+          "src": "assets/img/masarifi-settings.webp?v=62",
           "capAr": "الإعدادات والخصوصية",
           "capEn": "Settings & Privacy"
         }
       ],
-      "releaseNotesAr": "إضافة الدخول بالبصمة أو الوجه (BIOMETRIC_STRONG) وإعادة القفل التلقائي وحماية تعديل أو إلغاء الـ PIN، إصلاح الأرقام العربية (٠-٩) وانعكاس الرسم البياني ولوحة الـ PIN وتذكيرات نهاية الشهر، تحسين تقارير PDF العربية، وإضافة إخفاء الأرصدة واختيار تاريخ العملية وتأكيد حذف الأهداف والفواتير."
+      "releaseNotesAr": "إضافة المحافظ المتعددة والتحويل الداخلي بين المحافظ، دفتر الديون والسلف مع الدفعات الجزئية، حاسبة الزكاة والصدقة التلقائية (2.5%)، الفئات المخصصة والآلة الحاسبة المدمجة (+ - × ÷ والأرقام العربية)، التذكير اليومي المسائي، وودجت الشاشة الرئيسية للإضافة السريعة مع احترام وضع إخفاء الأرصدة."
     },
     {
       "id": "afyamate",

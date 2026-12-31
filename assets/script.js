@@ -1,7 +1,7 @@
 // روابط التحميل: استبدل القيم بروابط GitHub Releases أو Google Play بعد النشر.
 // اتركها فارغة لتعطيل الزر مع رسالة «قريبًا».
 const DOWNLOAD_URLS = {
-  masarifi: "https://github.com/alihafez980-afk/ali-apps/releases/download/masarifi-1.1.0/masarifi-1.1.0.apk",
+  masarifi: "https://github.com/alihafez980-afk/ali-apps/releases/download/masarifi-1.2.0/masarifi-1.2.0.apk",
   afyamate: "https://github.com/alihafez980-afk/ali-apps/releases/download/afyamate-1.1.6/afyamate-1.1.6.apk",
   azkar: "https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.9.4/azkar-3.9.4.apk",
   iptvplayer: "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.2.4/iptvplayer-1.2.4.apk",
