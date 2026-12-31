@@ -983,7 +983,7 @@ const EN = {
 "المحرر والفلاتر والتوقيع": "Editor, Filters & Sign",
 "أدوات PDF المتكاملة": "Offline PDF Tools",
 "الإعدادات وخزنة الأمان": "Settings & Vault Lock",
-"— إضافة التحديد التلقائي لحواف المستند وتصحيح الميلان بالمنظور الرباعي (4 زوايا قابلة للسحب مثل Adobe Scan) مع المسح المتتابع السريع (+ صفحة تالية)، ميزة تحريك التوقيع اليدوي بحرية بإصبعك لأي مكان على الصفحة مع تغيير الحجم، بجانب تحصين أمني شامل (تنظيف تلقائي ويدوي للكاش والصور اليتيمة، دعم ClipData للمشاركة الموثوقة، حفظ حالة الكاميرا ضد فقدان اللقطة، دعم جميع اتجاهات EXIF الـ 8، وتأكيد قبل حذف الصفحة).": "— Added automatic document edge detection & 4-corner perspective correction (Adobe Scan style) with draggable corners and fast '+ Next Page' batch scanning, free-drag & resizable handwritten signature placement anywhere on the page, plus comprehensive security & stability hardening (auto/manual cache & orphan cleanup, ClipData share permissions, process-death-safe camera state, all 8 EXIF orientations, and page-delete confirmation).",
+"— ترقية ذكية لمحرك التحديد التلقائي لحواف المستند بالألوان والتباين اللوني (RGB + Chromaticity + حواف Sobel) ليلتقط بدقة عالية الأوراق البيضاء والدفاتر أو البطاقات الملوّنة/الداكنة على أي خلفية فاتحة أو مخطّطة، مع نافذة ضبط أوسع وعدسة مكبّرة تفاعلية (2.5×) أثناء سحب الزوايا الأربع أو منتصف الأضلاع مثل Adobe Scan ومنع قص الدوائر عند الحواف.": "— Upgraded automatic document edge detection with color/chromaticity & Sobel edge-snap so it locks accurately onto both white papers on dark desks and dark/colored notebooks or IDs on bright or patterned backgrounds, plus a wider corner editor with a live 2.5x magnifying loupe and draggable edge midpoints (Adobe Scan style).",
 "هل التطبيق يضع علامة مائية إجبارية على ملفات PDF؟": "Does the app add forced watermarks to PDFs?",
 "لا إطلاقًا. ملفاتك تخرج نظيفة 100% بدون أي شعارات أو إعلانات، مع خيار وضع علامتك المائية الخاصة فقط إذا رغبت في ذلك.": "Never. Your PDFs are 100% clean with zero branding or ads, and custom watermarks are strictly optional.",
 "هل مستنداتي وهوياتي بتترفع على الإنترنت؟": "Are my documents or IDs uploaded online?",
@@ -992,6 +992,7 @@ const EN = {
 "نعم، من تبويب «أدوات PDF» اضغط «استيراد PDF» لفتح أي ملف PDF وتعديل صفحاته أو تدويرها أو توقيعها، أو استخدم «دمج مستندين» لجمع عدة مستندات في ملف واحد.": "Yes! In PDF Tools tap Import PDF to open any PDF and reorder, rotate, compress, or sign pages, or use Merge Docs to combine multiple documents into one.",
 "إزاي أحمي مستنداتي بالبصمة أو الرقم السري؟": "How do I lock my documents with Fingerprint or PIN?",
 "من الإعدادات فعّل «قفل الخزنة» برمز PIN ثم فعّل «الدخول بالبصمة أو الوجه» مع إعادة قفل تلقائي ومنع لقطات الشاشة (FLAG_SECURE).": "In Settings, enable Vault Lock (PIN) and turn on Fingerprint/Face Unlock with background auto-relock and FLAG_SECURE screenshot blocking.",
+"إصدار 1.1.1 موقّع رسميًا ومتاح للتحميل المباشر.": "Version 1.1.1 is officially signed and available for direct download.",
 "حمّل ماسح PDF الذكي دلوقتي": "Download Smart PDF Scanner now"
 };
 
