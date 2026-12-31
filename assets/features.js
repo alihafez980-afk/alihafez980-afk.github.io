@@ -67,6 +67,7 @@
 
   /* ---------- search ---------- */
   const INDEX = [
+    ["ماسح PDF الذكي: مسح المستندات والهويات بدون إنترنت", "Smart PDF Scanner: offline document scanner & PDF tools", "apps/smart-pdf.html", "ماسح PDF الذكي مستندات هوية جواز توقيع دمج ضغط smart pdf scanner document merge sign"],
     ["مصاريفي: إدارة المصاريف والميزانية بدون إنترنت", "Masarifi: offline expense & budget manager", "apps/masarifi.html", "مصاريفي مصاريف ميزانية راتب ادخار فواتير PDF Excel PIN masarifi budget expense savings"],
     ["أذكاري: مواقيت الصلاة والأذكار والمصحف", "Azkari: prayer times, azkar and mushaf", "apps/azkar.html", "صلاة أذان أذكار مصحف قبلة prayer adhan qibla"],
     ["IPTV Player: مشغّل قوائمك الخاصة", "IPTV Player: your own playlists", "apps/iptv-player.html", "قنوات أفلام مسلسلات M3U Xtream channels movies"],
@@ -111,6 +112,7 @@
 
   /* ---------- dynamic apps registry + GitHub Releases stats & latest releases ---------- */
   let registryApps = [
+    { id: "smartpdf", releasePrefix: "smart-pdf", nameAr: "ماسح PDF الذكي", nameEn: "Smart PDF Scanner", page: "apps/smart-pdf.html" },
     { id: "masarifi", nameAr: "مصاريفي", nameEn: "Masarifi", page: "apps/masarifi.html" },
     { id: "afyamate", nameAr: "صحتي ودوائي", nameEn: "AfyaMate", page: "apps/afyamate.html" },
     { id: "azkar", nameAr: "أذكاري", nameEn: "Azkari", page: "apps/azkar.html" },
@@ -128,7 +130,7 @@
     registryApps.forEach((a) => { stats[a.id] = 0; });
     rawReleases.forEach((rel) => {
       const tag = String(rel.tag_name || "");
-      const match = registryApps.find((a) => tag.startsWith(a.id + "-"));
+      const match = registryApps.find((a) => tag.startsWith((a.releasePrefix || a.id) + "-"));
       if (match) {
         (rel.assets || []).forEach((asset) => { stats[match.id] += asset.download_count || 0; });
         if (!latestByApp[match.id]) latestByApp[match.id] = rel;
@@ -783,6 +785,7 @@
     const dlInfo = appHero.querySelector(".dl-info");
     const appKey = heroDl && heroDl.dataset.download;
     const qrFiles = {
+      smartpdf: "assets/img/qr-smart-pdf.svg",
       masarifi: "assets/img/qr-masarifi.svg",
       afyamate: "assets/img/qr-afyamate.svg",
       azkar: "assets/img/qr-azkar.svg",
