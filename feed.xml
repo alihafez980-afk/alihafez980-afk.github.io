@@ -5,14 +5,14 @@
   <link>https://alihafezapps.com/</link>
   <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (راوتري، ماسح PDF الذكي، مصاريفي، صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والمال والإنتاجية والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Fri, 01 Jan 2027 22:38:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 23:38:00 GMT</lastBuildDate>
   <atom:link href="https://alihafezapps.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
-    <title>تطبيق راوتري (MyRouter) v1.0.1 — إصلاح لوحة الراوتر ودعم النطاقات المحلية والـ iframe</title>
+    <title>تطبيق راوتري (MyRouter) v1.1.0 — دعم كامل لـ BROVI H155-383: حظر فوري، شبكة ضيوف بجيجات، وجدولة ساعات النت</title>
     <link>https://alihafezapps.com/apps/myrouter.html</link>
-    <guid>https://alihafezapps.com/apps/myrouter.html#v1.0.1</guid>
-    <pubDate>Fri, 01 Jan 2027 22:38:00 GMT</pubDate>
-    <description>إصلاح مشكلة اختفاء صفحة دخول الراوتر وظهور الشاشة البيضاء داخل لوحة التحكم، السماح بنطاقات الراوتر المحلية (homerouter.cpe وtplinkwifi.net وzte.home)، ترقية الملء التلقائي لدعم iframes، وإضافة زر الفتح في المتصفح.</description>
+    <guid>https://alihafezapps.com/apps/myrouter.html#v1.1.0</guid>
+    <pubDate>Fri, 01 Jan 2027 23:38:00 GMT</pubDate>
+    <description>دعم مباشر كامل لراوتر BROVI H155-383 وراوترات Huawei 5G بتسجيل دخول SCRAM-SHA256، قراءة الأجهزة المتصلة واستهلاكها مباشرة من الراوتر مع حظر وفك حظر فوري، إنشاء شبكة ضيوف بكلمة سر مستقلة ومؤقت وحد جيجابايت بإغلاق تلقائي وكود QR، وتحديد ساعات الإنترنت لكل هاتف عبر قواعد الراوتر الداخلية (24/7) مع تبديل وضع 5G/4G.</description>
   </item>
   <item>
     <title>تطبيق مصاريفي (Masarifi) v1.3.0 — يوم الراتب، القوالب السريعة، صور الفواتير، والتوقع الذكي</title>
