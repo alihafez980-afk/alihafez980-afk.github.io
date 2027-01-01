@@ -5,14 +5,14 @@
   <link>https://alihafezapps.com/</link>
   <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (راوتري، ماسح PDF الذكي، مصاريفي، صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والمال والإنتاجية والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Fri, 01 Jan 2027 23:38:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 23:58:00 GMT</lastBuildDate>
   <atom:link href="https://alihafezapps.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
-    <title>تطبيق راوتري (MyRouter) v1.1.0 — دعم كامل لـ BROVI H155-383: حظر فوري، شبكة ضيوف بجيجات، وجدولة ساعات النت</title>
+    <title>تطبيق راوتري (MyRouter) v1.2.0 — دعم مباشر كامل لراوتر ZTE ZXHN H188A و BROVI H155-383</title>
     <link>https://alihafezapps.com/apps/myrouter.html</link>
-    <guid>https://alihafezapps.com/apps/myrouter.html#v1.1.0</guid>
-    <pubDate>Fri, 01 Jan 2027 23:38:00 GMT</pubDate>
-    <description>دعم مباشر كامل لراوتر BROVI H155-383 وراوترات Huawei 5G بتسجيل دخول SCRAM-SHA256، قراءة الأجهزة المتصلة واستهلاكها مباشرة من الراوتر مع حظر وفك حظر فوري، إنشاء شبكة ضيوف بكلمة سر مستقلة ومؤقت وحد جيجابايت بإغلاق تلقائي وكود QR، وتحديد ساعات الإنترنت لكل هاتف عبر قواعد الراوتر الداخلية (24/7) مع تبديل وضع 5G/4G.</description>
+    <guid>https://alihafezapps.com/apps/myrouter.html#v1.2.0</guid>
+    <pubDate>Fri, 01 Jan 2027 23:58:00 GMT</pubDate>
+    <description>إضافة دعم مباشر كامل لراوتر ZTE ZXHN H188A (وعائلة WE / ZTE H168N و H288A و F680) بواجهتيه (lp و tag): عرض سرعة خط VDSL وأقصى تحمل والتشويش SNR والتوهين، قراءة الأجهزة المتصلة بالواي فاي والكابل، حظر وفك حظر فوري، شبكة ضيوف بكلمة سر مختلفة وكود QR، وجدولة ساعات الإنترنت لكل هاتف داخل الراوتر 24/7 مع تسجيل خروج تلقائي يحافظ على الجلسة.</description>
   </item>
   <item>
     <title>تطبيق مصاريفي (Masarifi) v1.3.0 — يوم الراتب، القوالب السريعة، صور الفواتير، والتوقع الذكي</title>
