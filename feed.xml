@@ -5,21 +5,21 @@
   <link>https://alihafezapps.com/</link>
   <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (ماسح PDF الذكي، مصاريفي، صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والمال والإنتاجية والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Thu, 31 Dec 2026 14:30:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 19:30:00 GMT</lastBuildDate>
   <atom:link href="https://alihafezapps.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>تطبيق مصاريفي (Masarifi) v1.3.0 — يوم الراتب، القوالب السريعة، صور الفواتير، والتوقع الذكي</title>
+    <link>https://alihafezapps.com/apps/masarifi.html</link>
+    <guid>https://alihafezapps.com/apps/masarifi.html#v1.3.0</guid>
+    <pubDate>Fri, 01 Jan 2027 19:30:00 GMT</pubDate>
+    <description>إضافة يوم بداية الشهر المالي (يوم الراتب 1–28 مثل يوم 27)، شريط قوالب الإضافة السريعة بضغطة، التجميع اليومي للعمليات مع زر التكرار، تنبيه فوري عند 80%/100% من سقف الفئة، التوقع الذكي ومقارنة الشهر الماضي والملخص السنوي (12 شهر)، إرفاق صور الفواتير محليًا (كاميرا/معرض)، تعديل وحذف المحافظ وسجل التحويلات، اختيار المحفظة عند سداد الفواتير، وتقرير PDF شهري شامل لكل العمليات بدون حد أقصى.</description>
+  </item>
   <item>
     <title>تطبيق ماسح PDF الذكي (Smart PDF Scanner) v1.1.1 — كشف ذكي بالألوان للحواف وعدسة مكبّرة 2.5×</title>
     <link>https://alihafezapps.com/apps/smart-pdf.html</link>
     <guid>https://alihafezapps.com/apps/smart-pdf.html#v1.1.1</guid>
     <pubDate>Thu, 31 Dec 2026 14:30:00 GMT</pubDate>
     <description>ترقية ذكية لمحرك التحديد التلقائي لحواف المستند بالألوان والتباين اللوني (RGB + Chromaticity + حواف Sobel) ليلتقط بدقة عالية الأوراق البيضاء والدفاتر أو البطاقات الملوّنة/الداكنة على أي خلفية، مع عدسة مكبّرة تفاعلية (2.5×) أثناء سحب الزوايا ومقابض منتصف الأضلاع مثل Adobe Scan.</description>
-  </item>
-  <item>
-    <title>تطبيق مصاريفي (Masarifi) v1.2.0 — المحافظ، الديون، حاسبة الزكاة، والودجت</title>
-    <link>https://alihafezapps.com/apps/masarifi.html</link>
-    <guid>https://alihafezapps.com/apps/masarifi.html#v1.2.0</guid>
-    <pubDate>Thu, 31 Dec 2026 07:38:00 GMT</pubDate>
-    <description>إضافة المحافظ المتعددة والتحويل الداخلي بين المحافظ، دفتر الديون والسلف مع الدفعات الجزئية، حاسبة الزكاة والصدقة التلقائية (2.5%)، الفئات المخصصة والآلة الحاسبة المدمجة (+ - × ÷ والأرقام العربية)، التذكير اليومي المسائي، وودجت الشاشة الرئيسية للإضافة السريعة مع احترام وضع إخفاء الأرصدة.</description>
   </item>
   <item>
     <title>تطبيق صحتي ودوائي (AfyaMate) v1.1.6</title>
