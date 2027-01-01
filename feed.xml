@@ -3,10 +3,17 @@
 <channel>
   <title>تطبيقات ومقالات علي حافظ</title>
   <link>https://alihafezapps.com/</link>
-  <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (ماسح PDF الذكي، مصاريفي، صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والمال والإنتاجية والتقنية.</description>
+  <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (راوتري، ماسح PDF الذكي، مصاريفي، صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والمال والإنتاجية والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Fri, 01 Jan 2027 19:30:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 01 Jan 2027 21:55:00 GMT</lastBuildDate>
   <atom:link href="https://alihafezapps.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>تطبيق راوتري (MyRouter) v1.0.0 — مدير الراوتر وكشف المتصلين وتحكم Huawei 4G/5G</title>
+    <link>https://alihafezapps.com/apps/myrouter.html</link>
+    <guid>https://alihafezapps.com/apps/myrouter.html#v1.0.0</guid>
+    <pubDate>Fri, 01 Jan 2027 21:55:00 GMT</pubDate>
+    <description>الإصدار الأول الرسمي لتطبيق راوتري: لوحة تحكم راوتر ذكية محصّنة بالشبكة المحلية فقط مع ملء تلقائي مشفّر، تحكم مباشر لراوترات Huawei 4G/5G، كشف الأجهزة المتصلة والغريبة، محلل قنوات الواي فاي، اختبار البينج والسرعة، ومولّد Wi-Fi QR أوفلاين.</description>
+  </item>
   <item>
     <title>تطبيق مصاريفي (Masarifi) v1.3.0 — يوم الراتب، القوالب السريعة، صور الفواتير، والتوقع الذكي</title>
     <link>https://alihafezapps.com/apps/masarifi.html</link>
