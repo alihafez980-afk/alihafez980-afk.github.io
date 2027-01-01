@@ -1049,7 +1049,9 @@ const EN = {
 "نظام أندرويد يشترط إذن الموقع لقراءة أسماء وقنوات شبكات الواي فاي المجاورة؛ الإذن اختياري تمامًا ولا يُطلب إلا عند الضغط على «تحليل القنوات»، ولا يتم حفظ أو إرسال موقعك لأي جهة.": "Android requires Location permission to read nearby Wi-Fi scan channels. It is completely optional, requested only when you tap Analyze Channels, and your location is never stored or transmitted.",
 "هل التطبيق يخترق شبكات واي فاي؟": "Does this app hack Wi-Fi networks?",
 "لا إطلاقًا. «راوتري» أداة شرعية وآمنة لإدارة راوترك الشخصي فقط باستخدام بيانات دخولك الخاصة.": "Never. MyRouter is a legitimate, safe utility strictly for managing your own router with your own credentials.",
-"حمّل راوتري دلوقتي": "Download MyRouter now"
+"حمّل راوتري دلوقتي": "Download MyRouter now",
+"إصدار 1.0.1 موقّع رسميًا ومتاح للتحميل المباشر.": "Version 1.0.1 is officially signed and available for direct download.",
+"— إصلاح مشكلة اختفاء صفحة دخول الراوتر وظهور الشاشة البيضاء داخل لوحة التحكم (تثبيت شريط الأدوات العلوي ومنع تمدّد WebView فوقه)، السماح بنطاقات الراوتر المحلية (homerouter.cpe وtplinkwifi.net وzte.home و.lan و.local) مع تفعيل كوكيز الطرف الثالث والتعافي التلقائي، ترقية الملء التلقائي لدعم iframes، وإضافة زر «المتصفح» كخيار احتياطي سريع.": "— Fixed the Router Console blank white screen & disappearing login page (pinned toolbar with clipToBounds + bounded FrameLayout), allowed standard local router domains (homerouter.cpe, tplinkwifi.net, zte.home, .lan, .local) with third-party cookies & crash auto-recovery, upgraded Auto-Fill to support iframes, and added a 1-tap Open in Browser button."
 };
 
 const LANG_KEY = "ali-apps-lang";
