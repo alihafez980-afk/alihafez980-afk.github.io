@@ -5,41 +5,41 @@
       "page": "apps/myrouter.html",
       "nameAr": "راوتري",
       "nameEn": "MyRouter",
-      "taglineAr": "تحكّم كامل في راوترك: دعم مباشر لراوترات ZTE ZXHN H188A و BROVI H155-383 و Huawei 5G (حظر/فك حظر فوري، شبكة ضيوف بكلمة سر وحد جيجات، جدولة ساعات النت 24/7، وسرعة خط VDSL)، كشف المتصلين، محلل القنوات، وWi-Fi QR.",
-      "taglineEn": "Full Router & Wi-Fi Manager: Native ZTE ZXHN H188A, BROVI H155-383 & Huawei 5G control (1-tap block/unblock, Guest Wi-Fi + QR, 24/7 per-phone schedules, VDSL line stats), LAN scanner, channel analyzer & speed test.",
-      "version": "1.2.0",
+      "taglineAr": "تحكّم كامل في راوترك: دعم مباشر لراوترات ZTE H188A و BROVI H155-383 و Huawei 5G (تغيير اسم الواي فاي وكلمة السر وإخفاء الشبكة، حظر/فك حظر فوري، شبكة ضيوف بجيجات، وجدولة ساعات النت 24/7)، كشف المتصلين وWi-Fi QR.",
+      "taglineEn": "Full Router & Wi-Fi Manager: Native ZTE H188A, BROVI H155-383 & Huawei 5G control (edit Wi-Fi SSID/password & hide network, 1-tap block/unblock, Guest Wi-Fi + QR, 24/7 schedules & VDSL line stats).",
+      "version": "1.3.0",
       "size": "1.9 MB",
       "minAndroid": "8.0",
-      "updatedAt": "2027-01-01",
-      "updatedAr": "1 يناير 2027",
-      "updatedEn": "Jan 1, 2027",
+      "updatedAt": "2027-01-02",
+      "updatedAr": "2 يناير 2027",
+      "updatedEn": "Jan 2, 2027",
       "categories": [
         "productivity"
       ],
       "categoryLabelAr": "إنتاجية وأدوات",
       "categoryLabelEn": "Productivity & Tools",
-      "icon": "assets/img/myrouter-icon.webp?v=70",
-      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/myrouter-1.2.0/myrouter-1.2.0.apk",
-      "sha256": "4cf8ff54cb10f32748259757cd1d79da450fc6ba68e18c2aae2a81c05b8caa6b",
-      "keywords": "راوتري راوتر واي فاي اعدادات الراوتر كشف المتصلين مين متصل هواوي BROVI H155-383 ZTE H188A ZXHN VDSL WE 5G 4G STC موبايلي زين TP-Link حظر مستخدمين شبكة ضيوف جيجات جدولة أوقات قنوات بينج سرعة QR بصمة myrouter router wifi admin scanner brovi zte h188a huawei 5g guest wifi block schedule ping speed qr",
+      "icon": "assets/img/myrouter-icon.webp?v=71",
+      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/myrouter-1.3.0/myrouter-1.3.0.apk",
+      "sha256": "b9a9208da8746662a549eccd120fbe7eb5cf899b25e705e207226bb1e1ee73a2",
+      "keywords": "راوتري راوتر واي فاي اعدادات الراوتر تغيير كلمة سر الواي فاي اخفاء الشبكة اسم الشبكة كشف المتصلين هواوي BROVI H155-383 ZTE H188A ZXHN VDSL WE 5G 4G حظر مستخدمين شبكة ضيوف جيجات جدولة أوقات قنوات بينج سرعة QR myrouter router wifi password hide ssid admin brovi zte h188a huawei 5g guest wifi block schedule",
       "shots": [
         {
-          "src": "assets/img/myrouter-home.webp?v=70",
+          "src": "assets/img/myrouter-home.webp?v=71",
           "capAr": "الرئيسية وراوترات 5G",
           "capEn": "Dashboard & Huawei 5G"
         },
         {
-          "src": "assets/img/myrouter-console.webp?v=70",
+          "src": "assets/img/myrouter-console.webp?v=71",
           "capAr": "لوحة الراوتر الذكية",
           "capEn": "LAN-Only Router Console"
         },
         {
-          "src": "assets/img/myrouter-devices.webp?v=70",
+          "src": "assets/img/myrouter-devices.webp?v=71",
           "capAr": "كشف المتصلين بالواي فاي",
           "capEn": "Connected Wi-Fi Devices"
         },
         {
-          "src": "assets/img/myrouter-tools.webp?v=70",
+          "src": "assets/img/myrouter-tools.webp?v=71",
           "capAr": "الأدوات والقنوات وQR",
           "capEn": "Speed, Channels & QR"
         }
@@ -65,28 +65,28 @@
       ],
       "categoryLabelAr": "إنتاجية وأدوات",
       "categoryLabelEn": "Productivity & Tools",
-      "icon": "assets/img/smart-pdf-icon.webp?v=70",
+      "icon": "assets/img/smart-pdf-icon.webp?v=71",
       "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/smart-pdf-1.1.1/smart-pdf-1.1.1.apk",
       "sha256": "2a8ff187fa27094c9ce78f7c81d671b3f65461501bfee114d19be815fff61f4d",
       "keywords": "ماسح PDF الذكي مسح مستندات تحديد تلقائي حواف منظور ادوبي سكان عدسة مكبرة صور PDF هوية جواز توقيع حر سحب دمج ضغط بصمة smart pdf scanner auto detect edge perspective adobe scan loupe free signature drag document id card merge sign offline",
       "shots": [
         {
-          "src": "assets/img/smart-pdf-docs.webp?v=70",
+          "src": "assets/img/smart-pdf-docs.webp?v=71",
           "capAr": "المستندات والمجلدات",
           "capEn": "Documents & Folders"
         },
         {
-          "src": "assets/img/smart-pdf-editor.webp?v=70",
+          "src": "assets/img/smart-pdf-editor.webp?v=71",
           "capAr": "المحرر والفلاتر والتوقيع",
           "capEn": "Editor, Filters & Sign"
         },
         {
-          "src": "assets/img/smart-pdf-tools.webp?v=70",
+          "src": "assets/img/smart-pdf-tools.webp?v=71",
           "capAr": "أدوات PDF المتكاملة",
           "capEn": "Offline PDF Tools"
         },
         {
-          "src": "assets/img/smart-pdf-settings.webp?v=70",
+          "src": "assets/img/smart-pdf-settings.webp?v=71",
           "capAr": "الإعدادات وخزنة الأمان",
           "capEn": "Settings & Vault Lock"
         }
@@ -111,28 +111,28 @@
       ],
       "categoryLabelAr": "مالية وميزانية",
       "categoryLabelEn": "Finance & Budget",
-      "icon": "assets/img/masarifi-icon.webp?v=70",
+      "icon": "assets/img/masarifi-icon.webp?v=71",
       "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/masarifi-1.3.0/masarifi-1.3.0.apk",
       "sha256": "e2c36a9cddcfe5e79d00a008ab7c490a1f45c162e6b55d83e6cd9c15d45111e1",
       "keywords": "مصاريفي مصاريف ميزانية يوم الراتب قوالب سريعة صور فواتير توقع ذكي ملخص سنوي ادخار فواتير محافظ ديون سلف زكاة حاسبة ودجت بصمة PDF Excel PIN masarifi budget salary cycle quick templates receipt photos forecast annual summary expense wallets debts zakat widget biometric",
       "shots": [
         {
-          "src": "assets/img/masarifi-home.webp?v=70",
+          "src": "assets/img/masarifi-home.webp?v=71",
           "capAr": "الرئيسية والميزانية",
           "capEn": "Home & 50/30/20 Budget"
         },
         {
-          "src": "assets/img/masarifi-reports.webp?v=70",
+          "src": "assets/img/masarifi-reports.webp?v=71",
           "capAr": "التقارير والتحليل",
           "capEn": "Reports & Charts"
         },
         {
-          "src": "assets/img/masarifi-goals.webp?v=70",
+          "src": "assets/img/masarifi-goals.webp?v=71",
           "capAr": "الأهداف والفواتير",
           "capEn": "Savings Goals & Bills"
         },
         {
-          "src": "assets/img/masarifi-settings.webp?v=70",
+          "src": "assets/img/masarifi-settings.webp?v=71",
           "capAr": "الإعدادات والخصوصية",
           "capEn": "Settings & Privacy"
         }
