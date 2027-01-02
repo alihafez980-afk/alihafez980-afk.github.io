@@ -5,14 +5,14 @@
   <link>https://alihafezapps.com/</link>
   <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (راوتري، ماسح PDF الذكي، مصاريفي، صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والمال والإنتاجية والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Sat, 02 Jan 2027 00:16:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 08:48:00 GMT</lastBuildDate>
   <atom:link href="https://alihafezapps.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
-    <title>تطبيق راوتري (MyRouter) v1.3.0 — تغيير اسم الواي فاي وكلمة السر وإخفاء/إظهار الشبكة من التطبيق مباشرة</title>
+    <title>تطبيق راوتري (MyRouter) v1.4.0 — خزنة متعددة الراوترات، تغيير DNS، تقييم الأمان، سرعة الرفع، وحارس الخلفية</title>
     <link>https://alihafezapps.com/apps/myrouter.html</link>
-    <guid>https://alihafezapps.com/apps/myrouter.html#v1.3.0</guid>
-    <pubDate>Sat, 02 Jan 2027 00:16:00 GMT</pubDate>
-    <description>إضافة شاشة إعدادات الواي فاي الأساسية مباشرة من داخل التطبيق لراوترات BROVI H155-383 / Huawei 5G و ZTE ZXHN H188A: تغيير اسم الشبكة (SSID)، تغيير كلمة السر، التحكم في إخفاء أو إظهار الشبكة (Hidden SSID) وتشغيل/إيقاف البث لشبكات 2.4GHz و 5GHz مع مزامنة تلقائية مع كود Wi-Fi QR والخزنة المشفّرة.</description>
+    <guid>https://alihafezapps.com/apps/myrouter.html#v1.4.0</guid>
+    <pubDate>Sat, 02 Jan 2027 08:48:00 GMT</pubDate>
+    <description>تحديث أمني وتطويري شامل: خزنة مشفّرة لعدة راوترات تتبدّل تلقائيًا حسب الشبكة (BROVI H155-383 و ZTE H188A)، تغيير DNS بضغطة لحماية العائلة والألعاب على ZTE H188A، تقييم أمان الشبكة والراوتر (0–100)، نسخ تقرير خط VDSL/5G للدعم الفني بضغطة، ترقية اختبار السرعة (تحميل 15MB + سرعة الرفع + سجل آخر 10 اختبارات)، وحارس الخلفية الاختياري للتنبيه بالأجهزة الغريبة وحد جيجات الضيوف.</description>
   </item>
   <item>
     <title>تطبيق مصاريفي (Masarifi) v1.3.0 — يوم الراتب، القوالب السريعة، صور الفواتير، والتوقع الذكي</title>

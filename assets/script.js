@@ -1,7 +1,7 @@
 // روابط التحميل: استبدل القيم بروابط GitHub Releases أو Google Play بعد النشر.
 // اتركها فارغة لتعطيل الزر مع رسالة «قريبًا».
 const DOWNLOAD_URLS = {
-  myrouter: "https://github.com/alihafez980-afk/ali-apps/releases/download/myrouter-1.3.0/myrouter-1.3.0.apk",
+  myrouter: "https://github.com/alihafez980-afk/ali-apps/releases/download/myrouter-1.4.0/myrouter-1.4.0.apk",
   smartpdf: "https://github.com/alihafez980-afk/ali-apps/releases/download/smart-pdf-1.1.1/smart-pdf-1.1.1.apk",
   masarifi: "https://github.com/alihafez980-afk/ali-apps/releases/download/masarifi-1.3.0/masarifi-1.3.0.apk",
   afyamate: "https://github.com/alihafez980-afk/ali-apps/releases/download/afyamate-1.1.6/afyamate-1.1.6.apk",
