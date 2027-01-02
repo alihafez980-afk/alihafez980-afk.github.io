@@ -64,9 +64,9 @@
     <description>تحديث أمني شامل: تقييد روابط التحديث ومنع SSRF في صفحات التحديث، فرض HTTPS افتراضياً وتعطيل النسخ التلقائي، عزل مستقبل تحديث الودجت، تحصين استيراد النسخة الاحتياطية والإحداثيات ضد القيم الفاسدة، وإصلاح دورة حياة كاميرا القبلة.</description>
   </item>
   <item>
-    <title>تطبيق IPTV Player v1.3.0</title>
+    <title>تطبيق IPTV Player v1.3.1</title>
     <link>https://alihafezapps.com/apps/iptv-player.html</link>
-    <guid>https://alihafezapps.com/apps/iptv-player.html#v1.3.0</guid>
+    <guid>https://alihafezapps.com/apps/iptv-player.html#v1.3.1</guid>
     <pubDate>Sat, 02 Jan 2027 19:25:00 GMT</pubDate>
     <description>دعم كامل لشاشات Android TV وGoogle TV بريموت D-Pad وقائمة جانبية، تقليل الحجم بنسبة 72% إلى 3.9 MB، أرشيف البرامج (Catch-up)، دعم MPEG-DASH، زر تبديل لآخر قناة، تشغيل آخر قناة تلقائياً، اختيار فك التشفير، إدارة المجموعات، ونسخ احتياطي JSON آمن.</description>
   </item>

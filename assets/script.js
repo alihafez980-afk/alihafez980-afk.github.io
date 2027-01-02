@@ -6,7 +6,7 @@ const DOWNLOAD_URLS = {
   masarifi: "https://github.com/alihafez980-afk/ali-apps/releases/download/masarifi-1.3.0/masarifi-1.3.0.apk",
   afyamate: "https://github.com/alihafez980-afk/ali-apps/releases/download/afyamate-1.1.6/afyamate-1.1.6.apk",
   azkar: "https://github.com/alihafez980-afk/ali-apps/releases/download/azkar-3.9.4/azkar-3.9.4.apk",
-  iptvplayer: "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.3.0/iptvplayer-1.3.0.apk",
+  iptvplayer: "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.3.1/iptvplayer-1.3.1.apk",
   radio: "https://github.com/alihafez980-afk/ali-apps/releases/download/radio-1.5.4/radio-1.5.4.apk",
   // احتياطي فقط في حال كان الرابط فارغًا في الصفحة؛ المصدر الأساسي هو assets/apps-registry.json
 };

@@ -18,28 +18,28 @@
       ],
       "categoryLabelAr": "إنتاجية وأدوات",
       "categoryLabelEn": "Productivity & Tools",
-      "icon": "assets/img/myrouter-icon.webp?v=74",
+      "icon": "assets/img/myrouter-icon.webp?v=75",
       "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/myrouter-1.4.0/myrouter-1.4.0.apk",
       "sha256": "e34f2b187dd404a92893ac0b57269491740be7c28ff0b9e5eaea24a025242e3b",
       "keywords": "راوتري راوتر واي فاي اعدادات الراوتر تغيير كلمة سر الواي فاي اخفاء الشبكة اسم الشبكة تغيير DNS حماية العائلة كشف المتصلين هواوي BROVI H155-383 ZTE H188A ZXHN VDSL WE 5G 4G حظر مستخدمين شبكة ضيوف جيجات جدولة أوقات قنوات بينج سرعة رفع QR myrouter router wifi password hide ssid dns family admin brovi zte h188a huawei 5g guest wifi block schedule",
       "shots": [
         {
-          "src": "assets/img/myrouter-home.webp?v=74",
+          "src": "assets/img/myrouter-home.webp?v=75",
           "capAr": "الرئيسية وراوترات 5G",
           "capEn": "Dashboard & Huawei 5G"
         },
         {
-          "src": "assets/img/myrouter-console.webp?v=74",
+          "src": "assets/img/myrouter-console.webp?v=75",
           "capAr": "لوحة الراوتر الذكية",
           "capEn": "LAN-Only Router Console"
         },
         {
-          "src": "assets/img/myrouter-devices.webp?v=74",
+          "src": "assets/img/myrouter-devices.webp?v=75",
           "capAr": "كشف المتصلين بالواي فاي",
           "capEn": "Connected Wi-Fi Devices"
         },
         {
-          "src": "assets/img/myrouter-tools.webp?v=74",
+          "src": "assets/img/myrouter-tools.webp?v=75",
           "capAr": "الأدوات والقنوات وQR",
           "capEn": "Speed, Channels & QR"
         }
@@ -65,28 +65,28 @@
       ],
       "categoryLabelAr": "إنتاجية وأدوات",
       "categoryLabelEn": "Productivity & Tools",
-      "icon": "assets/img/smart-pdf-icon.webp?v=74",
+      "icon": "assets/img/smart-pdf-icon.webp?v=75",
       "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/smart-pdf-1.1.1/smart-pdf-1.1.1.apk",
       "sha256": "2a8ff187fa27094c9ce78f7c81d671b3f65461501bfee114d19be815fff61f4d",
       "keywords": "ماسح PDF الذكي مسح مستندات تحديد تلقائي حواف منظور ادوبي سكان عدسة مكبرة صور PDF هوية جواز توقيع حر سحب دمج ضغط بصمة smart pdf scanner auto detect edge perspective adobe scan loupe free signature drag document id card merge sign offline",
       "shots": [
         {
-          "src": "assets/img/smart-pdf-docs.webp?v=74",
+          "src": "assets/img/smart-pdf-docs.webp?v=75",
           "capAr": "المستندات والمجلدات",
           "capEn": "Documents & Folders"
         },
         {
-          "src": "assets/img/smart-pdf-editor.webp?v=74",
+          "src": "assets/img/smart-pdf-editor.webp?v=75",
           "capAr": "المحرر والفلاتر والتوقيع",
           "capEn": "Editor, Filters & Sign"
         },
         {
-          "src": "assets/img/smart-pdf-tools.webp?v=74",
+          "src": "assets/img/smart-pdf-tools.webp?v=75",
           "capAr": "أدوات PDF المتكاملة",
           "capEn": "Offline PDF Tools"
         },
         {
-          "src": "assets/img/smart-pdf-settings.webp?v=74",
+          "src": "assets/img/smart-pdf-settings.webp?v=75",
           "capAr": "الإعدادات وخزنة الأمان",
           "capEn": "Settings & Vault Lock"
         }
@@ -111,28 +111,28 @@
       ],
       "categoryLabelAr": "مالية وميزانية",
       "categoryLabelEn": "Finance & Budget",
-      "icon": "assets/img/masarifi-icon.webp?v=74",
+      "icon": "assets/img/masarifi-icon.webp?v=75",
       "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/masarifi-1.3.0/masarifi-1.3.0.apk",
       "sha256": "e2c36a9cddcfe5e79d00a008ab7c490a1f45c162e6b55d83e6cd9c15d45111e1",
       "keywords": "مصاريفي مصاريف ميزانية يوم الراتب قوالب سريعة صور فواتير توقع ذكي ملخص سنوي ادخار فواتير محافظ ديون سلف زكاة حاسبة ودجت بصمة PDF Excel PIN masarifi budget salary cycle quick templates receipt photos forecast annual summary expense wallets debts zakat widget biometric",
       "shots": [
         {
-          "src": "assets/img/masarifi-home.webp?v=74",
+          "src": "assets/img/masarifi-home.webp?v=75",
           "capAr": "الرئيسية والميزانية",
           "capEn": "Home & 50/30/20 Budget"
         },
         {
-          "src": "assets/img/masarifi-reports.webp?v=74",
+          "src": "assets/img/masarifi-reports.webp?v=75",
           "capAr": "التقارير والتحليل",
           "capEn": "Reports & Charts"
         },
         {
-          "src": "assets/img/masarifi-goals.webp?v=74",
+          "src": "assets/img/masarifi-goals.webp?v=75",
           "capAr": "الأهداف والفواتير",
           "capEn": "Savings Goals & Bills"
         },
         {
-          "src": "assets/img/masarifi-settings.webp?v=74",
+          "src": "assets/img/masarifi-settings.webp?v=75",
           "capAr": "الإعدادات والخصوصية",
           "capEn": "Settings & Privacy"
         }
@@ -291,7 +291,7 @@
       "nameEn": "IPTV Player",
       "taglineAr": "مشغّل قنوات وأفلام ومسلسلات للهاتف وشاشات Android TV وGoogle TV: دعم ريموت D-Pad، أرشيف البرامج (Catch-up)، MPEG-DASH، تبديل سريع لآخر قناة، وإدارة المجموعات.",
       "taglineEn": "Universal Phone & Android TV/Google TV player for your M3U & Xtream lists: D-Pad remote, Catch-up archive, MPEG-DASH, 1-tap last channel, decoder selector & JSON backup.",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "size": "3.9 MB",
       "minAndroid": "7.0",
       "updatedAt": "2027-01-02",
@@ -303,8 +303,8 @@
       "categoryLabelAr": "وسائط وبث",
       "categoryLabelEn": "Media & Streaming",
       "icon": "assets/img/iptv-icon.webp",
-      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.3.0/iptvplayer-1.3.0.apk",
-      "sha256": "19e1cb080afea4ba68d9a3872fa9727c7a75ed2eb8e3cadb304507e3ec937202",
+      "downloadUrl": "https://github.com/alihafez980-afk/ali-apps/releases/download/iptvplayer-1.3.1/iptvplayer-1.3.1.apk",
+      "sha256": "b98e15f0ca6337fd99221df585ef7d38250d23455701e5ea2e46682a40d9f088",
       "video": "assets/video/iptv-promo.mp4",
       "videoPoster": "assets/img/iptv-home.webp",
       "keywords": "قنوات أفلام مسلسلات M3U Xtream IPTV Android TV Google TV شاشة اندرويد ريموت Catch-up أرشيف DASH فك تشفير channels movies series smart tv leanback",
@@ -330,7 +330,7 @@
           "capEn": "Series"
         }
       ],
-      "releaseNotesAr": "تحديث ضخم (v1.3.0): دعم كامل لشاشات Android TV وGoogle TV وMi Box في نفس ملف الـ APK (قائمة جانبية متجاوبة، بانر التلفزيون، تنقل كامل بريموت D-Pad وتغيير القنوات بالأزرار)، تقليل حجم التطبيق بنسبة 72% (من 14.1 MB إلى 3.9 MB) بـ R8، أرشيف البرامج (Xtream Catch-up)، دعم بث MPEG-DASH، زر التبديل السريع بضغطة لآخر قناة، تشغيل آخر قناة تلقائياً، اختيار وضع فك التشفير (Hardware/Software)، إدارة المجموعات (تثبيت وإخفاء)، نسخ احتياطي واستعادة للإعدادات والمفضلة (JSON بدون كلمات مرور)، وحفظ الترجمة الخارجية عند إعادة الاتصال."
+      "releaseNotesAr": "إصلاح القائمة الجانبية في وضع الهاتف بالعرض وعلى شاشات Android TV (تكيّف تلقائي مع ارتفاع الشاشة + تمرير عمودي لضمان ظهور جميع الأزرار بما فيها المسلسلات والإعدادات ومساعد AI كاملة بدون قصّ)، بجانب جميع مميزات v1.3.0 (Android TV + ريموت D-Pad، تقليل الحجم إلى 3.9 MB، أرشيف البرامج Catch-up، بث MPEG-DASH، التبديل السريع لآخر قناة، اختيار فك التشفير، إدارة المجموعات، ونسخ احتياطي JSON)."
     }
   ]
 }
