@@ -5,8 +5,29 @@
   <link>https://alihafezapps.com/</link>
   <description>تطبيقات أندرويد عربية مجانية بدون إعلانات مزعجة (راوتري، ماسح PDF الذكي، مصاريفي، صحتي ودوائي، أذكاري، راديو، IPTV Player) ومقالات عملية في العبادة والصحة والمال والإنتاجية والتقنية.</description>
   <language>ar</language>
-  <lastBuildDate>Sat, 02 Jan 2027 08:48:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 18:28:00 GMT</lastBuildDate>
   <atom:link href="https://alihafezapps.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>دليل حماية وإعدادات راوتر WE (ZTE H188A) وراوترات 5G (BROVI H155-383)</title>
+    <link>https://alihafezapps.com/articles/router-security-guide.html</link>
+    <guid>https://alihafezapps.com/articles/router-security-guide.html</guid>
+    <pubDate>Sat, 02 Jan 2027 18:28:00 GMT</pubDate>
+    <description>خطوات عملية لتأمين راوتر WE ZTE H188A وراوترات BROVI H155-383 5G: تغيير اسم وكلمة سر الواي فاي وإخفاء الشبكة، تفعيل DNS حماية العائلة، حظر المتطفلين، وجدولة ساعات الإنترنت.</description>
+  </item>
+  <item>
+    <title>تنظيم الراتب والمصاريف الشهرية بقاعدة 50/30/20 وحساب الزكاة</title>
+    <link>https://alihafezapps.com/articles/salary-budget-50-30-20.html</link>
+    <guid>https://alihafezapps.com/articles/salary-budget-50-30-20.html</guid>
+    <pubDate>Sat, 02 Jan 2027 18:27:00 GMT</pubDate>
+    <description>دليل عملي لتقسيم راتبك الشهري بقاعدة 50/30/20 بداية من يوم نزول الراتب، متابعة المصاريف اليومية والديون وحساب الزكاة (2.5%) بدون تعقيد.</description>
+  </item>
+  <item>
+    <title>دليل تصوير المستندات والبطاقة الشخصية وتحويلها إلى PDF وتوقيعها أوفلاين</title>
+    <link>https://alihafezapps.com/articles/scan-documents-pdf-offline.html</link>
+    <guid>https://alihafezapps.com/articles/scan-documents-pdf-offline.html</guid>
+    <pubDate>Sat, 02 Jan 2027 18:26:00 GMT</pubDate>
+    <description>إزاي تصوّر أوراقك الرسمية والبطاقة الشخصية وجهين وتحوّلها لملف PDF نظيف وتوقّعها يدويًا بدون علامة مائية وبدون رفع مستنداتك على أي موقع.</description>
+  </item>
   <item>
     <title>تطبيق راوتري (MyRouter) v1.4.0 — خزنة متعددة الراوترات، تغيير DNS، تقييم الأمان، سرعة الرفع، وحارس الخلفية</title>
     <link>https://alihafezapps.com/apps/myrouter.html</link>

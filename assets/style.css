@@ -483,4 +483,13 @@ body.has-sticky-dl footer.site{padding-bottom:6.2rem}
 .sticky-dl-close:hover{background:rgba(255,255,255,.14);color:#fff}
 form.site-form,.review-auth-bar{scroll-margin-bottom:6.5rem}
 
-
+/* v73: Fresh/Updated badge & Related Apps discovery section */
+.tag.tag-fresh{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-color:transparent;font-weight:800}
+.related-apps-section{padding-block:2.2rem}
+.related-apps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.1rem}
+.related-app-card{display:flex;align-items:flex-start;gap:.85rem;padding:1rem;border-radius:18px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.related-app-card:hover{transform:translateY(-2px);border-color:var(--teal);box-shadow:0 10px 24px rgba(14,90,76,.12)}
+.related-app-card img{width:50px;height:50px;border-radius:13px;flex:none;object-fit:cover}
+.related-app-card h3{margin:0 0 .25rem;font-size:1rem;display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.related-app-card p{margin:0;color:var(--muted);font-size:.85rem;line-height:1.55}
+.related-app-ver{font-size:.72rem;font-weight:700;padding:.1rem .45rem;border-radius:999px;background:rgba(13,148,136,.14);color:var(--teal)}

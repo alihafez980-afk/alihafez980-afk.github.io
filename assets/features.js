@@ -67,12 +67,16 @@
 
   /* ---------- search ---------- */
   const INDEX = [
+    ["راوتري: إدارة الراوتر والواي فاي وBROVI 5G وZTE H188A", "MyRouter: router & Wi-Fi manager for BROVI 5G & ZTE H188A", "apps/myrouter.html", "راوتري راوتر واي فاي DNS ZTE H188A BROVI 5G حظر ضيوف جدولة myrouter router wifi admin"],
     ["ماسح PDF الذكي: مسح المستندات والهويات بدون إنترنت", "Smart PDF Scanner: offline document scanner & PDF tools", "apps/smart-pdf.html", "ماسح PDF الذكي مستندات هوية جواز توقيع دمج ضغط smart pdf scanner document merge sign"],
     ["مصاريفي: إدارة المصاريف والميزانية بدون إنترنت", "Masarifi: offline expense & budget manager", "apps/masarifi.html", "مصاريفي مصاريف ميزانية راتب ادخار فواتير PDF Excel PIN masarifi budget expense savings"],
     ["أذكاري: مواقيت الصلاة والأذكار والمصحف", "Azkari: prayer times, azkar and mushaf", "apps/azkar.html", "صلاة أذان أذكار مصحف قبلة prayer adhan qibla"],
     ["IPTV Player: مشغّل قوائمك الخاصة", "IPTV Player: your own playlists", "apps/iptv-player.html", "قنوات أفلام مسلسلات M3U Xtream channels movies"],
     ["راديو: إذاعات قرآن وأخبار مصرية مباشرة", "Radio: live Quran and Egyptian news stations", "apps/radio.html", "راديو إذاعة قرآن أخبار مصر تسجيل منبه radio quran news"],
     ["صحتي ودوائي: متابعة الأدوية والصحة والساعة الذكية", "AfyaMate: medications, health & smartwatch tracker", "apps/afyamate.html", "صحتي دوائي صحة أدوية دواء ماء نوم ساعة صيام ضغط سكر PDF afyamate health medication water sleep"],
+    ["دليل حماية وإعدادات راوتر WE وراوترات 5G بسهولة", "Guide to securing WE ZTE H188A & BROVI 5G routers", "articles/router-security-guide.html", "راوتر WE ZTE H188A BROVI 5G DNS إخفاء واي فاي حظر متطفلين router security"],
+    ["إزاي تنظّم راتبك ومصاريفك بقاعدة 50/30/20 وتحسب زكاتك", "How to budget your salary with 50/30/20 & Zakat", "articles/salary-budget-50-30-20.html", "راتب مصاريف ميزانية 50 30 20 زكاة مصاريفي salary budget zakat"],
+    ["تصوير المستندات والبطاقة الشخصية وتحويلها إلى PDF أوفلاين", "Scan documents & ID cards to PDF offline safely", "articles/scan-documents-pdf-offline.html", "مسح مستندات بطاقة هوية تحويل صور PDF توقيع أوفلاين scan pdf offline"],
     ["دليلك لمتابعة الأدوية والساعة الذكية والصيام في صحتي ودوائي", "Guide to medications, smartwatch & fasting in AfyaMate", "articles/afyamate-health-guide.html", "صحتي دوائي أدوية ساعة ذكية صيام ماء روشتة afyamate health medication smartwatch fasting"],
     ["تطبيقاتي", "My apps", "index.html#apps", "تحميل download apps"],
     ["المقالات", "Articles", "articles/index.html", "مقالات نصائح articles tips"],
@@ -112,6 +116,7 @@
 
   /* ---------- dynamic apps registry + GitHub Releases stats & latest releases ---------- */
   let registryApps = [
+    { id: "myrouter", nameAr: "راوتري", nameEn: "MyRouter", page: "apps/myrouter.html" },
     { id: "smartpdf", releasePrefix: "smart-pdf", nameAr: "ماسح PDF الذكي", nameEn: "Smart PDF Scanner", page: "apps/smart-pdf.html" },
     { id: "masarifi", nameAr: "مصاريفي", nameEn: "Masarifi", page: "apps/masarifi.html" },
     { id: "afyamate", nameAr: "صحتي ودوائي", nameEn: "AfyaMate", page: "apps/afyamate.html" },
@@ -242,7 +247,7 @@
   /* ---------- browser update notifications (local opt-in, honest limits) ---------- */
   // Bump CONTENT_VERSION whenever new articles/content ship; returning
   // opted-in visitors then get one local notification about the update.
-  const CONTENT_VERSION = "2026-12-26-all-apps-v2";
+  const CONTENT_VERSION = "2027-01-02-all-7-apps-v73";
   const NOTIFY_KEY = "ali-notify-optin";
   const SEEN_CONTENT_KEY = "ali-notify-seen-content";
   const SEEN_RELEASE_KEY = "ali-notify-seen-release";
@@ -424,17 +429,25 @@
     initRecentWrap.innerHTML = '<div class="grid grid-3" aria-hidden="true">' + '<div class="skel-card"></div>'.repeat(3) + "</div>";
   }
 
-  /* ---------- hero phone carousel (showcases all 4 apps gently) ---------- */
+  /* ---------- hero phone carousel (showcases all 7 apps gently) ---------- */
   const heroPhones = document.querySelector("[data-hero-phones]");
   if (heroPhones) {
     const pairs = [
       [
-        { src: "assets/img/afyamate-home.webp", ar: "لقطة من تطبيق صحتي ودوائي", en: "AfyaMate screenshot" },
-        { src: "assets/img/azkar-qibla.webp", ar: "لقطة من تطبيق أذكاري", en: "Azkari screenshot" },
+        { src: "assets/img/myrouter-home.webp?v=73", ar: "لقطة من تطبيق راوتري", en: "MyRouter screenshot" },
+        { src: "assets/img/masarifi-home.webp?v=73", ar: "لقطة من تطبيق مصاريفي", en: "Masarifi screenshot" },
       ],
       [
-        { src: "assets/img/radio-home.webp", ar: "لقطة من تطبيق راديو", en: "Radio screenshot" },
-        { src: "assets/img/iptv-home.webp", ar: "لقطة من تطبيق IPTV Player", en: "IPTV Player screenshot" },
+        { src: "assets/img/smart-pdf-docs.webp?v=73", ar: "لقطة من تطبيق ماسح PDF الذكي", en: "Smart PDF Scanner screenshot" },
+        { src: "assets/img/afyamate-home.webp?v=73", ar: "لقطة من تطبيق صحتي ودوائي", en: "AfyaMate screenshot" },
+      ],
+      [
+        { src: "assets/img/azkar-qibla.webp?v=73", ar: "لقطة من تطبيق أذكاري", en: "Azkari screenshot" },
+        { src: "assets/img/radio-home.webp?v=73", ar: "لقطة من تطبيق راديو", en: "Radio screenshot" },
+      ],
+      [
+        { src: "assets/img/iptv-home.webp?v=73", ar: "لقطة من تطبيق IPTV Player", en: "IPTV Player screenshot" },
+        { src: "assets/img/myrouter-console.webp?v=73", ar: "لوحة الراوتر في تطبيق راوتري", en: "MyRouter console screenshot" },
       ],
     ];
     const imgs = heroPhones.querySelectorAll("img");
@@ -512,8 +525,10 @@
   });
   window.addEventListener("appinstalled", () => { if (installBtn) installBtn.hidden = true; });
 
-  const langBtn = document.querySelector(".lang-btn");
-  if (langBtn) langBtn.addEventListener("click", () => setTimeout(syncLang, 0));
+  new MutationObserver(syncLang).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
   applyTheme(savedTheme);
   syncLang();
 
@@ -778,13 +793,42 @@
     renderShowcase();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-  /* ---------- offline QR quick-download card, SHA-256 verification & sticky bar on app pages ---------- */
+  /* ---------- automatic Fresh/Updated badge on recently updated apps (<= 7 days) ---------- */
+  function isRecentlyUpdated(updatedAtStr) {
+    if (!updatedAtStr) return false;
+    const ts = Date.parse(String(updatedAtStr) + "T00:00:00Z");
+    if (!Number.isFinite(ts)) return false;
+    const diffDays = (Date.now() - ts) / 86400000;
+    return diffDays >= -2 && diffDays <= 7;
+  }
+  function renderFreshBadges() {
+    registryApps.forEach((a) => {
+      if (!a || !isRecentlyUpdated(a.updatedAt)) return;
+      document.querySelectorAll('[data-app-id="' + a.id + '"] .app-badges').forEach((wrap) => {
+        let badge = wrap.querySelector(".tag-fresh");
+        if (!badge) {
+          badge = document.createElement("span");
+          badge.className = "tag tag-fresh";
+          wrap.prepend(badge);
+        }
+        badge.textContent = t("✨ محدّث", "✨ Updated");
+      });
+    });
+  }
+  registryReady.then(renderFreshBadges);
+  new MutationObserver(renderFreshBadges).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
+
+  /* ---------- offline QR quick-download card, SHA-256 verification, Related Apps & sticky bar on app pages ---------- */
   const appHero = document.querySelector(".app-hero");
   if (appHero) {
     const heroDl = appHero.querySelector("[data-download]");
     const dlInfo = appHero.querySelector(".dl-info");
     const appKey = heroDl && heroDl.dataset.download;
     const qrFiles = {
+      myrouter: "assets/img/qr-myrouter.svg",
       smartpdf: "assets/img/qr-smart-pdf.svg",
       masarifi: "assets/img/qr-masarifi.svg",
       afyamate: "assets/img/qr-afyamate.svg",
@@ -807,7 +851,10 @@
         );
       };
       syncQr();
-      if (langBtn) langBtn.addEventListener("click", () => setTimeout(syncQr, 0));
+      new MutationObserver(syncQr).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["lang"],
+      });
     }
     if (dlInfo && appKey) {
       registryReady.then((appsList) => {
@@ -848,6 +895,43 @@
         dlInfo.appendChild(shaBox);
       });
     }
+    // Related Apps discovery section ("More apps you may like")
+    if (appKey) {
+      const mainEl = document.querySelector("main");
+      const bottomBandSection = mainEl ? mainEl.querySelector("section:last-of-type") : null;
+      if (mainEl && bottomBandSection) {
+        const relSec = document.createElement("section");
+        relSec.className = "alt related-apps-section";
+        relSec.hidden = true;
+        bottomBandSection.insertAdjacentElement("beforebegin", relSec);
+        const renderRelatedApps = () => {
+          const others = registryApps.filter((a) => a && a.id !== appKey).slice(0, 3);
+          if (!others.length) return;
+          const isEn = lang() === "en";
+          relSec.hidden = false;
+          relSec.innerHTML =
+            '<div class="wrap">' +
+            '<h2 class="title">' + esc(t("تطبيقات أخرى قد تهمّك", "More apps you may like")) + '</h2>' +
+            '<div class="related-apps-grid">' +
+            others.map((a) => {
+              const name = isEn ? a.nameEn : a.nameAr;
+              const tag = isEn ? a.taglineEn : a.taglineAr;
+              const href = safeHref(base + a.page, true);
+              const icon = safeHref(base + a.icon, true);
+              return '<a class="related-app-card" href="' + esc(href) + '">' +
+                '<img src="' + esc(icon) + '" alt="' + esc(name) + '" loading="lazy">' +
+                '<div><h3>' + esc(name) + '<span class="related-app-ver">v' + esc(a.version || "") + '</span></h3>' +
+                '<p>' + esc(String(tag || "").slice(0, 110)) + (String(tag || "").length > 110 ? "…" : "") + '</p></div></a>';
+            }).join("") +
+            '</div></div>';
+        };
+        registryReady.then(renderRelatedApps);
+        new MutationObserver(renderRelatedApps).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["lang"],
+        });
+      }
+    }
     if (heroDl && heroDl.href) {
       const iconEl = appHero.querySelector(".app-icon");
       const titleEl = appHero.querySelector("h1");
@@ -874,7 +958,10 @@
           if (closeStickyBtn) closeStickyBtn.setAttribute("aria-label", t("إخفاء شريط التحميل", "Hide download bar"));
         };
         syncBar();
-        if (langBtn) langBtn.addEventListener("click", () => setTimeout(syncBar, 0));
+        new MutationObserver(syncBar).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["lang"],
+        });
         const updateBar = () => {
           const rect = appHero.getBoundingClientRect();
           const show = !dismissed && rect.bottom < 0;
